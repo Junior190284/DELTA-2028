@@ -22,6 +22,7 @@ alter table public.team_events add column if not exists parent_id uuid reference
 -- Usunięcie wcześniejszych polityk permissive, które pozwalały na odczyt wszystkich wierszy (true)
 drop policy if exists "team events authenticated select" on public.team_events;
 drop policy if exists "delegated team events all" on public.team_events;
+drop policy if exists "delegated calendar all" on public.team_events;
 drop policy if exists "team events staff insert" on public.team_events;
 drop policy if exists "team events staff update" on public.team_events;
 drop policy if exists "team events staff delete" on public.team_events;

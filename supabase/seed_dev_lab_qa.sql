@@ -8,7 +8,7 @@ insert into public.profiles (id, display_name, role, created_at)
 values
   ('11111111-1111-4111-a111-000000000001', 'Jan Testowy (Rodzic A)', 'parent', now()),
   ('22222222-2222-4222-a222-000000000002', 'Anna Testowa (Rodzic B)', 'parent', now()),
-  ('33333333-3333-4333-a333-000000000003', 'Młody Zawodnik (Konto Gracza)', 'player', now()),
+  ('33333333-3333-4333-a333-000000000003', 'Młody Zawodnik (Konto Gracza)', 'parent', now()),
   ('44444444-4444-4444-a444-000000000004', 'Trener Tomasz (Drużyna A)', 'coach', now()),
   ('55555555-5555-4555-a555-000000000005', 'Trener Michał (Drużyna B)', 'coach', now()),
   ('66666666-6666-4666-a666-000000000006', 'Administrator QA', 'admin', now())
