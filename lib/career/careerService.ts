@@ -266,7 +266,10 @@ export function buildCareerViewModel(
 
   const allAchievements = evaluateCareerAchievements(achievementsContext, true);
   const unlockedAchievements = allAchievements.filter(a => a.isUnlocked);
-  const unclaimedAchievements = allAchievements.filter(a => a.isUnlocked && !a.isClaimed);
+  // Propozycje reguł DELTA-052 (isProposalRule) NIE mogą generować nieodebranych nagród bez oficjalnej zgody
+  const unclaimedAchievements = allAchievements.filter(
+    a => a.isUnlocked && !a.isClaimed && !a.isProposalRule && ((a.rewardDp && a.rewardDp > 0) || Boolean(a.rewardCardType))
+  );
 
   // 8. Oś Czasu (Timeline)
   const timelineMatches: TimelineMatchInput[] = (input.matchAttendance || []).map(m => ({

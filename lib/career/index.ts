@@ -9,3 +9,4 @@ export * from "./careerTimeline.ts";
 export * from "./careerMilestones.ts";
 export * from "./achievementRegistry.ts";
 export * from "./careerViewModel.ts";
+export * from "./careerAdapter.ts";

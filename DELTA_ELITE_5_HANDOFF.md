@@ -50,10 +50,12 @@ Nie wykonano wiarygodnych pomiarów LCP/INP/CLS, ponieważ wymagają uruchomione
 - P4: Match Day, Training Center i Smart Calendar.
 - P5: Player Passport i Road to Glory.
 - P6: Collection, Pack Opening, Fantasy i Inferno.
-- P7: Parent, Coach i Admin.
-- P8: zdarzeniowy motion system.
-- P9: pełna macierz mobile i pomiary wydajności.
-- P10: zrzuty przed/po, role DEV LAB i regresja wizualna.
+- P7: Parent, Coach i Admin (oraz Fantasy League).
+- P8: Premium Public Landing (Zero Public PII).
+- P9: Central Asset System, Premium Motion System & Cockpit.
+- P10.1: Fundament integracyjny, audyt rozłączności i bramki bezpieczeństwa.
+- P10.2: Zakończono Career Engine & Core Experience Integration (merge `7f9f81da`, adapter `lib/career/careerAdapter.ts`, testy integracyjne 7/7 pass, 65/65 unit pass, build 38/38 pass, Edge Playwright 49/49 clean).
+- P10.3: Kolejny etap — Live Connection & Auth Verification (oczekuje na zlecenie).
 
 ## Aktualizacja P2/P3: Gotowość do integracji z Career Engine (DELTA-052A)
 

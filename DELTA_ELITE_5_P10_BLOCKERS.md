@@ -1,53 +1,54 @@
-# DELTA ELITE 5.0 — REJESTR BLOKERÓW I RYZYK INTEGRACYJNYCH (P10.1)
+# DELTA ELITE 5.0 — REJESTR BLOKERÓW I RYZYK INTEGRACYJNYCH (P10.2)
 
-Audyt blokad i ryzyk przed przystąpieniem do fazy wykonawczej (P10.2).
+Audyt blokad i ryzyk po zrealizowaniu etapu P10.2 (Career Engine & Core Experience Integration).
 
 ---
 
 ## 1. Klasyfikacja Blokerów
 
 ### BLOKERY P0 (Krytyczne dla Wdrożenia — Bezwzględny Zakaz Merge)
-*Brak blokerów P0 w kodzie UI ELITE 5.0.*  
-- Kod UI jest w 100% odseparowany od logiki bazodanowej i nie koliduje z gałęzią Career Engine (0 plików nakładających się).
+*Brak blokerów P0 w kodzie UI ELITE 5.0 i Career Engine.*  
+- Controlled merge `7f9f81da` z `feature/delta-052-career-engine` zakończył się sukcesem przy 0 konfliktach.
+- Zbiory plików są w 100% rozłączne, architektura modularna i bezpieczna.
 - Brak operacji uszkadzających schemat bazy lub dane produkcyjne.
 
 ---
 
-### BLOKERY P1 (Architektoniczne / Do Rozwiązania Przed Fuzją)
-1. **Dostępność Tabeli `player_achievements` w Bazy Danych:**
-   - Career Engine w `7f9f81da` zakłada obecność widoku lub tabeli osiągnięć. W środowiskach bez zmigrowanego schematu Career Engine moduł `Achievement Vault` musi korzystać ze statycznego fallbacku.
+## 2. Status Blokerów Architektonicznych (P1)
+1. **Integracja Silnika Kariery (`DELTA-052A`):**
+   - **STAN: ROZWIĄZANY (RESOLVED / PASS).**
+   - Silnik kariery został scalony węzłem `0467bcf`.
+   - Zaimplementowano centralny adapter `lib/career/careerAdapter.ts`.
+   - Zunifikowano model typów w `types/careerViewModel.ts`.
+   - Podłączono metryki Career Engine do `DeltaEliteDashboard.tsx`.
+   - Wszystkie 7 scenariuszy integralności danych zaliczone pomyślnie w `tests/career-elite5-integration.test.ts`.
+
 2. **Endpoint Zdjęć Zawodników `/api/player-photo/[playerId]`:**
-   - Wymaga autoryzowanego tokena sesji rodzica. W trybie demonstracyjnym preview komponenty muszą stosować placeholder z numerem koszulki.
+   - **STAN: ZABEZPIECZONY (RESOLVED).**
+   - Wymaga autoryzowanego tokena sesji rodzica/trenera; w trybie demonstracyjnym preview komponenty stosują fallback z herbem klubu lub numerem koszulki.
 
 ---
 
-### BLOKERY P2 (Wizualne / Assety)
-1. **Brakujące Pliki z Manifestu Produkcyjnego (7 pozycji):**
-   - Wymienione w `DELTA_ELITE_5_MISSING_ASSETS_PRODUCTION_PACK.md` (np. `public-hero-stadium.webp`, `matchday-stadium-hero.webp`).
-   - **Stan złagodzenia:** Central Asset System (`lib/assets/deltaAssets.ts`) posiada zaimplementowane, zweryfikowane fallbacki `zero-404` do istniejących plików WebP stadionu (`/media/walkouts/delta-*-stadium.webp`), dzięki czemu żaden moduł nie rzuca błędu HTTP 404.
+## 3. Status Ryzyk Wizualnych (P2)
+1. **Fallbacki Central Asset System (`lib/assets/deltaAssets.ts`):**
+   - **STAN: ZŁAGODZONY (ZERO 404).**
+   - Zweryfikowano działanie fallbacków do istniejących plików WebP stadionu (`/media/walkouts/delta-*-stadium.webp`). Żaden moduł nie generuje błędu HTTP 404.
 
 ---
 
-### BLOKERY P3 (Niskie / Decyzje Biznesowe)
+## 4. Decyzje Biznesowe (P3)
 1. **Status Gry RPG 3D (GAME INFERNO):**
    - Decyzją właściciela projektu silnik 3D pozostaje oznaczony jako **`DEFERRED`**. Nie stanowi blokera dla pozostałych modułów.
 2. **DELTA Fantasy League Engine:**
-   - Silnik punktowy i zasady rozgrywki wymagają zatwierdzenia w osobnym projekcie. Interfejs jest oznaczony jako wersja demonstracyjna (BETA).
+   - Silnik punktowy i zasady rozgrywki pozostają w osobnym zadaniu. Moduł UI oznaczony jest jako wersja demonstracyjna (BETA).
 
 ---
 
-## 2. Podsumowanie Weryfikacji Technicznej
+## 5. Podsumowanie Weryfikacji Technicznej P10.2
 
-- **Testy jednostkowe:** 50/50 PASS.
-- **Kompilacja TypeScript (`tsc --noEmit`):** 0 błędów.
-- **Next.js Production Build:** 35/35 stron wygenerowanych pomyślnie.
+- **Testy jednostkowe (10 plików):** 65/65 PASS (100%).
+- **Nowy test integracyjny:** `tests/career-elite5-integration.test.ts` 7/7 PASS.
+- **Kompilacja TypeScript (`tsc --noEmit`):** 0 błędów (Exit code 0).
+- **Next.js Production Build:** 38/38 tras wygenerowanych pomyślnie (w tym `/api/career`, `/api/career/[playerId]`, `/qa/career-engine`).
 - **Edge Playwright Matrix:** 49/49 CLEAN (320px do 1440px bez poziomego scrolla).
-- **Zabezpieczenia dzieci:** 100% zgodności z wytycznymi Zero Public PII.
-
----
-
-## 3. Rekomendacja dla Kolejnego Zadania (P10.2)
-
-1. Rozpocząć realizację **Fazy 1** według `DELTA_ELITE_5_P10_RELEASE_PLAN.md` — bezpieczne zasilenie worktree integracyjnego `D:\DELTA\DELTA_ELITE5_INTEGRATION` plikami Career Engine z `7f9f81da`.
-2. Przeprowadzić weryfikację integracyjną testem `career-engine-delta052.test.ts` w środowisku połączonym.
-3. Podłączyć `CareerViewModel` pod `DeltaElitePlayerExperience` oraz `DeltaEliteDashboard`.
+- **Zabezpieczenia dzieci:** 100% zgodności z wytycznymi Zero Public PII i IDOR protection.

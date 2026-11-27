@@ -35,6 +35,8 @@ import {
 } from "@/components/ui";
 import DeltaHomePrioritySection from "@/components/DeltaHomePrioritySection";
 import { formatTeamName, getTeamLogo } from "@/lib/teams";
+import type { CareerViewModel } from "@/lib/career/careerTypes";
+import { getDashboardCareerSummary } from "@/lib/career/careerAdapter";
 import "./delta-elite-dashboard.css";
 
 type Player = {
@@ -92,6 +94,7 @@ export interface DeltaEliteDashboardProps {
   openPlayerProfile: (player: Player) => void;
   onSetMatchAttendance: (matchId: string, playerId: string, status: "yes" | "no" | "maybe") => Promise<void>;
   collectionSnapshot?: CollectionState;
+  careerViewModel?: CareerViewModel | null;
 }
 
 type CollectionState = {
@@ -159,9 +162,14 @@ export default function DeltaEliteDashboard({
   openPlayerProfile,
   onSetMatchAttendance,
   collectionSnapshot,
+  careerViewModel,
 }: DeltaEliteDashboardProps) {
   const [collection, setCollection] = useState<CollectionState>(() => collectionSnapshot ?? EMPTY_COLLECTION);
   const [attendanceBusy, setAttendanceBusy] = useState(false);
+
+  const careerSummary = useMemo(() => {
+    return careerViewModel ? getDashboardCareerSummary(careerViewModel) : null;
+  }, [careerViewModel]);
 
   useEffect(() => {
     let active = true;
@@ -203,7 +211,25 @@ export default function DeltaEliteDashboard({
   const player = myChild || null;
   const matchStats = player ? stats[player.id] : null;
   const trainingStats = player ? trainingPlayerStats[player.id] : null;
-  const level = gameProfile?.levelInfo ?? null;
+
+  // Autorytatywne dane z Career Engine (jeśli dostępne) lub fallback na gameProfile
+  const level = useMemo(() => {
+    if (careerSummary && careerSummary.isReady) {
+      return {
+        level: careerSummary.currentLevel,
+        currentLevelXP: careerSummary.sportsXp,
+        nextLevelXP: careerSummary.nextLevelTarget,
+        progressPercent: careerSummary.levelProgressPercent,
+        title: careerSummary.levelTitle,
+      };
+    }
+    return gameProfile?.levelInfo ?? null;
+  }, [careerSummary, gameProfile]);
+
+  const effectiveStreak = careerSummary && careerSummary.isReady
+    ? careerSummary.attendanceStreak
+    : gameProfile?.activityStreak;
+
   const unlockedAchievements = playerAchievements.filter(([, unlocked]) => unlocked);
   const nextAchievement = playerAchievements.find(([, unlocked]) => !unlocked) ?? null;
   const featuredCollectionPlayer = collection.featuredPlayerId
@@ -223,9 +249,14 @@ export default function DeltaEliteDashboard({
     return trainingSessions.filter((session) => session.training_date <= today).length;
   }, [trainingSessions]);
 
-  const trainingAttendancePercent = trainingStats && completedTrainings > 0
-    ? Math.min(100, Math.round((trainingStats.sessions / completedTrainings) * 100))
-    : null;
+  const trainingAttendancePercent = useMemo(() => {
+    if (careerSummary && careerSummary.isReady) {
+      return careerSummary.attendanceRatePercent;
+    }
+    return trainingStats && completedTrainings > 0
+      ? Math.min(100, Math.round((trainingStats.sessions / completedTrainings) * 100))
+      : null;
+  }, [careerSummary, trainingStats, completedTrainings]);
 
   const childAttendanceStatus = player && nextMatch
     ? attendance.find((item) => item.match_id === nextMatch.id && item.player_id === player.id)?.status || null
@@ -372,12 +403,34 @@ export default function DeltaEliteDashboard({
           <div className="e5-section-heading"><div><span className="e5-kicker">ROAD TO GLORY</span><h2>Rozwój zawodnika</h2></div><Trophy size={25} /></div>
           {player ? (
             <>
-              <div className="e5-road-level"><div><small>AKTUALNY POZIOM</small><strong>{level ? `${level.level} · ${level.title}` : "Dane XP niedostępne"}</strong></div>{typeof gameProfile?.activityStreak === "number" && <DeltaBadge variant="crimson"><Flame size={13} /> {gameProfile.activityStreak} dni aktywności</DeltaBadge>}</div>
+              <div className="e5-road-level">
+                <div>
+                  <small>AKTUALNY POZIOM</small>
+                  <strong>{level ? `${level.level} · ${level.title}` : "Dane XP niedostępne"}</strong>
+                  {careerSummary && careerSummary.isReady && (
+                    <span style={{ display: "block", color: "#fbbf24", fontSize: "0.75rem", marginTop: "2px", fontWeight: 600 }}>
+                      {careerSummary.sportsXp} Sports XP (Zweryfikowane)
+                    </span>
+                  )}
+                </div>
+                {typeof effectiveStreak === "number" && (
+                  <DeltaBadge variant="crimson"><Flame size={13} /> {effectiveStreak} dni aktywności</DeltaBadge>
+                )}
+              </div>
               <div className="e5-road-track"><span style={{ width: `${level?.progressPercent ?? 0}%` }} /></div>
               <div className="e5-road-milestones">
-                <div><Award size={18} /><span>Osiągnięcia</span><b>{unlockedAchievements.length}/{playerAchievements.length}</b></div>
-                <div><Zap size={18} /><span>Następny cel</span><b>{nextAchievement ? `${nextAchievement[0]} · ${nextAchievement[2]}` : "Wszystkie cele zdobyte"}</b></div>
-                <div><UserCheck size={18} /><span>Aktywność</span><b>{trainingStats ? `${trainingStats.sessions} treningów` : "Brak danych"}</b></div>
+                <div>
+                  <Award size={18} /><span>Osiągnięcia</span>
+                  <b>{careerSummary && careerSummary.isReady ? `${careerSummary.recentAchievements.length} odblokowane` : `${unlockedAchievements.length}/${playerAchievements.length}`}</b>
+                </div>
+                <div>
+                  <Zap size={18} /><span>Następny cel</span>
+                  <b>{careerSummary?.nextMilestone ? careerSummary.nextMilestone.title : nextAchievement ? `${nextAchievement[0]} · ${nextAchievement[2]}` : "Wszystkie cele zdobyte"}</b>
+                </div>
+                <div>
+                  <UserCheck size={18} /><span>Aktywność</span>
+                  <b>{careerSummary && careerSummary.isReady ? `${careerSummary.verifiedTrainingsCount} treningów` : trainingStats ? `${trainingStats.sessions} treningów` : "Brak danych"}</b>
+                </div>
               </div>
               <DeltaButton variant="gold" size="sm" touchTarget onClick={() => openPlayerProfile(player)}>ZOBACZ ROAD TO GLORY <ChevronRight size={15} /></DeltaButton>
             </>
