@@ -93,6 +93,38 @@ export function DeltaElitePlayerExperience({
         </div>
       );
     }
+
+    if (availability.status === "unavailable") {
+      return (
+        <div className="e5-player-container">
+          <section className="e5-player-status-panel">
+            <div className="e5-status-icon-box empty">
+              <HelpCircle size={32} />
+            </div>
+            <h2 className="e5-status-title">Profil Niedostępny</h2>
+            <p className="e5-status-desc">
+              {availability.errorMessage || "Nie odnaleziono danych kariery dla tego zawodnika w systemie DELTA."}
+            </p>
+          </section>
+        </div>
+      );
+    }
+
+    if (availability.status === "error") {
+      return (
+        <div className="e5-player-container">
+          <section className="e5-player-status-panel">
+            <div className="e5-status-icon-box restricted">
+              <AlertCircle size={32} />
+            </div>
+            <h2 className="e5-status-title">Błąd Silnika Kariery</h2>
+            <p className="e5-status-desc">
+              {availability.errorMessage || "Wystąpił nieoczekiwany błąd podczas ładowania profilu zawodnika."}
+            </p>
+          </section>
+        </div>
+      );
+    }
   }
 
   const { progression } = overview;

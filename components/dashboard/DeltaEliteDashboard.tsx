@@ -392,7 +392,7 @@ export default function DeltaEliteDashboard({
             careerSummary && careerSummary.isRestricted ? (
               <DeltaStatusPanel status="restricted" title="Paszport zastrzeżony" description={careerSummary.restrictedReason || "Brak uprawnień do tego profilu (ochrona danych dziecka)."} icon={<Shield size={34} />} />
             ) : careerSummary && careerSummary.isUnavailable ? (
-              <DeltaStatusPanel status="unavailable" title="Paszport niedostępny" description={careerSummary.errorMessage || "Nie odnaleziono profilu zawodnika w Career Engine."} icon={<Shield size={34} />} />
+              <DeltaStatusPanel status="empty" title="Paszport niedostępny" description={careerSummary.errorMessage || "Nie odnaleziono profilu zawodnika w Career Engine."} icon={<Shield size={34} />} />
             ) : careerSummary && careerSummary.status === "error" ? (
               <DeltaStatusPanel status="error" title="Błąd paszportu" description={careerSummary.errorMessage || "Wystąpił błąd podczas ładowania paszportu."} icon={<Shield size={34} />} />
             ) : (
@@ -433,7 +433,7 @@ export default function DeltaEliteDashboard({
             careerSummary && careerSummary.isRestricted ? (
               <DeltaStatusPanel status="restricted" title="Dostęp Ograniczony (IDOR)" description={careerSummary.restrictedReason || "Profil zawodnika wymaga autoryzacji rodzica lub trenera klubu DELTA."} />
             ) : careerSummary && careerSummary.isUnavailable ? (
-              <DeltaStatusPanel status="unavailable" title="Rozwój niedostępny" description={careerSummary.errorMessage || "Nie odnaleziono profilu zawodnika w silniku kariery."} />
+              <DeltaStatusPanel status="empty" title="Rozwój niedostępny" description={careerSummary.errorMessage || "Nie odnaleziono profilu zawodnika w silniku kariery."} />
             ) : careerSummary && careerSummary.status === "error" ? (
               <DeltaStatusPanel status="error" title="Błąd silnika kariery" description={careerSummary.errorMessage || "Nie udało się pobrać danych rozwoju."} />
             ) : (

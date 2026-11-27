@@ -278,17 +278,6 @@ export default function TeamHub(props:{
     }
   };
 
-  // Pobieranie autorytatywnego CareerViewModel dla aktywnego dziecka (DELTA-052 / INT-01)
-  useEffect(() => {
-    const childId = parentPlayers[0]?.id || (props.profile.role === "admin" || props.profile.role === "coach" ? players[0]?.id : null);
-    if (!childId) return;
-    let active = true;
-    fetchCareerViewModel(childId).then(vm => {
-      if (active) setActiveCareerViewModel(vm);
-    }).catch(() => {});
-    return () => { active = false; };
-  }, [parentPlayers[0]?.id, players[0]?.id, props.profile.role]);
-
   // Pobieranie profilu wybranego zawodnika w modalnym widoku (Stage P5)
   useEffect(() => {
     if (!selectedPlayer) {
@@ -794,6 +783,17 @@ export default function TeamHub(props:{
   const nextResponses=nextMatch?attendance.filter(a=>a.match_id===nextMatch.id&&["yes","no","maybe","present"].includes(a.status)):[];
   const nextResponseCount=new Set(nextResponses.map(a=>a.player_id)).size;
   const parentPlayers=players.filter(p=>props.parentPlayerIds.includes(p.id));
+
+  // Pobieranie autorytatywnego CareerViewModel dla aktywnego dziecka (DELTA-052 / INT-01)
+  useEffect(() => {
+    const childId = parentPlayers[0]?.id || (props.profile.role === "admin" || props.profile.role === "coach" ? players[0]?.id : null);
+    if (!childId) return;
+    let active = true;
+    fetchCareerViewModel(childId).then(vm => {
+      if (active) setActiveCareerViewModel(vm);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [parentPlayers[0]?.id, players[0]?.id, props.profile.role]);
   const attendanceStatus=(playerId:string)=>attendance.find(a=>a.match_id===nextMatch?.id&&a.player_id===playerId)?.status||"";
   const topScorer=players.slice().sort((a,b)=>(stats[b.id]?.g||0)-(stats[a.id]?.g||0))[0];
   const topAssister=players.slice().sort((a,b)=>(stats[b.id]?.a||0)-(stats[a.id]?.a||0))[0];
@@ -2383,7 +2383,6 @@ export default function TeamHub(props:{
         currentUserRole={props.profile.role}
         parentPlayerIds={props.parentPlayerIds}
         canManageTraining={canManageTraining}
-        canManageAttendance={canManageTrainingAttendance}
         onSetAttendance={handleSetTrainingAttendance}
         onSwitchToMatches={()=>setTab("matches")}
       />}
