@@ -618,6 +618,12 @@ body {
   min-height: 44px !important;
   min-width: 44px !important;
 }
+@media (max-width: 768px) {
+  .delta-btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+}
 .delta-btn-full {
   width: 100% !important;
 }

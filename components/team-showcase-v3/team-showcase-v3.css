@@ -247,7 +247,7 @@
 .dc-counter { min-width: 64px; text-align: center; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.82); }
 .dc-variants { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 100%; }
 .dc-variant {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 11px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
   font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.8); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -258,12 +258,12 @@
 .dc-skip {
   position: absolute; left: 50%; bottom: max(18px, calc(env(safe-area-inset-bottom) + 10px)); z-index: 40;
   transform: translateX(-50%);
-  min-height: 40px; padding: 0 18px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer; white-space: nowrap;
   font-size: 12px; font-weight: 900; letter-spacing: 0.06em; color: #fff;
   background: rgba(0, 0, 0, 0.62); border: 1px solid rgba(245, 196, 81, 0.55);
 }
 .dc-replay {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
   font-size: 11px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap;
   color: #fde68a; background: rgba(120, 53, 15, 0.38); border: 1px solid rgba(245, 196, 81, 0.5);
 }

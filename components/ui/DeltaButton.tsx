@@ -69,8 +69,8 @@ export const DeltaButton = React.forwardRef<HTMLButtonElement, DeltaButtonProps>
       lg: "text-base px-6 py-3.5 gap-2.5",
     };
 
-    // Dotykowy minimalny rozmiar (WCAG 44x44px)
-    const touchStyles = touchTarget ? "min-h-[44px] min-w-[44px]" : "";
+    // Dotykowy minimalny rozmiar (WCAG 44x44px) - domyślnie na ekranach mobilnych (P10/Touch)
+    const touchStyles = touchTarget ? "min-h-[44px] min-w-[44px]" : "max-sm:min-h-[44px] max-sm:min-w-[44px]";
     const widthStyle = fullWidth ? "w-full" : "";
     const stateStyles = (disabled || isLoading)
       ? "opacity-55 cursor-not-allowed pointer-events-none active:scale-100"
