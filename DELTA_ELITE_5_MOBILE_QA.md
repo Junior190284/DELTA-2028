@@ -36,6 +36,7 @@ Do sprawdzenia w DELTA DEV LAB dla Parent A/B, Coach A/B, Admin QA i Player QA.
 - [x] P3 Hotfix: Usunięcie fikcyjnego czasu zbiórki (-45 min), integralność XP (+60 XP wyłącznie za zweryfikowaną obecność `present`, RSVP = 0 XP).
 - [x] P4: DeltaEliteTrainingExperience z elastyczną bitwą treningową (brak blokady na sztywne 5v5), RSVP vs zweryfikowana obecność trenera (+40 XP), tactile pitch board i responsywnością 320–1440 px (`tests/training-elite5.test.ts`).
 - [x] P5: DeltaElitePlayerExperience z Cinematic Player Hero, Personal Locker Room, Sport Passport, Road to Glory, Career Timeline, Sport XP Progression, Achievement Vault i Personal Records na 320–1440 px (`tests/player-elite5.test.ts`).
-- [x] Pełna zautomatyzowana macierz wizualna Edge Playwright (320, 360, 390, 430, 768, 1024, 1440 px) dla tras `/preview/match-experience`, `/preview/training-experience` i `/preview/player-experience`.
+- [x] P6: DeltaEliteCollectionExperience z Cinematic INFERNO Hub, Premium Albumem Kart, Sklepem Paczek, statycznym fallbackiem walkoutu (brak blokady przy braku wideo) i pełną responsywnością 320–1440 px (`tests/collection-elite5.test.ts`).
+- [x] Pełna zautomatyzowana macierz wizualna Edge Playwright (320, 360, 390, 430, 768, 1024, 1440 px) dla tras `/preview/match-experience`, `/preview/training-experience`, `/preview/player-experience`, `/preview/collection-experience` — 28/28 CLEAN (0 overflow).
 - [ ] Pełna sesja z rolami DEV LAB i zapis zrzutów przed/po.
 

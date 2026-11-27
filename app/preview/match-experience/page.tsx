@@ -59,8 +59,8 @@ export default function MatchPreviewPage() {
   const [selectedMatch, setSelectedMatch] = useState<Match | null>(null);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white p-4">
-      <div className="max-w-6xl mx-auto space-y-4">
+    <div className="min-h-screen bg-slate-950 text-white p-2 sm:p-4 overflow-x-hidden">
+      <div className="max-w-6xl mx-auto space-y-4 overflow-x-hidden">
         <header className="border-b border-slate-800 pb-3 flex items-center justify-between">
           <div>
             <span className="text-xs font-mono uppercase text-amber-400 font-bold">

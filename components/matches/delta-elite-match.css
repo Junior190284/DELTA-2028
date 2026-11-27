@@ -12,6 +12,7 @@
   padding: 1rem;
   box-sizing: border-box;
   color: var(--delta-text-primary, #ffffff);
+  overflow-x: hidden;
 }
 
 /* 1. CINEMATIC MATCH HERO */
