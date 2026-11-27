@@ -7,13 +7,12 @@ import PlayerPhoto from "./PlayerPhoto";
 import MatchGallery from "./MatchGallery";
 import MatchCenterModal from "./MatchCenterModal";
 import StadiumFX from "./StadiumFX";
+import dynamic from "next/dynamic";
 import LeagueCenter, { LEAGUE_ROUNDS, LeagueHome, leagueByeTeam, leagueRoundDate, leagueScheduleWithMatches } from "./LeagueCenter";
 import { MyChildCenter, MatchDayMode, HallOfFame } from "./MegaPanels";
-import { PlayerExperience3D } from "./player/PlayerExperience3D";
 import { lockBodyScroll } from "@/lib/ui/body-scroll-lock";
-import PlayerCard3D, { CardTheme } from "./PlayerCard3D";
+import type { CardTheme } from "./PlayerCard3D";
 import BadgeCelebrationModal, { BadgeDetail } from "./BadgeCelebrationModal";
-import PackOpeningModal from "./PackOpeningModal";
 import DeltaCollectionAlbum from "./DeltaCollectionAlbum";
 import DeltaLiveBar from "./DeltaLiveBar";
 import DeltaMoreMenuSheet from "./DeltaMoreMenuSheet";
@@ -25,20 +24,19 @@ import type { DeltaSystemEvent, EventImportance } from "@/lib/events/types";
 import AchievementsHub from "./AchievementsHub";
 import AchievementsModal from "./AchievementsModal";
 import AchievementUnlock from "./AchievementUnlock";
-import DeltaTyperModal from "./DeltaTyperModal";
-import DeltaKnowledgeCornerModal from "./DeltaKnowledgeCornerModal";
-import DeltaMatchBriefModal from "./DeltaMatchBriefModal";
 import DeltaMatchHub20 from "./matches/DeltaMatchHub20";
 import DeltaTrainingCenter20 from "./training/DeltaTrainingCenter20";
+import { DeltaEliteMatchExperience } from "./matches/DeltaEliteMatchExperience";
+import { DeltaEliteTrainingExperience } from "./training/DeltaEliteTrainingExperience";
+import { DeltaElitePlayerExperience } from "./player/DeltaElitePlayerExperience";
+import { fetchCareerViewModel } from "@/lib/career/careerAdapter";
+import type { CareerViewModel } from "@/lib/career/careerTypes";
+import { createEmptyCareerViewModel } from "@/lib/career/careerViewModel";
 import { unifyTrainingSessions } from "@/lib/training/unifiedTrainingService";
-import DeltaTacticsBoardModal from "./DeltaTacticsBoardModal";
-import DeltaSkillMiniGamesModal from "./DeltaSkillMiniGamesModal";
-import DailyInfernoSpin from "./DailyInfernoSpin";
 import type { MissionActionTarget } from "@/lib/missions/missionActionRegistry";
 import DeltaWeeklyQuestsModal from "./DeltaWeeklyQuestsModal";
 import DeltaTrainingKingModal from "./DeltaTrainingKingModal";
 import DeltaSeasonPassModal from "./DeltaSeasonPassModal";
-import DeltaPhotoBoothModal from "./DeltaPhotoBoothModal";
 import DeltaBirthdayZoneModal from "./DeltaBirthdayZoneModal";
 import DeltaCoachCornerModal from "./DeltaCoachCornerModal";
 import PlayerRecordsView from "./PlayerRecordsView";
@@ -47,17 +45,29 @@ import SpotlightCard from "./SpotlightCard";
 import NewsEditModal, { NewsItem } from "./NewsEditModal";
 import DeltaPointsRulesModal from "./DeltaPointsRulesModal";
 import { DeltaDailyMissionsModal } from "./DeltaDailyMissionsModal";
-import { DeltaCardBattleArenaModal } from "./DeltaCardBattleArenaModal";
 import { DeltaNotificationCenterModal } from "./DeltaNotificationCenterModal";
 import { DeltaWeeklySummaryModal } from "./DeltaWeeklySummaryModal";
 import { DeltaPWAInstallPrompt } from "./DeltaPWAInstallPrompt";
 import { DeltaOfflineBanner } from "./DeltaOfflineBanner";
 import { DeltaNotificationPreferencesModal } from "./DeltaNotificationPreferencesModal";
 import { DeltaChangelogModal } from "./DeltaChangelogModal";
-import { DeltaCompetitionHubModal } from "./social/DeltaCompetitionHubModal";
-import { DeltaSocialFeedModal } from "./social/DeltaSocialFeedModal";
-import { DeltaTrophyCabinetModal } from "./social/DeltaTrophyCabinetModal";
-import { DeltaSafeTradingModal } from "./social/DeltaSafeTradingModal";
+
+// Dynamiczne, leniwe ładowanie ciężkich modali i silników 3D (PERF-01)
+const PlayerExperience3D = dynamic(() => import("./player/PlayerExperience3D").then(m => m.PlayerExperience3D), { ssr: false });
+const PlayerCard3D = dynamic(() => import("./PlayerCard3D"), { ssr: false });
+const PackOpeningModal = dynamic(() => import("./PackOpeningModal"), { ssr: false });
+const DeltaCardBattleArenaModal = dynamic(() => import("./DeltaCardBattleArenaModal").then(m => m.DeltaCardBattleArenaModal), { ssr: false });
+const DeltaPhotoBoothModal = dynamic(() => import("./DeltaPhotoBoothModal"), { ssr: false });
+const DeltaSkillMiniGamesModal = dynamic(() => import("./DeltaSkillMiniGamesModal"), { ssr: false });
+const DeltaTacticsBoardModal = dynamic(() => import("./DeltaTacticsBoardModal"), { ssr: false });
+const DailyInfernoSpin = dynamic(() => import("./DailyInfernoSpin"), { ssr: false });
+const DeltaCompetitionHubModal = dynamic(() => import("./social/DeltaCompetitionHubModal").then(m => m.DeltaCompetitionHubModal), { ssr: false });
+const DeltaSocialFeedModal = dynamic(() => import("./social/DeltaSocialFeedModal").then(m => m.DeltaSocialFeedModal), { ssr: false });
+const DeltaTrophyCabinetModal = dynamic(() => import("./social/DeltaTrophyCabinetModal").then(m => m.DeltaTrophyCabinetModal), { ssr: false });
+const DeltaSafeTradingModal = dynamic(() => import("./social/DeltaSafeTradingModal").then(m => m.DeltaSafeTradingModal), { ssr: false });
+const DeltaMatchBriefModal = dynamic(() => import("./DeltaMatchBriefModal"), { ssr: false });
+const DeltaKnowledgeCornerModal = dynamic(() => import("./DeltaKnowledgeCornerModal"), { ssr: false });
+const DeltaTyperModal = dynamic(() => import("./DeltaTyperModal"), { ssr: false });
 import DeltaHomePrioritySection from "./DeltaHomePrioritySection";
 import { DeltaEliteDashboard } from "./dashboard";
 import { computeHomePriorities } from "@/lib/home/priority-engine";
@@ -216,6 +226,9 @@ export default function TeamHub(props:{
   const [pushState,setPushState]=useState<"idle"|"working"|"enabled"|"error">("idle");
   const [pushMessage,setPushMessage]=useState<string>("");
   const [selectedPlayer,setSelectedPlayer]=useState<Player|null>(null);
+  const [activeCareerViewModel, setActiveCareerViewModel] = useState<CareerViewModel | null>(null);
+  const [selectedPlayerCareer, setSelectedPlayerCareer] = useState<CareerViewModel | null>(null);
+  const [playerViewMode, setPlayerViewMode] = useState<"elite" | "3d">("elite");
   const [selectedBadgeDetail, setSelectedBadgeDetail] = useState<BadgeDetail | null>(null);
   const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
   const [achievementsTargetPlayer, setAchievementsTargetPlayer] = useState<Player | null>(null);
@@ -264,6 +277,39 @@ export default function TeamHub(props:{
       setGameProfile(null);
     }
   };
+
+  // Pobieranie autorytatywnego CareerViewModel dla aktywnego dziecka (DELTA-052 / INT-01)
+  useEffect(() => {
+    const childId = parentPlayers[0]?.id || (props.profile.role === "admin" || props.profile.role === "coach" ? players[0]?.id : null);
+    if (!childId) return;
+    let active = true;
+    fetchCareerViewModel(childId).then(vm => {
+      if (active) setActiveCareerViewModel(vm);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [parentPlayers[0]?.id, players[0]?.id, props.profile.role]);
+
+  // Pobieranie profilu wybranego zawodnika w modalnym widoku (Stage P5)
+  useEffect(() => {
+    if (!selectedPlayer) {
+      setSelectedPlayerCareer(null);
+      setPlayerViewMode("elite");
+      return;
+    }
+    let active = true;
+    setSelectedPlayerCareer(createEmptyCareerViewModel("loading", { playerId: selectedPlayer.id }));
+    fetchCareerViewModel(selectedPlayer.id).then(vm => {
+      if (active) setSelectedPlayerCareer(vm);
+    }).catch(err => {
+      if (active) {
+        setSelectedPlayerCareer(createEmptyCareerViewModel("error", {
+          playerId: selectedPlayer.id,
+          errorMessage: err?.message || "Nie udało się załadować profilu zawodnika."
+        }));
+      }
+    });
+    return () => { active = false; };
+  }, [selectedPlayer?.id]);
 
   const [systemEvents, setSystemEvents] = useState<DeltaSystemEvent[]>([]);
   const [activeUrgentEvent, setActiveUrgentEvent] = useState<DeltaSystemEvent | null>(null);
@@ -2121,6 +2167,7 @@ export default function TeamHub(props:{
       </section>}
       {tab==="home"&&<>
         <DeltaEliteDashboard
+          careerViewModel={activeCareerViewModel || undefined}
           profile={props.profile}
           gameProfile={gameProfile}
           players={players}
@@ -2247,7 +2294,7 @@ export default function TeamHub(props:{
         players={players} stats={stats} trainingStats={trainingPlayerStats} chemistry={trainingChemistry} matches={matches} trainingSessions={trainingSessions} onOpenPlayer={openPlayerProfile}
       />}
 
-      {tab==="matches"&&<DeltaMatchHub20
+      {tab==="matches"&&<DeltaEliteMatchExperience
         matches={matches}
         players={players}
         attendance={attendance}
@@ -2324,28 +2371,21 @@ export default function TeamHub(props:{
         </div>}
       </section>}
 
-      {tab==="training"&&<DeltaTrainingCenter20
+      {tab==="training"&&<DeltaEliteTrainingExperience
         trainingSessions={trainingSessions}
         trainingAttendance={trainingAttendance}
         trainingGames={trainingGames}
-        trainingEvents={trainingEvents}
+        trainingGamePlayers={trainingGamePlayers}
         players={players}
-        trainingPlayerStats={trainingPlayerStats}
+        trainingStats={trainingPlayerStats}
         trainingChemistry={trainingChemistry}
-        chemistryNetwork={chemistryNetwork}
-        trainingAttendanceRank={trainingAttendanceRank}
-        trainingScorers={trainingScorers}
-        trainingAssisters={trainingAssisters}
-        trainingGA={trainingGA}
-        avgTrainingAttendance={avgTrainingAttendance}
         currentUserId={props.profile.id}
         currentUserRole={props.profile.role}
         parentPlayerIds={props.parentPlayerIds}
         canManageTraining={canManageTraining}
-        canManageTrainingAttendance={canManageTrainingAttendance}
+        canManageAttendance={canManageTrainingAttendance}
         onSetAttendance={handleSetTrainingAttendance}
-        onOpenPlayerProfile={openPlayerProfile}
-        onOpenTrainingKingModal={()=>setTrainingKingModalOpen(true)}
+        onSwitchToMatches={()=>setTab("matches")}
       />}
 
       {tab==="players"&&<section className="section v8-section-page v87-players-page v871-team-page">
@@ -3345,24 +3385,55 @@ export default function TeamHub(props:{
     {/* Bottom nav rendered cleanly by DeltaAppShell */}
 
     {selectedPlayer && (
-      <PlayerExperience3D
-        mode="modal"
-        isOpen={Boolean(selectedPlayer)}
-        player={selectedPlayer}
-        players={players}
-        parentPlayerIds={props.parentPlayerIds}
-        stats={stats}
-        trainingStats={trainingPlayerStats}
-        matches={matches}
-        attendance={attendance}
-        events={events}
-        trainingSessions={trainingSessions}
-        trainingAttendance={trainingAttendance}
-        chemistry={trainingChemistry}
-        onOpenMatch={(m, t) => openMatch(m, t)}
-        onOpenPlayer={(p) => openPlayerProfile(p)}
-        onClose={() => setSelectedPlayer(null)}
-      />
+      playerViewMode === "3d" ? (
+        <PlayerExperience3D
+          mode="modal"
+          isOpen={Boolean(selectedPlayer)}
+          player={selectedPlayer}
+          players={players}
+          parentPlayerIds={props.parentPlayerIds}
+          stats={stats}
+          trainingStats={trainingPlayerStats}
+          matches={matches}
+          attendance={attendance}
+          events={events}
+          trainingSessions={trainingSessions}
+          trainingAttendance={trainingAttendance}
+          chemistry={trainingChemistry}
+          onOpenMatch={(m, t) => openMatch(m, t)}
+          onOpenPlayer={(p) => openPlayerProfile(p)}
+          onClose={() => setSelectedPlayer(null)}
+        />
+      ) : (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/95 backdrop-blur-md flex flex-col p-2 sm:p-4 animate-fadeIn">
+          <div className="max-w-6xl w-full mx-auto flex items-center justify-between pb-3 border-b border-white/10 mb-4 shrink-0">
+            <div className="flex items-center gap-3">
+              <span className="text-amber-400 font-black tracking-wider text-xs sm:text-sm">DELTA ELITE 5.0 · PROFIL ZAWODNIKA</span>
+              <button
+                type="button"
+                onClick={() => setPlayerViewMode("3d")}
+                className="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white flex items-center gap-1.5 transition-colors min-h-[44px] min-w-[44px]"
+              >
+                <span>Szatnia 3D</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectedPlayer(null)}
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors min-h-[44px] min-w-[44px]"
+              aria-label="Zamknij profil"
+            >
+              <X size={20} />
+            </button>
+          </div>
+          <div className="max-w-6xl w-full mx-auto flex-1 pb-12">
+            <DeltaElitePlayerExperience
+              career={selectedPlayerCareer || createEmptyCareerViewModel("loading", { playerId: selectedPlayer.id })}
+              userRole={props.profile.role as any}
+            />
+          </div>
+        </div>
+      )
     )}
 
     {selectedMatch&&matchPlacement==="overlay"&&<MatchCenterModal
