@@ -1,0 +1,448 @@
+/* ==========================================================================
+   DELTA ELITE 5.0 — STAGE P7 PREMIUM FANTASY LEAGUE CSS
+   Tożsamość: DELTA FANTASY LEAGUE
+   Kolorystyka: Głęboki granat (#070c18), czarny (#030712), klubowa czerwień (#dc2626),
+                metaliczne złoto (#f59e0b), taktyczna zieleń boiska (#064e3b / #047857).
+   Format kadry: 8 zawodników (6 w pierwszym składzie + 2 na ławce).
+   Brak sztywnych pozycji, brak wymogu bramkarza.
+   Mobile-first: 320, 360, 390, 430, 768, 1024, 1440 px.
+   ========================================================================== */
+
+.e5-fantasy-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--delta-space-6, 24px);
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: var(--delta-space-4, 16px);
+  color: var(--delta-text-primary, #f8fafc);
+  background-color: var(--delta-bg-canvas, #070c18);
+  font-family: var(--delta-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  overflow-x: hidden;
+}
+
+@media (max-width: 480px) {
+  .e5-fantasy-container {
+    padding: var(--delta-space-3, 12px);
+    gap: var(--delta-space-4, 16px);
+  }
+}
+
+/* ==========================================================================
+   FANTASY HERO & MANAGER PROFILE
+   ========================================================================== */
+.e5-fantasy-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--delta-radius-xl, 16px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: 
+    linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.95) 100%),
+    url('/assets/elite/stadium-dusk.avif'),
+    radial-gradient(circle at 50% 20%, #1e1b4b 0%, #070c18 85%);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  padding: var(--delta-space-6, 24px);
+  min-height: 260px;
+}
+
+@media (max-width: 768px) {
+  .e5-fantasy-hero {
+    padding: var(--delta-space-4, 16px);
+    min-height: 220px;
+  }
+}
+
+.e5-fantasy-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--delta-space-4, 16px);
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .e5-fantasy-hero-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.e5-fantasy-badge-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+
+.e5-fantasy-title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 14px rgba(245, 158, 11, 0.5);
+}
+
+@media (max-width: 480px) {
+  .e5-fantasy-title {
+    font-size: 1.5rem;
+  }
+}
+
+.e5-fantasy-subtitle {
+  font-size: 0.95rem;
+  color: var(--delta-text-secondary, #94a3b8);
+  margin: 0;
+  max-width: 580px;
+}
+
+.e5-fantasy-stat-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.e5-fantasy-stat-box {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 18px;
+  border-radius: var(--delta-radius-lg, 12px);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.e5-fantasy-stat-box.gold {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.e5-fantasy-stat-val {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.e5-fantasy-stat-box.gold .e5-fantasy-stat-val {
+  color: #fbbf24;
+}
+
+/* ==========================================================================
+   TABS NAVIGATION
+   ========================================================================== */
+.e5-fantasy-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--delta-space-2, 8px);
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.e5-fantasy-nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.e5-fantasy-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--delta-radius-md, 8px);
+  border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.12));
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--delta-text-secondary, #94a3b8);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.e5-fantasy-tab-btn:hover {
+  background: rgba(30, 41, 59, 0.85);
+  color: #ffffff;
+}
+
+.e5-fantasy-tab-btn.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(220, 38, 38, 0.2) 100%);
+  border-color: #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+}
+
+/* ==========================================================================
+   GAMEWEEK DEADLINE BAR
+   ========================================================================== */
+.e5-gameweek-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--delta-radius-lg, 12px);
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 680px) {
+  .e5-gameweek-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.e5-deadline-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f87171;
+}
+
+.e5-chip-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.e5-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(30, 41, 59, 0.7);
+  color: var(--delta-text-secondary, #cbd5e1);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.e5-chip-btn.active {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-color: #f59e0b;
+  color: #000000;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+}
+
+/* ==========================================================================
+   TACTICAL SQUAD PITCH (6 STARTING PLAYERS + 2 BENCH)
+   ========================================================================== */
+.e5-pitch-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.e5-tactical-pitch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 380px;
+  max-height: 520px;
+  border-radius: var(--delta-radius-xl, 16px);
+  border: 2px solid rgba(16, 185, 129, 0.3);
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 80%),
+    linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .e5-tactical-pitch {
+    min-height: 360px;
+    padding: 16px 8px;
+  }
+}
+
+.e5-pitch-lines {
+  position: absolute;
+  inset: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.e5-pitch-center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.e5-pitch-center-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.e5-starting-six-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.e5-player-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.2s ease;
+}
+
+.e5-player-pin:hover {
+  transform: scale(1.05);
+}
+
+.e5-player-pin-card {
+  position: relative;
+  width: 72px;
+  height: 96px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.e5-player-pin-card.captain {
+  border-color: #f59e0b;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+}
+
+.e5-captain-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.e5-player-pin-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 2px 8px;
+  border-radius: 4px;
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.e5-player-pin-points {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+/* BENCH SECTION (2 PLAYERS) */
+.e5-bench-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--delta-radius-lg, 12px);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.e5-bench-grid {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   TRANSFER CENTER & LEAGUE STANDINGS
+   ========================================================================== */
+.e5-standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.e5-standings-table th {
+  padding: 12px 14px;
+  text-align: left;
+  color: var(--delta-text-muted, #94a3b8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.e5-standings-table td {
+  padding: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.e5-rank-number {
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+.e5-rank-number.top {
+  color: #ef4444;
+}
