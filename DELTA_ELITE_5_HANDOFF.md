@@ -45,6 +45,14 @@ Nie wykonano wiarygodnych pomiarów LCP/INP/CLS, ponieważ wymagają uruchomione
 - P9: pełna macierz mobile i pomiary wydajności.
 - P10: zrzuty przed/po, role DEV LAB i regresja wizualna.
 
+## Aktualizacja P2/P3: Gotowość do integracji z Career Engine (DELTA-052A)
+
+- Przeanalizowano w trybie read-only kontrakt `CareerViewModel` oraz dokumentację dostarczoną przez Antigravity z `D:\DELTA\DELTA_CAREER_ENGINE` (`commit 7f9f81da`).
+- Utworzono dokument architektoniczny `DELTA_ELITE_5_CAREER_ENGINE_INTEGRATION_PLAN.md`.
+- Sprawdzono ancestry: wspólny przodek obu gałęzi to `2c209e6`. Zbiory zmienianych plików są całkowicie rozłączne (brak konfliktów w plikach domenowych/stylach).
+- Komponenty `DeltaEliteDashboard.tsx` oraz `DeltaStatusPanel` są w pełni przygotowane do obsłużenia 6 stanów `CareerDataStatus` (`ready`, `loading`, `empty`, `restricted`, `unavailable`, `error`).
+- Zgodnie z wytycznymi nie wykonano merge, cherry-pick ani modyfikacji bazy danych. Integracja nastąpi na etapie P3/P5 przez wspólny kontrakt danych.
+
 ## Kolejny bezpieczny krok
 
 Rozpocząć P2 od `DeltaTrainingCenter20`, `SmartCalendarPro` i `DeltaMatchHub20`, ponieważ mają największą liczbę lokalnych stylów i będą najlepszym testem nowych prymitywów bez zmiany logiki danych.

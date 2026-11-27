@@ -59,7 +59,7 @@ import { DeltaSocialFeedModal } from "./social/DeltaSocialFeedModal";
 import { DeltaTrophyCabinetModal } from "./social/DeltaTrophyCabinetModal";
 import { DeltaSafeTradingModal } from "./social/DeltaSafeTradingModal";
 import DeltaHomePrioritySection from "./DeltaHomePrioritySection";
-import { DeltaCinematicDashboard } from "./dashboard";
+import { DeltaEliteDashboard } from "./dashboard";
 import { computeHomePriorities } from "@/lib/home/priority-engine";
 import { calculatePlayerAchievements, calculatePlayerRecords } from "@/lib/achievements/engine";
 import type { UserPermissions } from "@/lib/permissions";
@@ -2120,40 +2120,29 @@ export default function TeamHub(props:{
         </div>
       </section>}
       {tab==="home"&&<>
-        <DeltaCinematicDashboard
+        <DeltaEliteDashboard
           profile={props.profile}
           gameProfile={gameProfile}
           players={players}
-          matches={matches}
           nextMatch={nextMatch}
           nextMatchCountdown={nextMatchCountdown}
           nextPresent={nextPresent}
           attendance={attendance}
-          parentPlayerIds={props.parentPlayerIds}
           myChild={parentPlayers[0] || null}
           nextTraining={nextTraining}
           trainingSessions={trainingSessions}
-          news={news}
           unreadNewsCount={unreadNewsCount}
-          readNewsMap={readNewsMap}
-          clubUpdates={clubUpdates}
           homePriorityData={homePriorityData}
-          teamSummary={teamSummary}
-          teamGoalTarget={teamGoalTarget}
-          teamGoalProgress={teamGoalProgress}
-          currentWinStreak={currentWinStreak}
-          currentUnbeatenStreak={currentUnbeatenStreak}
           recentMatches={recentMatches}
-          scorersRanking={scorersRanking}
-          assistsRanking={assistsRanking}
           stats={stats}
-          onSelectTab={(t: any, p?: any) => handleSelectTab(t)}
+          trainingPlayerStats={trainingPlayerStats}
+          playerAchievements={parentPlayers[0] ? playerAchievements(parentPlayers[0]) as [string, boolean, string][] : []}
+          onSelectTab={(t: any) => handleSelectTab(t)}
           onOpenModalAction={handleOpenModalAction}
-          onTriggerIntro={() => setCinematicActive(true)}
           openMatch={openMatch}
           openPlayerProfile={openPlayerProfile}
           staff={staff}
-          canManageMatches={canManageMatches}
+          onSetMatchAttendance={setParentAttendance}
         />
 
         {selectedMatch&&matchPlacement==="home"&&<div id="home-match-center" className="v110-home-match-center my-4"><MatchCenterModal

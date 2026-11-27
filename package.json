@@ -21,6 +21,8 @@
     "test:navigation": "node --test --experimental-strip-types tests/navigation-v3.test.ts",
     "test:dashboard-v4": "node --test --experimental-strip-types tests/cinematic-dashboard-v4.test.ts",
     "test:dashboard-v4-2": "node --test --experimental-strip-types tests/dashboard-v4-2-redesign.test.ts",
+    "test:dashboard-elite5": "node --test --experimental-strip-types tests/dashboard-elite5.test.ts",
+    "test:dashboard-elite5:e2e": "node --experimental-strip-types tests/dashboard-elite5-responsive.e2e.ts",
     "test:oauth": "node --test --experimental-strip-types tests/oauth-preview-redirect.test.ts"
   },
   "dependencies": {

@@ -147,19 +147,19 @@ test("V4 Design System 2.0 Primitives Integration", () => {
   assert.ok(code.includes("<DeltaSectionHeader"), "Uses DeltaSectionHeader for consistent hierarchy");
 });
 
-test("V4 TeamHub Integration — Seamless Replacement with V3 Preservation", () => {
+test("ELITE 5 TeamHub Integration — Premium dashboard with V3 navigation preserved", () => {
   const teamHubCode = fs.readFileSync(
     path.join(rootDir, "components/TeamHub.tsx"),
     "utf8"
   );
 
   assert.ok(
-    teamHubCode.includes("import { DeltaCinematicDashboard } from \"./dashboard\";"),
-    "TeamHub imports DeltaCinematicDashboard"
+    teamHubCode.includes("import { DeltaEliteDashboard } from \"./dashboard\";"),
+    "TeamHub imports DeltaEliteDashboard"
   );
   assert.ok(
-    teamHubCode.includes("<DeltaCinematicDashboard"),
-    "TeamHub renders DeltaCinematicDashboard"
+    teamHubCode.includes("<DeltaEliteDashboard"),
+    "TeamHub renders DeltaEliteDashboard"
   );
   assert.ok(
     teamHubCode.includes("<DeltaAppShell"),
