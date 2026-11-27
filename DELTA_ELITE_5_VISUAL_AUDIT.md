@@ -30,7 +30,8 @@ Zakres: rzeczywiste trasy, `TeamHub`, panel administracyjny, komponenty treningu
 - Training Center: objęte etapem P4; zaimplementowano `DeltaEliteTrainingExperience` z Cinematic Training Hero, Training Check-In (RSVP vs zweryfikowana obecność trenera +40 XP), Training Battle ze wsparciem dla dowolnych składów (brak blokady na 5v5), blokiem Performance & Attendance oraz Training History.
 - Player Passport & Road to Glory: objęte etapem P5; zaimplementowano `DeltaElitePlayerExperience` z Cinematic Player Hero, Personal Locker Room, Sport Passport, Road to Glory, Career Timeline, Sport XP Progression, Achievement Vault oraz Personal Records, w 100% zintegrowane z kontraktem CareerViewModel.
 - Collection & Inferno: objęte etapem P6; zaimplementowano `DeltaEliteCollectionExperience` z Cinematic INFERNO Hub, Premium Albumem Kart, Sklepem Paczek, statycznym fallbackiem animacji Walkout oraz postępem kolekcji DELTA DARK INFERNO.
-- Calendar, Fantasy/League, Parent/Coach/Admin: zinwentaryzowane; nie zmieniono ich logiki.
+- Fantasy & DELTA GAME INFERNO: objęte etapem P7; zaimplementowano `DeltaEliteGameExperience` z Cinematic Game Hero, Typerem Meczowym, Bitwą Kart 1v1 / 3v3, Codziennym Kołem Fortuny ze ścisłą blokadą wielokrotnego zakręcenia, Misjami Klubowymi i Tabelą Liderów.
+- Calendar, Parent/Coach/Admin: zinwentaryzowane; nie zmieniono ich logiki.
 - Powiadomienia, ustawienia i menu Więcej: korzystają ze wspólnego shellu, ale wymagają dalszego ujednolicenia modal surfaces.
 
 ## Zasady implementacji

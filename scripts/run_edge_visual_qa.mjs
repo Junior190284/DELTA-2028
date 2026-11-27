@@ -16,7 +16,8 @@ const ROUTES = [
   { url: 'http://127.0.0.1:3044/preview/match-experience', prefix: 'p3_match' },
   { url: 'http://127.0.0.1:3044/preview/training-experience', prefix: 'p4_training' },
   { url: 'http://127.0.0.1:3044/preview/player-experience', prefix: 'p5_player' },
-  { url: 'http://127.0.0.1:3044/preview/collection-experience', prefix: 'p6_collection' }
+  { url: 'http://127.0.0.1:3044/preview/collection-experience', prefix: 'p6_collection' },
+  { url: 'http://127.0.0.1:3044/preview/game-experience', prefix: 'p7_game' }
 ];
 
 async function run() {

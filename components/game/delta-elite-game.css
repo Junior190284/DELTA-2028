@@ -1,0 +1,485 @@
+/* ==========================================================================
+   DELTA ELITE 5.0 — STAGE P7 PREMIUM FANTASY & DELTA GAME INFERNO CSS
+   Stylistyka: DELTA DARK INFERNO — granat (#070c18), czarny (#030712),
+               płonąca czerwień (#dc2626 / #ef4444), złoto (#f59e0b / #d97706), neonowy błękit/fiolet.
+   Mobile-first: 320, 360, 390, 430, 768, 1024, 1440 px
+   Zero horizontal overflow, touch targets >= 44px, WCAG contrast >= 4.5:1
+   ========================================================================== */
+
+.e5-game-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--delta-space-6, 24px);
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: var(--delta-space-4, 16px);
+  color: var(--delta-text-primary, #f8fafc);
+  background-color: var(--delta-bg-canvas, #070c18);
+  font-family: var(--delta-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  overflow-x: hidden;
+}
+
+@media (max-width: 480px) {
+  .e5-game-container {
+    padding: var(--delta-space-3, 12px);
+    gap: var(--delta-space-4, 16px);
+  }
+}
+
+/* ==========================================================================
+   P7.1 CINEMATIC GAME & FANTASY HERO
+   ========================================================================== */
+.e5-game-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--delta-radius-xl, 16px);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: 
+    linear-gradient(180deg, rgba(7, 12, 24, 0.5) 0%, rgba(7, 12, 24, 0.96) 100%),
+    url('/assets/elite/game-inferno-arena.webp'),
+    radial-gradient(circle at 50% 20%, #450a0a 0%, #070c18 85%);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 16px 40px rgba(220, 38, 38, 0.25);
+  overflow: hidden;
+  padding: var(--delta-space-6, 24px);
+  min-height: 280px;
+}
+
+@media (max-width: 768px) {
+  .e5-game-hero {
+    padding: var(--delta-space-4, 16px);
+    min-height: 240px;
+  }
+}
+
+.e5-game-hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--delta-space-4, 16px);
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .e5-game-hero-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.e5-game-badge-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(220, 38, 38, 0.45);
+  color: #f87171;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+
+.e5-game-title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 14px rgba(220, 38, 38, 0.6);
+}
+
+@media (max-width: 480px) {
+  .e5-game-title {
+    font-size: 1.5rem;
+  }
+}
+
+.e5-game-subtitle {
+  font-size: 0.95rem;
+  color: var(--delta-text-secondary, #94a3b8);
+  margin: 0;
+  max-width: 580px;
+}
+
+.e5-game-stats-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.e5-game-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--delta-radius-lg, 12px);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.e5-game-stat-pill.fire {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.e5-stat-pill-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--delta-accent-gold, #f59e0b);
+}
+
+.e5-game-stat-pill.fire .e5-stat-pill-val {
+  color: #f87171;
+}
+
+/* ==========================================================================
+   NAVIGATION TABS
+   ========================================================================== */
+.e5-game-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--delta-space-2, 8px);
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.e5-game-nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.e5-game-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--delta-radius-md, 8px);
+  border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.12));
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--delta-text-secondary, #94a3b8);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.e5-game-tab-btn:hover {
+  background: rgba(30, 41, 59, 0.85);
+  color: #ffffff;
+}
+
+.e5-game-tab-btn.active {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.3) 0%, rgba(245, 158, 11, 0.2) 100%);
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+}
+
+/* ==========================================================================
+   P7.2 FANTASY LEAGUE & TYPER ARENA
+   ========================================================================== */
+.e5-fantasy-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--delta-space-4, 16px);
+}
+
+@media (min-width: 900px) {
+  .e5-fantasy-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.e5-typer-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--delta-space-4, 16px);
+  padding: var(--delta-space-5, 20px);
+  border-radius: var(--delta-radius-lg, 12px);
+  border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.1));
+  background: linear-gradient(135deg, #111827 0%, #0b101d 100%);
+}
+
+.e5-typer-match-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 600px) {
+  .e5-typer-match-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.e5-typer-teams {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.e5-typer-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.e5-typer-score-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(30, 41, 59, 0.8);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.e5-typer-score-btn:hover {
+  background: rgba(245, 158, 11, 0.3);
+  border-color: #f59e0b;
+}
+
+.e5-typer-score-display {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #f59e0b;
+  min-width: 32px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   P7.3 CARD BATTLE ARENA (1v1 / 3v3)
+   ========================================================================== */
+.e5-battle-arena-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--delta-space-4, 16px);
+  padding: var(--delta-space-5, 20px);
+  border-radius: var(--delta-radius-lg, 12px);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(220, 38, 38, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, #161224 0%, #0a0b16 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.e5-battle-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+}
+
+@media (min-width: 680px) {
+  .e5-battle-stage {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+}
+
+.e5-battle-card-slot {
+  width: 200px;
+  height: 280px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.e5-battle-card-slot.player {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, #0f172a 100%);
+}
+
+.e5-battle-card-slot.opponent {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, #0f172a 100%);
+}
+
+.e5-battle-vs-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.5);
+}
+
+.e5-action-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--delta-radius-md, 8px);
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+}
+
+.e5-action-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  transform: translateY(-2px);
+}
+
+.e5-action-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   P7.4 DAILY INFERNO SPIN (KOŁO FORTUNY Z BLOKADĄ PODWÓJNEGO SPINA)
+   ========================================================================== */
+.e5-spin-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: var(--delta-radius-lg, 12px);
+  background: linear-gradient(180deg, #111827 0%, #070c18 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  text-align: center;
+}
+
+.e5-wheel-placeholder {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 6px solid #f59e0b;
+  background: radial-gradient(circle, #7f1d1d 0%, #1e1b4b 70%, #0a0b16 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.35);
+  transition: transform 3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.e5-wheel-pointer {
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 10px);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 20px solid #f59e0b;
+  z-index: 5;
+}
+
+.e5-streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   P7.5 & P7.6 SMART MISSIONS & SOCIAL SHOWDOWN LEADERBOARD
+   ========================================================================== */
+.e5-missions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--delta-space-3, 12px);
+}
+
+.e5-mission-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.08));
+}
+
+.e5-mission-card.completed {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(15, 23, 42, 0.8) 100%);
+}
+
+.e5-leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.e5-leaderboard-table th {
+  padding: 10px 14px;
+  text-align: left;
+  color: var(--delta-text-muted, #64748b);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.e5-leaderboard-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.e5-leaderboard-rank {
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+.e5-leaderboard-rank.top {
+  color: #ef4444;
+}

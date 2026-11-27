@@ -38,6 +38,10 @@ Istniejące autoryzowane stadiony, herby, karty oraz filmy walkout pozostają pr
 | Matchday pack art | Pack Store matchday pack | WebP 3:4 | 900×1200, ≤150 KB | Professional matchday special card pack, dark navy carbon fiber texture with subtle silver and cyan foil bands, clean official look | `public/assets/elite/matchday-pack-art.webp` |
 | Legend walkout stage | Legendary Walkout reveal background | WebP/AVIF 16:9 | 1920×1080, ≤250 KB | Grand European illuminated stadium at midnight, golden spark shower and slow smoke plumes from sideline pyrotechnics, dark pitch turf, regal atmosphere | `public/assets/elite/legend-walkout-stage.webp` |
 | Card foil shimmer FX | Card Detail inspect overlay | transparent WebP 1:1 | 1024×1024, ≤80 KB | Prismatic radial holographic foil reflection pattern, transparent background, soft specular highlights, ultra-fine chromatic dispersion | `public/assets/elite/card-foil-shimmer.webp` |
+| Game inferno arena | Fantasy & Game Hero desktop | WebP/AVIF 16:9 | 2560×1440, ≤310 KB | Futuristic esports stadium arena, glowing neon red and amber field markings, dark metallic stadium seating, volcanic crimson volumetric haze, broadcast gaming arena | `public/assets/elite/game-inferno-arena.webp` |
+| Battle arena background | Card Battle 1v1 / 3v3 stage | WebP/AVIF 16:9 | 1920×1080, ≤260 KB | Dark cyber-colosseum pitch, central glowing crimson vs amber battle circle, tactical holographic lines, no text, esports atmosphere | `public/assets/elite/battle-arena-bg.webp` |
+| Daily spin wheel texture | Daily Inferno Spin Wheel surface | transparent WebP 1:1 | 1024×1024, ≤120 KB | Radial ornate gold and crimson prize wheel segments with brushed metallic borders, glowing center hub with DELTA devil flame insignia | `public/assets/elite/daily-spin-wheel.webp` |
+| Typer predictor stadium | Match Typer leaderboard card | WebP 16:9 | 1920×1080, ≤240 KB | High-tech sports analytics control center overlooking night match stadium, floating semi-transparent scoreboard interfaces, calm navy atmosphere | `public/assets/elite/typer-stadium-bg.webp` |
 
 ## Budżet i ładowanie
 
