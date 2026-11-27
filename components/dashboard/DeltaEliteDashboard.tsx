@@ -208,7 +208,7 @@ export default function DeltaEliteDashboard({
   const nextAchievement = playerAchievements.find(([, unlocked]) => !unlocked) ?? null;
   const featuredCollectionPlayer = collection.featuredPlayerId
     ? players.find((item) => item.id === collection.featuredPlayerId) || null
-    : player;
+    : null;
 
   const playerMatchAttendance = useMemo(() => {
     if (!player) return null;
@@ -393,7 +393,7 @@ export default function DeltaEliteDashboard({
           ) : (
             <div className="e5-collection-content">
               <div className="e5-card-preview">
-                {featuredCollectionPlayer ? <PlayerCard player={featuredCollectionPlayer} size="sm" interactive={false} stats={stats[featuredCollectionPlayer.id]} /> : <div className="e5-card-placeholder"><Shield size={34} /><span>PIERWSZA KARTA CZEKA</span></div>}
+                {featuredCollectionPlayer ? <PlayerCard player={featuredCollectionPlayer} size="sm" interactive={false} showFlip={false} stats={stats[featuredCollectionPlayer.id]} /> : <div className="e5-card-placeholder"><Shield size={34} /><span>PIERWSZA KARTA CZEKA</span></div>}
               </div>
               <div className="e5-collection-summary">
                 <div><small>KARTY W ALBUMIE</small><strong>{collection.owned}{collection.total ? ` / ${collection.total}` : ""}</strong></div>

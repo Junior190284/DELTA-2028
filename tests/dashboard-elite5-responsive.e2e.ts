@@ -49,6 +49,18 @@ async function assertLayout(page: Page, width: number) {
       assert.equal(overlap, false, `${width}px: quick actions ${a}/${b} overlap`);
     }
   }
+
+  const collectionParts = await page.locator(".e5-collection-content:visible").evaluateAll((containers) => containers.map((container) => {
+    const preview = container.querySelector(".e5-card-preview > *")?.getBoundingClientRect();
+    const summary = container.querySelector(".e5-collection-summary")?.getBoundingClientRect();
+    return preview && summary ? { previewRight: preview.right, summaryLeft: summary.left, previewBottom: preview.bottom, summaryTop: summary.top } : null;
+  }).filter(Boolean));
+  for (const part of collectionParts) {
+    if (!part) continue;
+    const horizontalOverlap = part.previewRight > part.summaryLeft + 1;
+    const verticalSeparation = part.previewBottom <= part.summaryTop + 1;
+    assert.ok(!horizontalOverlap || verticalSeparation, `${width}px: collection card overlaps album summary`);
+  }
   return metrics;
 }
 

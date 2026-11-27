@@ -26,6 +26,15 @@ Do sprawdzenia w DELTA DEV LAB dla Parent A/B, Coach A/B, Admin QA i Player QA.
 - Reduced motion nie uruchamia dekoracyjnych animacji ani hover lift.
 - Brak zdjęcia, brak wydarzeń i funkcja wymagająca migracji mają bezpieczny fallback.
 
+## P2 — wykonana walidacja dashboardu (2026-11-27)
+
+Automatyczny Edge Playwright sprawdził portretowo 320, 360, 390, 430, 768, 1024 i 1440 px. Wynik: 7/7 bez poziomego overflow, kolizji Quick Actions i kolekcji, targetów poniżej 44 px, `video` oraz `canvas`. Potwierdzono stany `empty`, `error` i `restricted`; loading jest pokryty testem komponentu. `prefers-reduced-motion` ma wyłączone dekoracyjne animacje i hover lift.
+
+- Wyniki: `screenshots/delta-elite5-p2/qa-results.json`.
+- Po: `after-390.png`, `after-1440.png`.
+- Przed: `before-390.png`, `before-1440.png`.
+- Ręczna sesja wszystkich ról DEV LAB pozostaje otwarta; preview używa wyłącznie jawnie oznaczonych danych syntetycznych.
+
 ## Status etapu P1-P4
 
 - [x] Semantyczne tokeny i experience themes.

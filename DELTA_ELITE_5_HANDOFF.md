@@ -63,3 +63,12 @@ Nie wykonano wiarygodnych pomiarów LCP/INP/CLS, ponieważ wymagają uruchomione
 
 Rozpocząć Etap P4: Training Center (Unified Training Live Stats, ćwiczenia, frekwencja z zachowaniem 0 XP dla RSVP) oraz Smart Calendar Pro.
 
+## P2 — domknięcie walidacji dashboardu (2026-11-27)
+
+- Zakres P2 został nadpisany najnowszym briefem: zamiast pierwotnie planowanej migracji kart wykonano premium dashboard, z zachowaniem prymitywów i kontraktów P1.
+- `DeltaEliteDashboard` korzysta z rzeczywistych modeli TeamHub, istniejącego API kolekcji oraz istniejących akcji/nawigacji; nie zmieniono Supabase, ekonomii, XP, nagród ani uprawnień.
+- Dodatkowe poprawki QA: wyłączono obracanie nieinteraktywnej karty podglądu, pusty album nie pokazuje karty zawodnika i usunięto kolizję karta–podsumowanie na mobile.
+- Walidacja: TypeScript pass; build Next.js 35/35 stron pass; testy jednostkowe/regresyjne 41/41; Edge Playwright 7/7 szerokości oraz stany empty/error/restricted pass.
+- Screenshoty i surowe metryki są w `screenshots/delta-elite5-p2/`.
+- W trakcie pracy HEAD został równolegle przesunięty z `dee0563` przez P2 `23047b4` aż do P6 `34286bd`. Nie wykonano merge, pull, push ani ingerencji w równoległy worktree; niniejsze domknięcie dotyczy wyłącznie P2.
+
