@@ -46,3 +46,11 @@ Statusy gotowości integracyjnej:
 - **`PREVIEW_ONLY`**: 4 moduły (Match Hub, Training Center, Pack Opening, Fantasy League).
 - **`BLOCKED` (DEFERRED)**: 1 moduł (Gaming Zone — RPG 3D).
 - **`NOT_VERIFIED`**: 0 modułów.
+
+
+## Aktualizacja P10.4 — Kolekcja i Paczki (2026-11-27)
+| Obszar | Komponent produkcyjny | Źródło autorytatywne | Status |
+|---|---|---|---|
+| Trasa `/collection` | `app/collection/page.tsx` + `DeltaEliteCollectionLive` | `GET /api/cards/collection` | Zintegrowano (P10.4) |
+| Zakup & otwarcie paczki | `DeltaEliteCollectionLive` -> `DeltaEliteCollectionExperience` | `POST /api/cards/buy-pack`, `POST /api/cards/open-pack` (`open_pack_atomic`) | Atomowe + Idempotency-Key |
+| Walkout & fallback | `DeltaEliteCollectionExperience` (`poster`, `preload="metadata"`, `onError`) | `/media/walkouts/*.mp4` + `*.webp` | Zweryfikowano (Dev Lab + Mobile QA) |

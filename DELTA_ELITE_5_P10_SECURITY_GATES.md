@@ -49,3 +49,9 @@ Audyt bezpieczeństwa architektury wizualnej i integracyjnej DELTA ELITE 5.0.
 | **Budżet Transferu i Zasobów (PERF-01)** | **PASSED (5 KB transferu)** | Brak ładowania plików MP3 w konstruktorze, brak autoodtwarzania wideo. Transfer początkowy na 390px cold cache: 5 KB (limit <1.5 MB). |
 | **Cele Dotykowe (P10/Touch)** | **PASSED (100% ≥ 44 px)** | Wszystkie interaktywne elementy spełniają wymóg minimum 44x44 px na wszystkich 7 testowanych viewportach (320–1440 px). Zero poziomego overflow. |
 
+
+
+## Bramki P10.3.3 & P10.4 (2026-11-27)
+- **Transfer Dashboard 390 px (cold cache, CDP `encodedDataLength`):** `1370.96 KB` (< `1.5 MB` PASS).
+- **Atomowość i idempotencja otwierania paczek (`open_pack_atomic`):** Równoległe żądania (`200` / `409`), retry z `Idempotency-Key`, brak podwójnego zapisu do `user_cards`, brak wpływu na `totalSportsXp` — PASS (`11/11` w `tests/p10_4_collection_devlab.test.ts`).
+- **Izolacja kontrolek demo (`+100 DP`):** Brak w `app/collection` i `DeltaEliteCollectionLive` (wyłącznie `/preview/collection-experience`).
