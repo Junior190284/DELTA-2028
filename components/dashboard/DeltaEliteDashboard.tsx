@@ -126,7 +126,7 @@ function dateLabel(value?: string | null) {
 
 function TeamCrest({ team }: { team: string }) {
   const src = getTeamLogo(team);
-  if (src) return <img className="e5-team-crest" src={src} alt={`Herb ${formatTeamName(team)}`} />;
+  if (src) return <img className="e5-team-crest" src={src} alt={`Herb ${formatTeamName(team)}`} loading="lazy" decoding="async" />;
   const initials = team.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
   return <span className="e5-team-crest e5-team-crest-fallback" aria-label={formatTeamName(team)}>{initials || "KL"}</span>;
 }
@@ -212,23 +212,43 @@ export default function DeltaEliteDashboard({
   const matchStats = player ? stats[player.id] : null;
   const trainingStats = player ? trainingPlayerStats[player.id] : null;
 
-  // Autorytatywne dane z Career Engine (jeśli dostępne) lub fallback na gameProfile
+  // Autorytatywne dane z Career Engine (jeśli dostępne) lub fallback na gameProfile (tylko w trybie legacy)
   const level = useMemo(() => {
-    if (careerSummary && careerSummary.isReady) {
-      return {
-        level: careerSummary.currentLevel,
-        currentLevelXP: careerSummary.sportsXp,
-        nextLevelXP: careerSummary.nextLevelTarget,
-        progressPercent: careerSummary.levelProgressPercent,
-        title: careerSummary.levelTitle,
-      };
+    if (careerSummary) {
+      if (careerSummary.isReady) {
+        return {
+          level: careerSummary.currentLevel,
+          currentLevelXP: careerSummary.sportsXp,
+          nextLevelXP: careerSummary.nextLevelTarget,
+          progressPercent: careerSummary.levelProgressPercent,
+          title: careerSummary.levelTitle,
+        };
+      }
+      if (careerSummary.isEmpty) {
+        return {
+          level: 1,
+          currentLevelXP: 0,
+          nextLevelXP: 400,
+          progressPercent: 0,
+          title: "Nowicjusz",
+        };
+      }
+      // W stanach restricted, unavailable, error, loading - BEZWZGLĘDNIE NIE używamy gameProfile,
+      // aby nie wyciekły nieaktualne, fikcyjne lub cudze dane z innego profilu (IDOR / data leak protection)
+      return null;
     }
+    // Wyłącznie w trybie legacy (gdy Career Engine w ogóle nie jest podłączony do komponentu)
     return gameProfile?.levelInfo ?? null;
   }, [careerSummary, gameProfile]);
 
-  const effectiveStreak = careerSummary && careerSummary.isReady
-    ? careerSummary.attendanceStreak
-    : gameProfile?.activityStreak;
+  const effectiveStreak = useMemo(() => {
+    if (careerSummary) {
+      if (careerSummary.isReady) return careerSummary.attendanceStreak;
+      if (careerSummary.isEmpty) return 0;
+      return null;
+    }
+    return typeof gameProfile?.activityStreak === "number" ? gameProfile.activityStreak : null;
+  }, [careerSummary, gameProfile]);
 
   const unlockedAchievements = playerAchievements.filter(([, unlocked]) => unlocked);
   const nextAchievement = playerAchievements.find(([, unlocked]) => !unlocked) ?? null;
@@ -369,22 +389,30 @@ export default function DeltaEliteDashboard({
 
         <aside className="e5-player-passport" aria-label="Player Passport">
           {player ? (
-            <>
-              <div className="e5-player-photo"><PlayerPhoto playerId={player.id} /></div>
-              <div className="e5-player-identity">
-                <span className="e5-kicker">PLAYER PASSPORT</span>
-                <h2>{player.display_name}</h2>
-                <div className="e5-player-meta"><span>#{player.shirt_number || "–"}</span><span>{player.position || "Zawodnik"}</span><span>Rocznik 2018</span></div>
-                {level ? (
-                  <div className="e5-xp-row"><DeltaProgressRing value={level.progressPercent} label="Postęp do kolejnego poziomu" size={74}><strong>{level.level}</strong></DeltaProgressRing><div><small>{level.title}</small><b>{level.currentLevelXP}/{level.nextLevelXP} XP</b><span>{level.progressPercent}% do kolejnego poziomu</span></div></div>
-                ) : <div className="e5-unavailable-note">Postęp XP jest obecnie niedostępny.</div>}
-                <div className="e5-badge-row" aria-label="Ostatnie osiągnięcia">
-                  {unlockedAchievements.slice(-3).map(([name]) => <span key={name}><Medal size={14} /> {name}</span>)}
-                  {!unlockedAchievements.length && <span><Award size={14} /> Pierwsze osiągnięcie czeka</span>}
+            careerSummary && careerSummary.isRestricted ? (
+              <DeltaStatusPanel status="restricted" title="Paszport zastrzeżony" description={careerSummary.restrictedReason || "Brak uprawnień do tego profilu (ochrona danych dziecka)."} icon={<Shield size={34} />} />
+            ) : careerSummary && careerSummary.isUnavailable ? (
+              <DeltaStatusPanel status="unavailable" title="Paszport niedostępny" description={careerSummary.errorMessage || "Nie odnaleziono profilu zawodnika w Career Engine."} icon={<Shield size={34} />} />
+            ) : careerSummary && careerSummary.status === "error" ? (
+              <DeltaStatusPanel status="error" title="Błąd paszportu" description={careerSummary.errorMessage || "Wystąpił błąd podczas ładowania paszportu."} icon={<Shield size={34} />} />
+            ) : (
+              <>
+                <div className="e5-player-photo"><PlayerPhoto playerId={player.id} /></div>
+                <div className="e5-player-identity">
+                  <span className="e5-kicker">PLAYER PASSPORT</span>
+                  <h2>{player.display_name}</h2>
+                  <div className="e5-player-meta"><span>#{player.shirt_number || "–"}</span><span>{player.position || "Zawodnik"}</span><span>Rocznik 2018</span></div>
+                  {level ? (
+                    <div className="e5-xp-row"><DeltaProgressRing value={level.progressPercent} label="Postęp do kolejnego poziomu" size={74}><strong>{level.level}</strong></DeltaProgressRing><div><small>{level.title}</small><b>{level.currentLevelXP}/{level.nextLevelXP} XP</b><span>{level.progressPercent}% do kolejnego poziomu</span></div></div>
+                  ) : <div className="e5-unavailable-note">Postęp XP jest obecnie niedostępny.</div>}
+                  <div className="e5-badge-row" aria-label="Ostatnie osiągnięcia">
+                    {unlockedAchievements.slice(-3).map(([name]) => <span key={name}><Medal size={14} /> {name}</span>)}
+                    {!unlockedAchievements.length && <span><Award size={14} /> Pierwsze osiągnięcie czeka</span>}
+                  </div>
+                  <DeltaButton variant="outline" size="sm" touchTarget onClick={() => openPlayerProfile(player)}>OTWÓRZ PROFIL <ChevronRight size={15} /></DeltaButton>
                 </div>
-                <DeltaButton variant="outline" size="sm" touchTarget onClick={() => openPlayerProfile(player)}>OTWÓRZ PROFIL <ChevronRight size={15} /></DeltaButton>
-              </div>
-            </>
+              </>
+            )
           ) : (
             <DeltaStatusPanel status="restricted" title="Player Passport niedostępny" description="To konto nie ma przypisanego zawodnika. Widok drużynowy pozostaje aktywny." icon={<Shield size={34} />} />
           )}
@@ -402,38 +430,46 @@ export default function DeltaEliteDashboard({
         <article className="e5-road-panel">
           <div className="e5-section-heading"><div><span className="e5-kicker">ROAD TO GLORY</span><h2>Rozwój zawodnika</h2></div><Trophy size={25} /></div>
           {player ? (
-            <>
-              <div className="e5-road-level">
-                <div>
-                  <small>AKTUALNY POZIOM</small>
-                  <strong>{level ? `${level.level} · ${level.title}` : "Dane XP niedostępne"}</strong>
-                  {careerSummary && careerSummary.isReady && (
-                    <span style={{ display: "block", color: "#fbbf24", fontSize: "0.75rem", marginTop: "2px", fontWeight: 600 }}>
-                      {careerSummary.sportsXp} Sports XP (Zweryfikowane)
-                    </span>
+            careerSummary && careerSummary.isRestricted ? (
+              <DeltaStatusPanel status="restricted" title="Dostęp Ograniczony (IDOR)" description={careerSummary.restrictedReason || "Profil zawodnika wymaga autoryzacji rodzica lub trenera klubu DELTA."} />
+            ) : careerSummary && careerSummary.isUnavailable ? (
+              <DeltaStatusPanel status="unavailable" title="Rozwój niedostępny" description={careerSummary.errorMessage || "Nie odnaleziono profilu zawodnika w silniku kariery."} />
+            ) : careerSummary && careerSummary.status === "error" ? (
+              <DeltaStatusPanel status="error" title="Błąd silnika kariery" description={careerSummary.errorMessage || "Nie udało się pobrać danych rozwoju."} />
+            ) : (
+              <>
+                <div className="e5-road-level">
+                  <div>
+                    <small>AKTUALNY POZIOM</small>
+                    <strong>{level ? `${level.level} · ${level.title}` : "Dane XP niedostępne"}</strong>
+                    {careerSummary && careerSummary.isReady && (
+                      <span style={{ display: "block", color: "#fbbf24", fontSize: "0.75rem", marginTop: "2px", fontWeight: 600 }}>
+                        {careerSummary.sportsXp} Sports XP (Zweryfikowane)
+                      </span>
+                    )}
+                  </div>
+                  {typeof effectiveStreak === "number" && (
+                    <DeltaBadge variant="crimson"><Flame size={13} /> {effectiveStreak} dni aktywności</DeltaBadge>
                   )}
                 </div>
-                {typeof effectiveStreak === "number" && (
-                  <DeltaBadge variant="crimson"><Flame size={13} /> {effectiveStreak} dni aktywności</DeltaBadge>
-                )}
-              </div>
-              <div className="e5-road-track"><span style={{ width: `${level?.progressPercent ?? 0}%` }} /></div>
-              <div className="e5-road-milestones">
-                <div>
-                  <Award size={18} /><span>Osiągnięcia</span>
-                  <b>{careerSummary && careerSummary.isReady ? `${careerSummary.recentAchievements.length} odblokowane` : `${unlockedAchievements.length}/${playerAchievements.length}`}</b>
+                <div className="e5-road-track"><span style={{ width: `${level?.progressPercent ?? 0}%` }} /></div>
+                <div className="e5-road-milestones">
+                  <div>
+                    <Award size={18} /><span>Osiągnięcia</span>
+                    <b>{careerSummary && careerSummary.isReady ? `${careerSummary.recentAchievements.length} odblokowane` : `${unlockedAchievements.length}/${playerAchievements.length}`}</b>
+                  </div>
+                  <div>
+                    <Zap size={18} /><span>Następny cel</span>
+                    <b>{careerSummary?.nextMilestone ? careerSummary.nextMilestone.title : nextAchievement ? `${nextAchievement[0]} · ${nextAchievement[2]}` : "Wszystkie cele zdobyte"}</b>
+                  </div>
+                  <div>
+                    <UserCheck size={18} /><span>Aktywność</span>
+                    <b>{careerSummary && careerSummary.isReady ? `${careerSummary.verifiedTrainingsCount} treningów` : trainingStats ? `${trainingStats.sessions} treningów` : "Brak danych"}</b>
+                  </div>
                 </div>
-                <div>
-                  <Zap size={18} /><span>Następny cel</span>
-                  <b>{careerSummary?.nextMilestone ? careerSummary.nextMilestone.title : nextAchievement ? `${nextAchievement[0]} · ${nextAchievement[2]}` : "Wszystkie cele zdobyte"}</b>
-                </div>
-                <div>
-                  <UserCheck size={18} /><span>Aktywność</span>
-                  <b>{careerSummary && careerSummary.isReady ? `${careerSummary.verifiedTrainingsCount} treningów` : trainingStats ? `${trainingStats.sessions} treningów` : "Brak danych"}</b>
-                </div>
-              </div>
-              <DeltaButton variant="gold" size="sm" touchTarget onClick={() => openPlayerProfile(player)}>ZOBACZ ROAD TO GLORY <ChevronRight size={15} /></DeltaButton>
-            </>
+                <DeltaButton variant="gold" size="sm" touchTarget onClick={() => openPlayerProfile(player)}>ZOBACZ ROAD TO GLORY <ChevronRight size={15} /></DeltaButton>
+              </>
+            )
           ) : <DeltaStatusPanel status="restricted" title="Rozwój niedostępny" description="Road to Glory wymaga przypisanego profilu zawodnika." />}
         </article>
 

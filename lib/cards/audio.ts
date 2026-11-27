@@ -6,30 +6,30 @@ class CardSoundEngine {
   private audioCache: Map<string, HTMLAudioElement> = new Map();
 
   constructor() {
-    if (typeof window !== "undefined") {
-      // Preload MP3 audio files
-      this.preloadAudio("pack_tear", "/sounds/pack_tear.mp3");
-      this.preloadAudio("teaser_hit", "/sounds/teaser_hit.mp3");
-      this.preloadAudio("walkout_fanfare", "/sounds/walkout_fanfare.mp3");
-      this.preloadAudio("stadium_cheer", "/sounds/stadium_cheer.mp3");
-      this.preloadAudio("card_flip", "/sounds/card_flip.mp3");
-      this.preloadAudio("delta_chant", "/sounds/delta_chant.mp3");
-    }
+    // PERF-01: Zero eager preloading of MP3 audio files on module import / dashboard render.
+    // Audio files are loaded strictly on-demand after user intent/interaction.
   }
 
-  private preloadAudio(key: string, src: string) {
+  public preloadAudio(key: string, src?: string) {
+    if (typeof window === "undefined") return;
     try {
-      const audio = new Audio(src);
-      audio.preload = "auto";
-      this.audioCache.set(key, audio);
+      if (!this.audioCache.has(key)) {
+        const audio = new Audio(src || `/sounds/${key}.mp3`);
+        audio.preload = "auto";
+        this.audioCache.set(key, audio);
+      }
     } catch {}
   }
 
   private playSample(key: string, volume: number = 0.8, playbackRate: number = 1.0): Promise<void> {
     return new Promise((resolve) => {
       try {
-        const cached = this.audioCache.get(key);
-        const audio = cached ? (cached.cloneNode() as HTMLAudioElement) : new Audio(`/sounds/${key}.mp3`);
+        let cached = this.audioCache.get(key);
+        if (!cached) {
+          cached = new Audio(`/sounds/${key}.mp3`);
+          this.audioCache.set(key, cached);
+        }
+        const audio = cached.cloneNode() as HTMLAudioElement;
         audio.volume = Math.max(0, Math.min(1, volume));
         audio.playbackRate = playbackRate;
         audio.play().then(() => resolve()).catch(() => resolve());
