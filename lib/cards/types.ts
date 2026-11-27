@@ -369,10 +369,10 @@ export const CARD_THEME_ASSETS: Record<CardTemplateKey, {
   backBg: string;
 }> = {
   base: {
-    background: "/assets/cards/base/base-background.png",
-    frame: "/assets/cards/base/base-frame.png",
-    fx: "/assets/cards/base/base-fx.png",
-    backBg: "/assets/cards/base/base-back-bg.png"
+    background: "/assets/cards/base/base-background.webp",
+    frame: "/assets/cards/base/base-frame.webp",
+    fx: "/assets/cards/base/base-fx.webp",
+    backBg: "/assets/cards/base/base-back-bg.webp"
   },
   matchday: {
     background: "/assets/cards/matchday-hero/matchday-hero-background.png",
@@ -405,10 +405,10 @@ export const CARD_THEME_ASSETS: Record<CardTemplateKey, {
     backBg: "/assets/cards/training-hero/training-hero-back-bg.png"
   },
   panini: {
-    background: "/assets/cards/base/base-background.png",
-    frame: "/assets/cards/base/base-frame.png",
-    fx: "/assets/cards/base/base-fx.png",
-    backBg: "/assets/cards/base/base-back-bg.png"
+    background: "/assets/cards/base/base-background.webp",
+    frame: "/assets/cards/base/base-frame.webp",
+    fx: "/assets/cards/base/base-fx.webp",
+    backBg: "/assets/cards/base/base-back-bg.webp"
   }
 };
 

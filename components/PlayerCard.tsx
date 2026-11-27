@@ -97,10 +97,10 @@ export const CARD_THEME_ASSETS: Record<CardTemplateKey, {
   backBg: string;
 }> = {
   base: {
-    background: "/assets/cards/base/base-background.png",
-    frame: "/assets/cards/base/base-frame.png",
-    fx: "/assets/cards/base/base-fx.png",
-    backBg: "/assets/cards/base/base-back-bg.png"
+    background: "/assets/cards/base/base-background.webp",
+    frame: "/assets/cards/base/base-frame.webp",
+    fx: "/assets/cards/base/base-fx.webp",
+    backBg: "/assets/cards/base/base-back-bg.webp"
   },
   matchday: {
     background: "/assets/cards/matchday-hero/matchday-hero-background.png",
@@ -133,10 +133,10 @@ export const CARD_THEME_ASSETS: Record<CardTemplateKey, {
     backBg: "/assets/cards/training-hero/training-hero-back-bg.png"
   },
   panini: {
-    background: "/assets/cards/base/base-background.png",
-    frame: "/assets/cards/base/base-frame.png",
-    fx: "/assets/cards/base/base-fx.png",
-    backBg: "/assets/cards/base/base-back-bg.png"
+    background: "/assets/cards/base/base-background.webp",
+    frame: "/assets/cards/base/base-frame.webp",
+    fx: "/assets/cards/base/base-fx.webp",
+    backBg: "/assets/cards/base/base-back-bg.webp"
   }
 };
 
@@ -535,7 +535,7 @@ export default function PlayerCard({
                       shirtNumber={playerObj?.shirt_number}
                       accentColor={config.color}
                       glowColor={config.borderGlow}
-                      crestSrc="/teamlogos/gm.png"
+                      crestSrc="/teamlogos/gm.webp"
                       compact={size === "xs" || size === "sm"}
                     />
                   </div>
@@ -574,7 +574,7 @@ export default function PlayerCard({
                   shirtNumber={playerObj?.shirt_number}
                   accentColor={config.color}
                   glowColor={config.borderGlow}
-                  crestSrc="/teamlogos/gm.png"
+                  crestSrc="/teamlogos/gm.webp"
                   compact={size === "xs" || size === "sm"}
                 />
               </div>
@@ -603,7 +603,7 @@ export default function PlayerCard({
                 <span className="v200-badge-pos">{fifaStats.posCode}</span>
                 <span className="v200-badge-flag" role="img" aria-label="Polska">🇵🇱</span>
                 <img 
-                  src="/teamlogos/gm.png" 
+                  src="/teamlogos/gm.webp" 
                   alt="DELTA" 
                   width={18}
                   height={18}
@@ -770,7 +770,7 @@ export default function PlayerCard({
             }}
           >
             <img 
-              src="/teamlogos/gm.png" 
+              src="/teamlogos/gm.webp" 
               alt="DELTA" 
               style={{ width: "100%", height: "100%", objectFit: "contain", filter: "grayscale(30%) brightness(1.2)" }} 
             />
@@ -796,7 +796,7 @@ export default function PlayerCard({
             <div className="v200-back-top-bar">
               <div className="v200-back-club-tag">
                 <img 
-                  src="/teamlogos/gm.png" 
+                  src="/teamlogos/gm.webp" 
                   alt="DELTA" 
                   width={14} 
                   height={14} 

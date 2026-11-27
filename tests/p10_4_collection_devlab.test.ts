@@ -258,4 +258,34 @@ describe("DELTA ELITE 5.0 — P10.4 COLLECTION & PACK OPENING DEV LAB SUITE (15 
     const liveComp = fs.readFileSync(path.join(process.cwd(), "components/collection/DeltaEliteCollectionLive.tsx"), "utf8");
     assert.doesNotMatch(liveComp, /\+100 DP/, "Brak demonstracyjnych kontrolek +100 DP w komponencie produkcyjnym");
   });
+
+  test("16. Idempotencja zakupu paczki (buy-pack): podwójne żądanie z tym samym Idempotency-Key pobiera DP tylko raz", async () => {
+    const dpBeforeRes = await fetch(`${DEV_LAB_SUPABASE_URL}/rest/v1/user_delta_points?select=points_balance&user_id=eq.${PARENT_A_ID}`, {
+      headers: { apikey: ANON_KEY, Authorization: `Bearer ${parentAToken}` }
+    });
+    const dpBefore = (await dpBeforeRes.json())[0]?.points_balance ?? 0;
+    assert.ok(dpBefore >= 100, `Parent A potrzebuje min. 100 DP (ma ${dpBefore})`);
+
+    const buyKey = `qa-buy-idem-${crypto.randomUUID()}`;
+    const b1 = await fetch(`${DEV_LAB_APP_URL}/api/cards/buy-pack`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${parentAToken}`, "Content-Type": "application/json", "Idempotency-Key": buyKey },
+      body: JSON.stringify({ pack_type_id: "standard_pack", idempotency_key: buyKey })
+    });
+    const b2 = await fetch(`${DEV_LAB_APP_URL}/api/cards/buy-pack`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${parentAToken}`, "Content-Type": "application/json", "Idempotency-Key": buyKey },
+      body: JSON.stringify({ pack_type_id: "standard_pack", idempotency_key: buyKey })
+    });
+
+    assert.equal(b1.status, 200);
+    assert.equal(b2.status, 200);
+
+    const dpAfterRes = await fetch(`${DEV_LAB_SUPABASE_URL}/rest/v1/user_delta_points?select=points_balance&user_id=eq.${PARENT_A_ID}`, {
+      headers: { apikey: ANON_KEY, Authorization: `Bearer ${parentAToken}` }
+    });
+    const dpAfter = (await dpAfterRes.json())[0]?.points_balance ?? 0;
+    const { PACK_PRICES } = await import("../lib/economy/security.ts");
+    assert.equal(dpBefore - dpAfter, PACK_PRICES.standard_pack, `Saldo DP może zostać obciążone wyłącznie raz (${PACK_PRICES.standard_pack} DP)`);
+  });
 });

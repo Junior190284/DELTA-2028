@@ -227,7 +227,7 @@ export const DeltaAppShell: React.FC<DeltaAppShellProps> = ({
             {/* Notification Center Trigger */}
             <button
               type="button"
-              className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-white/20 transition-all cursor-pointer"
+              className="relative flex items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-white/20 transition-all cursor-pointer"
               onClick={() => onOpenModalAction("notifications")}
               aria-label="Centrum powiadomień"
               title="Centrum powiadomień i aktualności"
@@ -247,7 +247,7 @@ export const DeltaAppShell: React.FC<DeltaAppShellProps> = ({
             <div className="relative">
               <button
                 type="button"
-                className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-amber-400/40 transition-all cursor-pointer"
+                className="flex items-center justify-center min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white hover:border-amber-400/40 transition-all cursor-pointer"
                 onClick={() => setAccountMenuOpen((v) => !v)}
                 aria-label="Konto użytkownika"
                 aria-expanded={accountMenuOpen}

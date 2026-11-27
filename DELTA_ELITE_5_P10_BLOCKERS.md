@@ -52,3 +52,10 @@ Audyt blokad i ryzyk po zrealizowaniu etapu P10.2 (Career Engine & Core Experien
 - **Next.js Production Build:** 38/38 tras wygenerowanych pomyślnie (w tym `/api/career`, `/api/career/[playerId]`, `/qa/career-engine`).
 - **Edge Playwright Matrix:** 49/49 CLEAN (320px do 1440px bez poziomego scrolla).
 - **Zabezpieczenia dzieci:** 100% zgodności z wytycznymi Zero Public PII i IDOR protection.
+
+## Aktualizacja P10.5 (2026-11-27)
+- **Rozwiązane w P10.3.3–P10.5:** Optymalizacja obrazów dashboardu i kart do WebP (`1,501.08 KB` z realnymi kartami, `473.82 KB` public landing), pełna integracja `/collection` (`open_pack_atomic`) oraz podłączenie `DeltaElitePublicLanding` na `/`.
+- **Pozostałe blokery przed GO:**
+  1. Niezależny audyt Codexa dla commitów `55ee32f`, `060e7b3`, `2fc2665` i P10.5.
+  2. Wyprodukowanie 9 brakujących grafik z `DELTA_ELITE_5_FINAL_ASSET_GAP_LIST.md` (obecnie bezpieczne fallbacki WebP).
+  3. Decyzja ws. aktualizacji/usunięcia 20 starszych testów legacy sprzed przebudowy P10.3/P10.4.

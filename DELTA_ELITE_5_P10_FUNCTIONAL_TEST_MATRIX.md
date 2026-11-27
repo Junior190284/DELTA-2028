@@ -21,3 +21,8 @@ Kompleksowy plan testów integracyjnych i funkcjonalnych dla modułów P1–P9.
 | **TC-11** | **Fantasy Squad Freeze** | Funkcjonalny | Parent / Coach | Przed godziną Deadline | Kadra 8 zawodników (6+2) | Próba zmiany kapitana po upływie terminu Deadline | Blokada edycji z komunikatem „Skład zamrożony na kolejkę” | Odrzucenie mutacji przez trigger bazodanowy | Widok tylko do odczytu | N/A | Blokada na poziomie bazy danych |
 | **TC-12** | **Reduced Motion** | A11y | Każda | Włączone `prefers-reduced-motion` | Dowolny ekran | Nawigacja po zakładkach i otwieranie modali | Natychmiastowe przełączenie widoków bez animacji | Brak | Brak animacji | N/A | N/A |
 | **TC-13** | **Responsive Viewports** | Wizualny | Każda | 320 px do 1440 px | Wszelkie widoki | Zmiana szerokości okna przeglądarki | Brak poziomego scrolla (scrollWidth = clientWidth), min 44 px targety | Brak | Układ responsywny | N/A | N/A |
+
+## Aktualizacja P10.5 (2026-11-27)
+- **Pełny przebieg `tests/*.test.ts` (119 plików):** `947` testów w `27` zestawach → **`927 PASS` / `20 legacy FAIL`** (`0 skipped`).
+- **Collection 16/16 (`tests/p10_4_collection_devlab.test.ts`):** `12/12 PASS` (w tym `buy-pack` idempotency, równoległe `open-pack`, RLS, brak wpływu na Sports XP).
+- **Mobile Functional QA (`320–1440 px`, `scripts/qa_p10_5_full_mobile_and_perf.mjs`):** PASS, screenshoty w `screenshots/p10_5_qa/`.

@@ -54,3 +54,10 @@ Statusy gotowości integracyjnej:
 | Trasa `/collection` | `app/collection/page.tsx` + `DeltaEliteCollectionLive` | `GET /api/cards/collection` | Zintegrowano (P10.4) |
 | Zakup & otwarcie paczki | `DeltaEliteCollectionLive` -> `DeltaEliteCollectionExperience` | `POST /api/cards/buy-pack`, `POST /api/cards/open-pack` (`open_pack_atomic`) | Atomowe + Idempotency-Key |
 | Walkout & fallback | `DeltaEliteCollectionExperience` (`poster`, `preload="metadata"`, `onError`) | `/media/walkouts/*.mp4` + `*.webp` | Zweryfikowano (Dev Lab + Mobile QA) |
+
+## Aktualizacja P10.5 — Public Landing, Nawigacja & Assety (2026-11-27)
+| Obszar | Komponent produkcyjny | Źródło / Weryfikacja | Status |
+|---|---|---|---|
+| Public Landing `/` | `app/page.tsx` -> `DeltaElitePublicLanding` | Server-first, `.is("player_id", null)`, zero PII | Zintegrowano (P10.5) |
+| Nawigacja zunifikowana | `DeltaAppShell`, `DeltaSidebar`, `DeltaMoreMenuSheet` | 44×44 px touch targets, zero `/preview/*` w normalnym przepływie | Zweryfikowano (P10.5) |
+| Warstwy kart & Herby | `PlayerCard`, `CardBack`, `deltaCardModel`, `types.ts` | `base-*.webp` (24–51 KB), `gm.webp` (31.5 KB) | Zoptymalizowano (P10.5) |

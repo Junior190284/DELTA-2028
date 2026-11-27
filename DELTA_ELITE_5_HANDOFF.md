@@ -86,3 +86,11 @@ Rozpocząć Etap P4: Training Center (Unified Training Live Stats, ćwiczenia, f
 - **P10.3.2 (`55ee32f`):** Odblokowano lokalny Dev Lab (`127.0.0.1:54321`, Next.js `:3045`), utwardzono `is_finished` dla Sports XP oraz fallbacki Supabase.
 - **P10.3.3 (`060e7b3`):** Zoptymalizowano 5 ciężkich obrazów PNG do WebP (`sharp 0.35.5`), redukując zimny transfer mobilnego dashboardu (`390 px`, CDP `encodedDataLength`) z `8774.68 KB` do **`1370.96 KB`** (cel `< 1.5 MB` spełniony).
 - **P10.4:** Zintegrowano `/collection` z `DeltaEliteCollectionLive` -> `/api/cards/collection`, `/api/cards/buy-pack`, `/api/cards/open-pack` (`open_pack_atomic`). Zweryfikowano 15 scenariuszy Dev Lab (`11/11 PASS`), QA mobilne `320–1440 px` i pełną regresję (`190/190 PASS`). Decyzja wydaniowa pozostaje **NO-GO** do czasu audytu Codexa i P10.5.
+
+---
+
+## Aktualizacja P10.5 (2026-11-27)
+- **Public Landing (`/`):** Podłączono `DeltaElitePublicLanding` w `app/page.tsx` (architektura server-first, zero PII, oznaczenie `BETA / W PRZYGOTOWANIU` dla Fantasy League). Transfer 390 px cold cache: **`473.82 KB`**.
+- **Unified Navigation & Performance:** Powiększono cele dotykowe nawigacji `DeltaAppShell` do `44×44 px`, zoptymalizowano warstwy bazowe kart do WebP (`base-*.webp`). Transfer `/dashboard` (390 px z realnymi kartami): **`1,501.08 KB`** (`< 1.5 MB` PASS).
+- **Pełna regresja (`tests/*.test.ts`):** `927 PASS / 20 legacy FAIL` (947 testów w 27 zestawach), `tsc` 0 błędów, `npm audit` 0 podatności, `next build` PASS (`37/37` tras statycznych).
+- **Raporty:** `DELTA_ELITE_5_P10_5_LANDING_NAVIGATION_ASSETS_REPORT.md` i `DELTA_ELITE_5_FINAL_ASSET_GAP_LIST.md`. Decyzja: **NO-GO** do czasu audytu Codexa.

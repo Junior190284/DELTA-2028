@@ -55,3 +55,8 @@ Audyt bezpieczeństwa architektury wizualnej i integracyjnej DELTA ELITE 5.0.
 - **Transfer Dashboard 390 px (cold cache, CDP `encodedDataLength`):** `1370.96 KB` (< `1.5 MB` PASS).
 - **Atomowość i idempotencja otwierania paczek (`open_pack_atomic`):** Równoległe żądania (`200` / `409`), retry z `Idempotency-Key`, brak podwójnego zapisu do `user_cards`, brak wpływu na `totalSportsXp` — PASS (`11/11` w `tests/p10_4_collection_devlab.test.ts`).
 - **Izolacja kontrolek demo (`+100 DP`):** Brak w `app/collection` i `DeltaEliteCollectionLive` (wyłącznie `/preview/collection-experience`).
+
+## Bramki P10.5 (2026-11-27)
+- **Public Landing `/` (390 px cold cache, CDP `encodedDataLength`):** `473.82 KB`, zero przedwczesnych MP3/MP4/GLB, zero zapytań `players`/`match_attendance`.
+- **Dashboard `/dashboard` z realnymi kartami (390 px cold cache):** `1,501.08 KB` (`< 1.5 MB` PASS).
+- **Idempotencja zakupu paczki (`buy-pack`):** Podwójny request z tym samym `Idempotency-Key` obciąża saldo dokładnie raz (`60 DP`) — PASS.

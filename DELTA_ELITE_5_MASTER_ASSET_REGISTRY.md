@@ -156,3 +156,18 @@ Rejestr obejmuje 100% zidentyfikowanych zasobów multimedialnych w projekcie (wi
 1. **Zero 404:** Wszystkie odwołania do grafik w komponentach ELITE 5.0 przechodzą przez `lib/assets/deltaAssets.ts` z natychmiastowym statycznym fallbackiem.
 2. **Warianty Responsive:** Komponenty dynamicznie serwują kadr 16:9 dla desktopu oraz 9:16 / 4:5 dla urządzeń mobilnych.
 3. **Selektywny Preload:** Żaden plik wideo ani ciężka grafika nie są ładowane globalnie w dashboardzie.
+
+## Aktualizacja P10.3.3 & P10.5 — Zoptymalizowane warianty WebP (2026-11-27)
+| Identyfikator | Plik | Moduł | Format | Rozmiar | Status |
+|---|---|---|---|---|---|
+| `hero-stadium-clean-desktop-v2_webp` | `public/assets/hero-stadium-clean-desktop-v2.webp` | Dashboard / Hero | WEBP | 206.5 KB | **READY** |
+| `hero-stadium-clean-mobile-v2_webp` | `public/assets/hero-stadium-clean-mobile-v2.webp` | Dashboard / Hero Mobile | WEBP | 173.1 KB | **READY** |
+| `stadium-broadcast-v103_webp` | `public/assets/stadium-broadcast-v103.webp` | Dashboard / Broadcast | WEBP | 151.5 KB | **READY** |
+| `gm_webp` | `public/teamlogos/gm.webp` | Team Crests | WEBP | 31.5 KB | **READY** |
+| `devils-crest_webp` | `public/assets/devils-crest.webp` | Public / Identity | WEBP | 31.5 KB | **READY** |
+| `base-background_webp` | `public/assets/cards/base/base-background.webp` | Cards Base | WEBP | 24.4 KB | **READY** |
+| `base-back-bg_webp` | `public/assets/cards/base/base-back-bg.webp` | Cards Base | WEBP | 24.0 KB | **READY** |
+| `base-frame_webp` | `public/assets/cards/base/base-frame.webp` | Cards Base | WEBP | 28.3 KB | **READY** |
+| `base-fx_webp` | `public/assets/cards/base/base-fx.webp` | Cards Base | WEBP | 51.1 KB | **READY** |
+
+Szczegółowa lista 9 nadal brakujących zasobów z manifestu ELITE 5.0 znajduje się w `DELTA_ELITE_5_FINAL_ASSET_GAP_LIST.md`.

@@ -1,8 +1,5 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Shield,
   Trophy,
@@ -38,7 +35,7 @@ export function DeltaElitePublicLanding({
       {/* PUBLIC HEADER */}
       <header className="e5-landing-header">
         <Link href="/" className="e5-landing-logo-group">
-          <Shield size={28} color="#ef4444" />
+          <img src="/teamlogos/gm.webp" alt="K.S. Delta Warszawa" width={36} height={36} style={{ objectFit: "contain" }} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span className="e5-landing-logo-text">DELTA WARSZAWA</span>
             <span className="e5-landing-logo-tag">ELITE 5.0 • GM 2018</span>
@@ -49,7 +46,7 @@ export function DeltaElitePublicLanding({
           <Link href="/preview/delta-elite-5" className="e5-btn-ghost">
             Podgląd Demo
           </Link>
-          <Link href="/login" className="e5-btn-login">
+          <Link href={signedIn ? "/dashboard" : "/login"} className="e5-btn-login">
             {signedIn ? "Przejdź do Aplikacji" : "Zaloguj się"}
           </Link>
         </div>
@@ -61,7 +58,7 @@ export function DeltaElitePublicLanding({
 
         <div className="e5-hero-inner">
           <div className="e5-hero-crest-badge">
-            <Shield size={44} color="#f59e0b" />
+            <img src="/teamlogos/gm.webp" alt="Herb K.S. Delta Warszawa" width={52} height={52} style={{ objectFit: "contain" }} />
           </div>
 
           <p className="e5-hero-kicker">Oficjalna Platforma Akademii Piłkarskiej</p>
@@ -76,8 +73,8 @@ export function DeltaElitePublicLanding({
           </p>
 
           <div className="e5-hero-cta-group">
-            <Link href="/login" className="e5-btn-cta-primary">
-              <Shield size={18} /> Zaloguj się do Klubu
+            <Link href={signedIn ? "/dashboard" : "/login"} className="e5-btn-cta-primary">
+              <Shield size={18} /> {signedIn ? "Przejdź do Panelu Klubu" : "Zaloguj się do Klubu"}
             </Link>
             <Link href="#moduly" className="e5-btn-cta-secondary">
               Poznaj Aplikację <ChevronRight size={18} />
@@ -183,12 +180,17 @@ export function DeltaElitePublicLanding({
             <div className="e5-showcase-icon-box">
               <Trophy size={26} color="#f59e0b" />
             </div>
-            <h3 className="e5-showcase-card-title">Fantasy League</h3>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+              <h3 className="e5-showcase-card-title" style={{ margin: 0 }}>Fantasy League</h3>
+              <span style={{ fontSize: "0.68rem", fontWeight: 800, padding: "2px 8px", borderRadius: "999px", background: "rgba(245,158,11,0.18)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.4)" }}>
+                BETA / W PRZYGOTOWANIU
+              </span>
+            </div>
             <p className="e5-showcase-card-desc">
-              Klubowa liga menedżerska: kadra 8 zawodników (6 w podstawie + 2 rezerwa), brak sztywnych pozycji i punkty za realne występy.
+              Klubowa liga menedżerska (wersja BETA / w przygotowaniu): kadra 8 zawodników (6 w podstawie + 2 rezerwa) i punkty za realne występy.
             </p>
             <Link href="/preview/fantasy-experience" className="e5-showcase-card-link">
-              Przejdź do Fantasy <ArrowRight size={14} />
+              Zobacz zapowiedź BETA <ArrowRight size={14} />
             </Link>
           </div>
 

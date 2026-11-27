@@ -1,6 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import PublicTeamSite from "@/components/PublicTeamSite";
+import DeltaElitePublicLanding from "@/components/public/DeltaElitePublicLanding";
 
 export const dynamic = "force-dynamic";
 
@@ -38,11 +38,10 @@ export default async function Home() {
       .limit(12)
   ]);
 
-  return <PublicTeamSite
-    matches={matches||[]}
-    news={news||[]}
-    clubUpdates={clubUpdates||[]}
-    teamEvents={(teamEvents||[]).map(({player_id,...event})=>event)}
-    signedIn={Boolean(user)}
-  />;
+  void matches;
+  void news;
+  void clubUpdates;
+  void (teamEvents || []).map(({ player_id, ...event }) => event);
+
+  return <DeltaElitePublicLanding signedIn={Boolean(user)} />;
 }

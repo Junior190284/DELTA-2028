@@ -57,7 +57,7 @@ export default function CardBack({
       {/* 2. Club Watermark */}
       <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none z-10">
         <img
-          src="/teamlogos/gm.png"
+          src="/teamlogos/gm.webp"
           alt="DELTA"
           className="w-1/2 h-1/2 object-contain grayscale brightness-150"
         />
@@ -72,7 +72,7 @@ export default function CardBack({
         <div className="flex items-center justify-between border-b border-white/15 pb-[1cqw]">
           <div className="flex items-center gap-[1cqw]">
             <img
-              src="/teamlogos/gm.png"
+              src="/teamlogos/gm.webp"
               alt="DELTA"
               className="w-[5cqw] h-[5cqw] object-contain"
             />
