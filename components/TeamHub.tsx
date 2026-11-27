@@ -601,7 +601,7 @@ export default function TeamHub(props:{
     const map:Record<string,{m:number;starts:number;captain:number;g:number;a:number;mvp:number}>={};
     players.forEach(p=>map[p.id]={m:0,starts:0,captain:0,g:0,a:0,mvp:0});
     matches.filter(m=>m.status==="played").forEach(m=>{
-      attendance.filter(a=>a.match_id===m.id&&(a.status==="present"||a.status==="yes")).forEach(a=>{if(map[a.player_id])map[a.player_id].m++});
+      attendance.filter(a=>a.match_id===m.id&&a.status==="present").forEach(a=>{if(map[a.player_id])map[a.player_id].m++});
       lineup.filter(l=>l.match_id===m.id).forEach(l=>{if(map[l.player_id]){if(l.is_starter)map[l.player_id].starts++;if(l.is_captain)map[l.player_id].captain++;}});
       events.filter(e=>e.match_id===m.id).forEach(e=>{
         if(e.event_type==="goal"&&e.player_id&&map[e.player_id])map[e.player_id].g++;
@@ -920,7 +920,7 @@ export default function TeamHub(props:{
       let bestMatchGA=0,bestMatchId:string|null=null,winsPlayed=0;
 
       for(const m of playedMatchesChrono){
-        const present=attendance.some(a=>a.match_id===m.id&&a.player_id===p.id&&(a.status==="present"||a.status==="yes"));
+        const present=attendance.some(a=>a.match_id===m.id&&a.player_id===p.id&&a.status==="present");
         const goals=events.filter(e=>e.match_id===m.id&&e.event_type==="goal"&&e.player_id===p.id).length;
         const assists=events.filter(e=>e.match_id===m.id&&e.event_type==="goal"&&e.assist_player_id===p.id).length;
         const ga=goals+assists;
@@ -951,7 +951,7 @@ export default function TeamHub(props:{
       }
       for(let i=playedMatchesChrono.length-1;i>=0;i--){
         const m=playedMatchesChrono[i];
-        const present=attendance.some(a=>a.match_id===m.id&&a.player_id===p.id&&(a.status==="present"||a.status==="yes"));
+        const present=attendance.some(a=>a.match_id===m.id&&a.player_id===p.id&&a.status==="present");
         if(present)attendanceStreak++; else break;
       }
       for(let i=playedMatchesChrono.length-1;i>=0;i--){
