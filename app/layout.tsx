@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../styles/delta-tokens.css";
+import "../styles/delta-motion.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

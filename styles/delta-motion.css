@@ -1,0 +1,167 @@
+/**
+ * DELTA ELITE 5.0 — Premium Motion System Tokens & Animations (DELTA-052/P9)
+ * 
+ * High-performance, GPU-accelerated CSS animations strictly respecting
+ * prefers-reduced-motion, with zero layout thrashing (transform & opacity only).
+ */
+
+:root {
+  /* Motion Duration Tokens */
+  --e5-motion-instant: 100ms;
+  --e5-motion-fast: 180ms;
+  --e5-motion-normal: 260ms;
+  --e5-motion-slow: 420ms;
+  --e5-motion-cinematic: 650ms;
+
+  /* Motion Easing Curves */
+  --e5-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --e5-ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --e5-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 1. Entry Animations */
+@keyframes e5-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes e5-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes e5-pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 2. Micro-interactions and interactive press */
+.e5-interactive-press {
+  transition: transform var(--e5-motion-fast) var(--e5-ease-out-expo),
+              box-shadow var(--e5-motion-fast) var(--e5-ease-out-expo),
+              background-color var(--e5-motion-fast) ease;
+}
+
+.e5-interactive-press:active {
+  transform: scale(0.97);
+}
+
+/* 3. Progress bars & XP Ring Animations */
+@keyframes e5-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.e5-progress-animated {
+  transform-origin: left;
+  animation: e5-progress-fill var(--e5-motion-slow) var(--e5-ease-out-expo) forwards;
+}
+
+/* 4. Holographic Card Shimmer & Subtle Sheen */
+@keyframes e5-card-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.e5-holo-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--e5-motion-normal) var(--e5-ease-out-expo),
+              box-shadow var(--e5-motion-normal) var(--e5-ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .e5-holo-card:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+.e5-holo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--e5-motion-normal) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .e5-holo-card:hover::after {
+    opacity: 1;
+    animation: e5-card-shimmer 1.8s infinite linear;
+  }
+}
+
+/* 5. Utility Classes */
+.e5-motion-fade-in {
+  animation: e5-fade-in-up var(--e5-motion-normal) var(--e5-ease-out-expo) forwards;
+}
+
+.e5-motion-stagger-1 {
+  animation: e5-fade-in-up var(--e5-motion-normal) var(--e5-ease-out-expo) 80ms forwards;
+}
+
+.e5-motion-stagger-2 {
+  animation: e5-fade-in-up var(--e5-motion-normal) var(--e5-ease-out-expo) 160ms forwards;
+}
+
+.e5-motion-pop {
+  animation: e5-pop var(--e5-motion-normal) var(--e5-ease-spring) forwards;
+}
+
+/* 6. Strict Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .e5-holo-card:hover {
+    transform: none !important;
+  }
+
+  .e5-interactive-press:active {
+    transform: none !important;
+  }
+}

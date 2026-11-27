@@ -24,6 +24,7 @@ Zakres: rzeczywiste trasy, `TeamHub`, panel administracyjny, komponenty treningu
 ## Pokrycie ekranów
 
 - Publicczny landing: objęte etapem P8; zaimplementowano `DeltaElitePublicLanding` z Cinematic Hero, 8-filarowym Product Showcase, Road to Glory Storytelling, 6 rangami kart kolekcjonerskich, Parent Center oraz stopką z zerowym ujawnieniem PII.
+- Motion & Central Assets: objęte etapem P9; wdrożono centralny rejestr zasobów (`DELTA_ELITE_5_MASTER_ASSET_REGISTRY.md`), Central Asset System (`lib/assets/deltaAssets.ts`), Premium Motion System (`styles/delta-motion.css`) oraz Global Preview Cockpit na `/preview/elite5`.
 - Logowanie: objęte etapem P1; spokojny parent/coach visual mode i 48 px controls.
 - Dashboard i shell: objęte etapem P1-P2; kontekstowe experience themes, fundament mobile oraz DeltaEliteDashboard.
 - Match Hub: objęte etapem P3; zaimplementowano `DeltaEliteMatchExperience` z cinematic faceoff hero, centrum przygotowania meczowego, panelem RSVP rodzica, elastyczną tablicą taktyczną, osią czasu i historią. Wprowadzono hotfix integralności XP i usunięto domyślny czas zbiórki.

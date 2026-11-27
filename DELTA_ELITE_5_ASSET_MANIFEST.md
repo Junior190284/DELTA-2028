@@ -68,3 +68,11 @@ Do działania P2 nie są wymagane nowe grafiki: obecnie hero używa lekkich, ist
 
 Wariant desktop jest wybierany powyżej 600 px, mobile do 600 px. Nie generować zdjęć zawodników ani herbów — te dane pozostają autorytatywne i prywatne.
 
+## Etap P9: Master Asset Registry & Missing Assets Pack
+
+Pełny wykaz 100% plików multimedialnych oraz szczegółowe prompty produkcyjne zostały wydzielone do dedykowanych dokumentów:
+- Rejestr wszystkich zasobów: `DELTA_ELITE_5_MASTER_ASSET_REGISTRY.md` oraz `DELTA_ELITE_5_ASSET_REGISTRY.json`
+- Zestawienie wyłącznie brakujących plików i prompty generatywne: `DELTA_ELITE_5_MISSING_ASSETS_PRODUCTION_PACK.md`
+- Centralny system dostępu i zero-404 fallbacks: `lib/assets/deltaAssets.ts`
+
+

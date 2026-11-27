@@ -18,7 +18,8 @@ const ROUTES = [
   { url: 'http://127.0.0.1:3044/preview/player-experience', prefix: 'p5_player' },
   { url: 'http://127.0.0.1:3044/preview/collection-experience', prefix: 'p6_collection' },
   { url: 'http://127.0.0.1:3044/preview/fantasy-experience', prefix: 'p7_fantasy' },
-  { url: 'http://127.0.0.1:3044/preview/public-experience', prefix: 'p8_landing' }
+  { url: 'http://127.0.0.1:3044/preview/public-experience', prefix: 'p8_landing' },
+  { url: 'http://127.0.0.1:3044/preview/elite5', prefix: 'p9_cockpit' }
 ];
 
 async function run() {

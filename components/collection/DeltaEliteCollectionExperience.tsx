@@ -122,6 +122,10 @@ export function DeltaEliteCollectionExperience({
     setRevealedCard(null);
   }, []);
 
+  const handleVideoError = useCallback(() => {
+    setWalkoutVideoError(true);
+  }, []);
+
   return (
     <div className="e5-inferno-container" data-testid="delta-elite-collection-experience">
       {/* P6.1 CINEMATIC INFERNO HUB HERO */}
@@ -374,20 +378,44 @@ export function DeltaEliteCollectionExperience({
           <div className="e5-walkout-stage">
             {/* Wideo walkout z automatycznym cichym fallbackiem przy błędzie lub braku pliku */}
             {!walkoutVideoError ? (
-              <video
-                src={revealedCard.rarity === "legend" ? "/media/walkouts/delta-legend-stadium-v2.mp4" : "/media/walkouts/delta-inferno-stadium-v2.mp4"}
-                autoPlay
-                playsInline
-                muted={isMuted}
-                onError={() => setWalkoutVideoError(true)}
-                style={{
-                  width: "100%",
-                  maxHeight: "360px",
-                  borderRadius: "16px",
-                  objectFit: "cover",
-                  boxShadow: "0 16px 40px rgba(0,0,0,0.8)"
-                }}
-              />
+              <div style={{ position: "relative", width: "100%" }}>
+                <button
+                  type="button"
+                  className="e5-walkout-skip-btn"
+                  onClick={() => setWalkoutVideoError(true)}
+                  style={{
+                    position: "absolute",
+                    top: "12px",
+                    right: "12px",
+                    zIndex: 10,
+                    background: "rgba(0,0,0,0.65)",
+                    border: "1px solid rgba(255,255,255,0.2)",
+                    borderRadius: "8px",
+                    color: "#ffffff",
+                    fontSize: "0.8rem",
+                    fontWeight: 600,
+                    padding: "6px 12px",
+                    cursor: "pointer",
+                    backdropFilter: "blur(6px)",
+                  }}
+                >
+                  Pomiń animację
+                </button>
+                <video
+                  src={revealedCard.rarity === "legend" ? "/media/walkouts/delta-legend-stadium-v2.mp4" : "/media/walkouts/delta-inferno-stadium-v2.mp4"}
+                  autoPlay
+                  playsInline
+                  muted={isMuted}
+                  onError={() => setWalkoutVideoError(true)}
+                  style={{
+                    width: "100%",
+                    maxHeight: "360px",
+                    borderRadius: "16px",
+                    objectFit: "cover",
+                    boxShadow: "0 16px 40px rgba(0,0,0,0.8)",
+                  }}
+                />
+              </div>
             ) : (
               <div className="e5-walkout-fallback-card">
                 <Flame size={64} color="#ef4444" />
