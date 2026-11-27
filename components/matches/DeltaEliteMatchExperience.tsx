@@ -47,6 +47,9 @@ export interface Match {
   home_score: number | null;
   away_score: number | null;
   status: string; // "scheduled" | "played" | "cancelled"
+  gathering_time?: string | null;
+  required_kit?: string | null;
+  coach_notes?: string | null;
 }
 
 export interface Player {
@@ -446,8 +449,10 @@ export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps)
               <div className="e5-prep-item">
                 <Clock size={18} />
                 <div>
-                  <strong className="block text-xs uppercase text-slate-400">Zbiórka zawodników</strong>
-                  <span className="text-sm font-bold text-white">45 min przed meczem</span>
+                  <strong className="block text-xs uppercase text-slate-400">Godzina zbiórki</strong>
+                  <span className="text-sm font-bold text-white">
+                    {nextMatch.gathering_time || "Zgodnie z informacją trenera na zbiórce"}
+                  </span>
                 </div>
               </div>
 
@@ -455,17 +460,24 @@ export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps)
                 <Shirt size={18} />
                 <div>
                   <strong className="block text-xs uppercase text-slate-400">Wymagany strój</strong>
-                  <span className="text-sm font-bold text-white">Meczowy DELTA (Czerwony/Czarny)</span>
+                  <span className="text-sm font-bold text-white">
+                    {nextMatch.required_kit || "Oficjalny strój meczowy DELTA"}
+                  </span>
                 </div>
               </div>
 
               <div className="e5-prep-item">
                 <Info size={18} />
                 <div>
-                  <strong className="block text-xs uppercase text-slate-400">Wytyczne sztabu</strong>
-                  <span className="text-sm font-bold text-white">Ochraniacze, bidon z wodą</span>
+                  <strong className="block text-xs uppercase text-slate-400">Wytyczne wydarzenia</strong>
+                  <span className="text-sm font-bold text-white">
+                    {nextMatch.coach_notes || "Brak dodatkowych uwag sztabu"}
+                  </span>
                 </div>
               </div>
+            </div>
+            <div className="mt-2.5 pt-2 border-t border-white/5 text-[11px] text-slate-400 flex items-center justify-between">
+              <span>* Stałe zalecenie klubowe: ochraniacze i bidon z wodą obowiązkowe na każdym meczu.</span>
             </div>
           </article>
 
@@ -627,8 +639,14 @@ export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps)
                 </strong>
               </div>
               <div className="p-3 rounded-lg bg-black/30 border border-white/5 flex items-center justify-between">
-                <span className="text-xs text-slate-400 uppercase font-bold">Status sportowy</span>
-                <DeltaBadge variant="gold">MECZ ZALICZONY (+60 XP)</DeltaBadge>
+                <span className="text-xs text-slate-400 uppercase font-bold">Weryfikacja sportowa</span>
+                {myChildPlayer && currentChildAttendance?.status === "present" ? (
+                  <DeltaBadge variant="gold">OBECNOŚĆ POTWIERDZONA (+60 XP)</DeltaBadge>
+                ) : (
+                  <span className="text-xs text-slate-400 font-semibold">
+                    {myChildPlayer ? "Brak potwierdzenia udziału na boisku (0 XP)" : "Protokół meczowy zamknięty"}
+                  </span>
+                )}
               </div>
             </div>
           </article>

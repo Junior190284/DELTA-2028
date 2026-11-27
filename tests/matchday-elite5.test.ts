@@ -41,11 +41,12 @@ describe("DELTA ELITE 5.0 — Stage P3 Match Day Experience Suite", () => {
     assert.ok(content.includes("is_captain"), "Must indicate team captain badge");
   });
 
-  it("5. Match Timeline (B5) & Report (B6)", () => {
+  it("5. Match Timeline (B5) & Report (B6) with sports XP integrity", () => {
     const content = fs.readFileSync(componentPath, "utf-8");
     assert.ok(content.includes("e5-match-timeline"), "Must render match timeline");
     assert.ok(content.includes("e5-timeline-minute"), "Must display minute markers");
-    assert.ok(content.includes("MECZ ZALICZONY (+60 XP)"), "Must display official verified match status");
+    assert.ok(content.includes("currentChildAttendance?.status === \"present\""), "Must guard +60 XP behind verified present attendance");
+    assert.ok(!content.includes("45 min przed meczem"), "Must NOT hardcode fake 45 min call time");
   });
 
   it("6. Match History & Schedule (B7)", () => {
