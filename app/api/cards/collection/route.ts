@@ -7,18 +7,13 @@ import { CARD_TYPES_CONFIG, CardDefinition, PackDefinition } from "@/lib/cards/t
 export async function GET() {
   try {
     const supabase = await createClient();
-    let user = null;
-    try {
-      const { data } = await supabase.auth.getUser();
-      user = data?.user ?? null;
-    } catch {
-      user = null;
-    }
+    const { data: authData, error: authError } = await supabase.auth.getUser();
 
     // SEC-02: Fail-closed — dostęp do kolekcji kart i statystyk wymaga aktywnej sesji użytkownika
-    if (!user) {
+    if (authError || !authData?.user) {
       return NextResponse.json({ error: "Wymagane logowanie." }, { status: 401 });
     }
+    const user = authData.user;
 
     // 1. Pobieramy wszystkich zawodników oraz ich statystyki meczowe i treningowe
     const [

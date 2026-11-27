@@ -15,6 +15,10 @@ import type {
   CareerPersonalRecords,
   PersonalRecordItem
 } from "./careerTypes.ts";
+import {
+  isMatchAuthoritativelyFinished,
+  isTrainingAuthoritativelyFinished
+} from "../stadium/xp-calculator.ts";
 
 export interface RawTrainingAttendanceRecord {
   training_id: string;
@@ -53,7 +57,7 @@ export function calculateTrainingStats(
   const verifiedDates: string[] = [];
 
   records.forEach(r => {
-    if (r.status === "present" && (r.is_finished ?? true)) {
+    if (r.status === "present" && isTrainingAuthoritativelyFinished(r)) {
       verifiedAttendanceCount++;
       if (r.training_date) verifiedDates.push(r.training_date);
     } else if (r.status === "yes") {
@@ -115,7 +119,7 @@ export function calculateOfficialMatchStats(
 
   records.forEach(m => {
     // Oficjalny występ to status meczu "played" ORAZ obecność "present" ORAZ zakończone wydarzenie
-    const isPlayedMatch = (m.match_status ?? "played") === "played" && (m.is_finished ?? true);
+    const isPlayedMatch = (m.match_status ?? "played") === "played" && isMatchAuthoritativelyFinished(m);
     const isPresent = m.status === "present";
 
     if (isPlayedMatch && isPresent) {

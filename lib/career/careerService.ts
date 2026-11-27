@@ -14,7 +14,11 @@
  * 8. Izolację ról i zabezpieczenia IDOR.
  */
 
-import { calculateVerifiedSportsXp } from "../stadium/xp-calculator.ts";
+import {
+  calculateVerifiedSportsXp,
+  isMatchAuthoritativelyFinished,
+  isTrainingAuthoritativelyFinished
+} from "../stadium/xp-calculator.ts";
 import type {
   CareerViewModel,
   PlayerIdentity,
@@ -157,7 +161,7 @@ export function buildCareerViewModel(
     start_time: t.start_time,
     end_time: t.end_time,
     status: t.status,
-    is_finished: t.is_finished ?? true
+    is_finished: t.is_finished
   }));
   const trainingStats = calculateTrainingStats(rawTrainings);
 
@@ -295,7 +299,12 @@ export function buildCareerViewModel(
     location: t.location,
     title: t.title,
     attendanceStatus: t.status,
-    isFinished: t.is_finished ?? true
+    isFinished: isTrainingAuthoritativelyFinished({
+      training_date: t.training_date,
+      start_time: t.start_time,
+      end_time: t.end_time,
+      is_finished: t.is_finished
+    })
   }));
 
   const timelineAchievements: TimelineAchievementInput[] = unlockedAchievements.map(a => ({

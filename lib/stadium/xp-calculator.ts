@@ -227,6 +227,110 @@ export function isTrainingFinished(
 }
 
 /**
+ * Autorytatywne potwierdzenie zakończenia meczu zgodnie z modelem domenowym DELTA.
+ * 
+ * Zabezpieczenia:
+ * 1. is_finished === false -> natychmiastowa odmowa (0 XP, 0 występów)
+ * 2. statusy 'cancelled', 'scheduled', 'in_progress', 'postponed' -> odmowa (0 XP)
+ * 3. Tylko status 'played' (lub 'completed' / 'finished') kwalifikuje mecz
+ * 4. Mecze z datą w przyszłości (strefa Europe/Warsaw) NIGDY nie są zakończone
+ * 5. Dzisiejsze mecze bez wyników i przed upływem czasu meczu -> nie są zakończone
+ * 6. is_finished undefined/null -> sprawdza status 'played' i datę historyczną (ochrona danych historycznych)
+ */
+export function isMatchAuthoritativelyFinished(
+  match: {
+    status?: string | null;
+    match_status?: string | null;
+    is_finished?: boolean | null;
+    match_date?: string | null;
+    match_time?: string | null;
+    home_score?: number | null;
+    away_score?: number | null;
+  },
+  referenceDate?: Date
+): boolean {
+  if (match.is_finished === false) return false;
+
+  const rawStatus = (match.match_status || match.status || "").toLowerCase().trim();
+  if (!rawStatus) return false;
+  if (rawStatus === "cancelled" || rawStatus === "scheduled" || rawStatus === "in_progress" || rawStatus === "postponed") {
+    return false;
+  }
+  if (rawStatus !== "played" && rawStatus !== "finished" && rawStatus !== "completed") {
+    return false;
+  }
+
+  if (match.is_finished === true) {
+    return true;
+  }
+
+  // is_finished undefined / null -> sprawdzamy autorytatywnie datę/czas w strefie Europe/Warsaw
+  if (match.match_date) {
+    const now = referenceDate || new Date();
+    const nowWarsaw = getWarsawDateTime(now);
+    const mDateStr = String(match.match_date).slice(0, 10);
+
+    if (mDateStr > nowWarsaw.dateStr) {
+      return false; // Mecz przyszły
+    }
+
+    if (mDateStr === nowWarsaw.dateStr) {
+      const hasFinalScores =
+        match.home_score !== null &&
+        match.home_score !== undefined &&
+        match.away_score !== null &&
+        match.away_score !== undefined;
+      if (hasFinalScores) return true;
+
+      if (match.match_time) {
+        const normTime = normalizeTimeString(match.match_time);
+        if (normTime) {
+          const startTimestamp = parseWarsawLocalDateTime(mDateStr, normTime);
+          const estimatedEnd = new Date(startTimestamp.getTime() + 90 * 60 * 1000);
+          return now.getTime() >= estimatedEnd.getTime();
+        }
+      }
+      return false; // Dzisiejszy mecz w trakcie lub przed
+    }
+
+    return true; // Mecz historyczny z przeszłości o statusie 'played'
+  }
+
+  // Jeśli brak daty meczu, ale status w bazie to autorytatywne 'played'/'completed' -> zakończony
+  return true;
+}
+
+/**
+ * Autorytatywne potwierdzenie zakończenia treningu zgodnie z modelem domenowym DELTA.
+ */
+export function isTrainingAuthoritativelyFinished(
+  training: {
+    training_date?: string | Date | null;
+    start_time?: string | null;
+    end_time?: string | null;
+    training_status?: string | null;
+    status?: string | null;
+    is_finished?: boolean | null;
+  },
+  referenceDate?: Date
+): boolean {
+  if (training.is_finished === false) return false;
+
+  const rawStatus = (training.training_status || "").toLowerCase().trim();
+  if (rawStatus === "cancelled" || rawStatus === "scheduled" || rawStatus === "in_progress" || rawStatus === "postponed") {
+    return false;
+  }
+
+  if (training.is_finished === true) {
+    return true;
+  }
+
+  if (!training.training_date) return false;
+
+  return isTrainingFinished(training, referenceDate);
+}
+
+/**
  * Wylicza poziom zawodnika na podstawie punktów XP (250 XP na poziom).
  */
 export function calculatePlayerLevel(xp: number): number {
@@ -286,12 +390,19 @@ export function calculateVerifiedSportsXp(
 
     if (sessionMap.size > 0) {
       const session = sessionMap.get(a.training_id);
-      if (session && isTrainingFinished(session, referenceDate)) {
+      if (session && isTrainingAuthoritativelyFinished(session, referenceDate)) {
         verifiedTrainingIds.add(a.training_id);
       }
     } else {
-      // Jeśli nie przekazano listy sesji, ale wpis obecności ma status present
-      verifiedTrainingIds.add(a.training_id);
+      if (isTrainingAuthoritativelyFinished({
+        training_date: a.training_date,
+        start_time: a.start_time,
+        end_time: a.end_time,
+        training_status: a.training_status,
+        is_finished: a.is_finished
+      }, referenceDate)) {
+        verifiedTrainingIds.add(a.training_id);
+      }
     }
   });
 
@@ -310,8 +421,8 @@ export function calculateVerifiedSportsXp(
     });
 
     playedMatches.forEach(m => {
-      // Wymaganie zakończenia wydarzenia (is_finished: false wyklucza naliczenie XP)
-      if (m.is_finished === false) return;
+      // Wymaganie autorytatywnego zakończenia wydarzenia
+      if (!isMatchAuthoritativelyFinished(m, referenceDate)) return;
       const attStatus = playerMatchAttendanceMap.get(m.id);
       // REGUŁA V7F.3B.2: Tylko jawny status 'present' przyznaje +60 XP
       // Sam wpis w match_events NIE wystarcza!

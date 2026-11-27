@@ -31,16 +31,7 @@ export async function getCurrentProfile(req?: Request) {
   } catch {}
 
   const supabase = await createClient();
-  let user = null;
-  let userError = null;
-  try {
-    const result = await supabase.auth.getUser();
-    user = result.data?.user ?? null;
-    userError = result.error ?? null;
-  } catch (err: any) {
-    user = null;
-    userError = err;
-  }
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
 
   if (userError || !user) {
     // Development / Localhost fallback if dev user cookie is set (strictly loopback only, never on Vercel)

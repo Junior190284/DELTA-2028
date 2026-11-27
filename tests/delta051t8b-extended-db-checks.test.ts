@@ -13,6 +13,7 @@ describe("DELTA-051T8B — FINAL DATABASE & RLS & CONCURRENCY CHECKS", () => {
   let coachAToken = "";
   let coachBToken = "";
   let adminToken = "";
+  let proposalEventId = "";
 
   async function login(email: string, password: string) {
     const res = await fetch(`${DEV_LAB_SUPABASE_URL}/auth/v1/token?grant_type=password`, {
@@ -96,6 +97,7 @@ describe("DELTA-051T8B — FINAL DATABASE & RLS & CONCURRENCY CHECKS", () => {
     });
     assert.ok(insertRes.ok, "Parent A dodał propozycję wydarzenia");
     const [createdEvent] = await insertRes.json();
+    proposalEventId = createdEvent.id;
 
     // Próba zmiany właściciela (created_by) na Admina lub Trenera
     const hijackRes = await fetch(`${DEV_LAB_SUPABASE_URL}/rest/v1/team_events?id=eq.${createdEvent.id}`, {
@@ -117,7 +119,7 @@ describe("DELTA-051T8B — FINAL DATABASE & RLS & CONCURRENCY CHECKS", () => {
 
   test("3. Propozycja wydarzenia wymaga zatwierdzenia sztabu (is_approved)", async () => {
     // Pobierz utworzoną przed chwilą propozycję
-    const evRes = await fetch(`${DEV_LAB_SUPABASE_URL}/rest/v1/team_events?select=id,is_approved&title=like.*Propozycja wyjazdu*&limit=1`, {
+    const evRes = await fetch(`${DEV_LAB_SUPABASE_URL}/rest/v1/team_events?select=id,is_approved&id=eq.${proposalEventId}`, {
       headers: { "apikey": ANON_KEY, "Authorization": `Bearer ${parentAToken}` }
     });
     const [proposal] = await evRes.json();

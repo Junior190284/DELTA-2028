@@ -7,21 +7,24 @@ import {
   authorizeCareerAccess
 } from "@/lib/career/index";
 
-export async function GET(req: Request) {
+export async function GET(
+  req: Request,
+  context?: { params: Promise<{ playerId: string }> }
+) {
   try {
+    const resolvedParams = context?.params ? await context.params : null;
+    const paramPlayerId =
+      resolvedParams?.playerId && resolvedParams.playerId !== "[playerId]"
+        ? resolvedParams.playerId
+        : null;
+
     const { searchParams } = new URL(req.url);
-    const requestedPlayerId = searchParams.get("playerId") || null;
+    const requestedPlayerId = paramPlayerId || searchParams.get("playerId") || null;
 
-    let user = null;
-    try {
-      const supabase = await createClient();
-      const { data } = await supabase.auth.getUser();
-      user = data?.user ?? null;
-    } catch {
-      user = null;
-    }
+    const supabase = await createClient();
+    const { data: authData, error: authError } = await supabase.auth.getUser();
 
-    if (!user) {
+    if (authError || !authData?.user) {
       return NextResponse.json(
         createEmptyCareerViewModel("restricted", {
           restrictedReason: "Wymagane logowanie do systemu DELTA."
@@ -29,6 +32,7 @@ export async function GET(req: Request) {
         { status: 401 }
       );
     }
+    const user = authData.user;
 
     const admin = createAdminClient();
 
@@ -81,13 +85,13 @@ export async function GET(req: Request) {
     const effectivePlayerId = authCheck.effectivePlayerId!;
 
     // 2. Pobierz dane zawodnika
-    const { data: playerObj, error: playerError } = await admin
+    const { data: rawPlayer, error: playerError } = await admin
       .from("players")
-      .select("id, display_name, first_name, last_name, shirt_number, position, photo_path, team_id, created_at")
+      .select("id, display_name, shirt_number, position, photo_path, created_at")
       .eq("id", effectivePlayerId)
       .maybeSingle();
 
-    if (playerError || !playerObj) {
+    if (playerError || !rawPlayer) {
       return NextResponse.json(
         createEmptyCareerViewModel("unavailable", {
           playerId: effectivePlayerId,
@@ -96,6 +100,16 @@ export async function GET(req: Request) {
         { status: 404 }
       );
     }
+
+    const nameParts = (rawPlayer.display_name || "").trim().split(/\s+/);
+    const derivedFirstName = nameParts[0] || undefined;
+    const derivedLastName = nameParts.slice(1).join(" ") || undefined;
+
+    const playerObj = {
+      ...rawPlayer,
+      first_name: derivedFirstName,
+      last_name: derivedLastName
+    };
 
     // 3. Pobierz powiązane dane sportowe równolegle
     const [
@@ -135,7 +149,7 @@ export async function GET(req: Request) {
             away_team,
             home_score,
             away_score,
-            location
+            venue
           )
         `)
         .eq("player_id", effectivePlayerId),
@@ -186,7 +200,7 @@ export async function GET(req: Request) {
       match_status: m.matches?.status || "played",
       home_score: m.matches?.home_score,
       away_score: m.matches?.away_score,
-      location: m.matches?.location,
+      location: m.matches?.venue || m.matches?.location,
       opponent: m.matches?.away_team || m.matches?.home_team
     }));
 

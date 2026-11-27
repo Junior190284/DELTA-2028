@@ -18,15 +18,9 @@ export async function GET(
   }
 
   const supabase = await createClient();
-  let user = null;
-  try {
-    const { data } = await supabase.auth.getUser();
-    user = data?.user ?? null;
-  } catch {
-    user = null;
-  }
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (!user || authError) {
     return NextResponse.json(
       { error: "Unauthorized" },
       { status:401, headers: SECURITY_HEADERS }

@@ -11,7 +11,7 @@ const routeSource = fs.readFileSync(
 
 test("SECURITY: /api/player-photo/[playerId] requires authentication (401)", () => {
   assert.match(routeSource, /await supabase\.auth\.getUser\(\)/);
-  assert.match(routeSource, /if\s*\(!user\)\s*\{\s*return NextResponse\.json\(\s*\{\s*error:\s*"Unauthorized"\s*\},/);
+  assert.match(routeSource, /if\s*\(!user(?:\s*\|\|\s*authError)?\)\s*\{\s*return NextResponse\.json\(\s*\{\s*error:\s*"Unauthorized"\s*\},/);
   assert.match(routeSource, /status:401/);
 });
 
