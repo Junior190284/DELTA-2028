@@ -23,7 +23,7 @@ Zakres: rzeczywiste trasy, `TeamHub`, panel administracyjny, komponenty treningu
 
 ## Pokrycie ekranów
 
-- Publiczny landing: nowa implementacja public experience istnieje; dalsza praca to ujednolicenie tokenów.
+- Publicczny landing: objęte etapem P8; zaimplementowano `DeltaElitePublicLanding` z Cinematic Hero, 8-filarowym Product Showcase, Road to Glory Storytelling, 6 rangami kart kolekcjonerskich, Parent Center oraz stopką z zerowym ujawnieniem PII.
 - Logowanie: objęte etapem P1; spokojny parent/coach visual mode i 48 px controls.
 - Dashboard i shell: objęte etapem P1-P2; kontekstowe experience themes, fundament mobile oraz DeltaEliteDashboard.
 - Match Hub: objęte etapem P3; zaimplementowano `DeltaEliteMatchExperience` z cinematic faceoff hero, centrum przygotowania meczowego, panelem RSVP rodzica, elastyczną tablicą taktyczną, osią czasu i historią. Wprowadzono hotfix integralności XP i usunięto domyślny czas zbiórki.

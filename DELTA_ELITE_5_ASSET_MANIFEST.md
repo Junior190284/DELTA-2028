@@ -59,5 +59,12 @@ Do działania P2 nie są wymagane nowe grafiki: obecnie hero używa lekkich, ist
 | `dashboard-event-stadium-desktop.avif` | Cinematic Event Hero, desktop/tablet | 16:9, 2560×1440 | AVIF, ≤320 KB | środkowe 58% kadru bez napisów, herbów i mocnych świateł; dół 24% spokojny pod metadane | Nocny stadion młodzieżowej akademii piłkarskiej, widok z niskiej trybuny na pustą murawę, głęboki granat, subtelne złote i karmazynowe światło, delikatna mgła, premium sports broadcast, bez ludzi, tekstu, logotypów i marek |
 | `dashboard-event-stadium-mobile.avif` | Cinematic Event Hero, mobile 320–600 px | 4:5, 1080×1350 | AVIF, ≤190 KB | centralne 64% wolne; herby po bokach na wysokości 32–58%; dół 30% ciemny pod dane i CTA | Pionowy kadr pustego stadionu od tunelu zawodników, widoczna murawa i reflektory, granatowe cienie, powściągliwe złoto i karmazyn, czytelna centralna przestrzeń, bez ludzi, tekstu i znaków |
 
+## Assety Public Landing (P8)
+
+| Nazwa pliku | Przeznaczenie | Proporcje i rozdzielczość | Format i budżet | Bezpieczne strefy UI | Opis wizualny / Prompt |
+|---|---|---|---|---|---|
+| `public-hero-stadium.webp` | Tło Cinematic Public Hero (desktop) | 16:9, 1920×1080 | WebP/AVIF, ≤220 KB | Centralne 60% wolne na nagłówek i CTA; dół przyciemniony | Nocny stadion piłkarski zalany światłem reflektorów, delikatne czerwone dymy w narożnikach, granatowo-czarna aura, bez ludzi i napisów |
+| `public-hero-stadium-mobile.webp` | Tło Cinematic Public Hero (mobile 320–600 px) | 4:5, 1080×1350 | WebP/AVIF, ≤160 KB | Centralny obszar pionowy pod oficjalny herb i hasło klubu; dół 35% zaciemniony | Pionowy kadr stadionu z perspektywy murawy, czerwone poświaty dymu klubowego, nocne niebo, mocne reflektory, zero PII |
+
 Wariant desktop jest wybierany powyżej 600 px, mobile do 600 px. Nie generować zdjęć zawodników ani herbów — te dane pozostają autorytatywne i prywatne.
 

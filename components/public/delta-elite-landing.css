@@ -1,0 +1,560 @@
+/* ==========================================================================
+   DELTA ELITE 5.0 — STAGE P8 PREMIUM PUBLIC LANDING CSS
+   Kierunek wizualny: Nocny stadion, klubowy granat (#070c18), czerń (#030712),
+                      czerwień DELTY (#dc2626 / #ef4444), złoto (#f59e0b).
+   Mobile-first: 320, 360, 390, 430, 768, 1024, 1440 px.
+   Zero horizontal overflow, WCAG touch targets >= 44px, zero PII leak.
+   ========================================================================== */
+
+.e5-landing-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--delta-text-primary, #f8fafc);
+  background-color: var(--delta-bg-canvas, #070c18);
+  font-family: var(--delta-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   STICKY PUBLIC HEADER / NAVIGATION
+   ========================================================================== */
+.e5-landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(7, 12, 24, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+  .e5-landing-header {
+    padding: 10px 16px;
+  }
+}
+
+.e5-landing-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.e5-landing-logo-text {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.e5-landing-logo-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ef4444;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.e5-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.e5-btn-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.e5-btn-login:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  transform: translateY(-1px);
+}
+
+.e5-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: all 0.2s ease;
+}
+
+.e5-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   B. CINEMATIC PUBLIC HERO
+   ========================================================================== */
+.e5-cinematic-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 85vh;
+  padding: 64px 20px;
+  background: 
+    linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.8) 50%, #070c18 100%),
+    url('/assets/elite/public-hero-stadium.webp'),
+    url('/assets/elite/stadium-dusk.avif'),
+    #070c18;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .e5-cinematic-hero {
+    min-height: 75vh;
+    padding: 48px 16px;
+    background: 
+      linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.9) 70%, #070c18 100%),
+      url('/assets/elite/public-hero-mobile.webp'),
+      url('/assets/elite/stadium-mobile.avif'),
+      #070c18;
+    background-size: cover;
+  }
+}
+
+.e5-hero-smoke-glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.25) 0%, rgba(245, 158, 11, 0.08) 50%, transparent 80%);
+  pointer-events: none;
+  filter: blur(50px);
+}
+
+.e5-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  gap: 20px;
+}
+
+.e5-hero-crest-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(245, 158, 11, 0.5);
+  box-shadow: 0 8px 32px rgba(220, 38, 38, 0.4);
+}
+
+.e5-hero-kicker {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #f87171;
+  margin: 0;
+}
+
+.e5-hero-headline {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 600px) {
+  .e5-hero-headline {
+    font-size: 2rem;
+  }
+}
+
+.e5-hero-subtext {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  max-width: 640px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .e5-hero-subtext {
+    font-size: 0.95rem;
+  }
+}
+
+.e5-hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.e5-btn-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+}
+
+.e5-btn-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
+}
+
+.e5-btn-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.2s ease;
+  touch-action: manipulation;
+}
+
+.e5-btn-cta-secondary:hover {
+  background: rgba(30, 41, 59, 0.95);
+}
+
+/* ==========================================================================
+   C. PRODUCT SHOWCASE (8 MODUŁÓW ELITE 5.0)
+   ========================================================================== */
+.e5-showcase-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  box-sizing: border-box;
+}
+
+.e5-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.e5-section-kicker {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #f59e0b;
+}
+
+.e5-section-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 600px) {
+  .e5-section-title {
+    font-size: 1.6rem;
+  }
+}
+
+.e5-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .e5-showcase-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.e5-showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: var(--delta-radius-lg, 12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.85) 0%, rgba(7, 12, 24, 0.95) 100%);
+  gap: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.e5-showcase-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.e5-showcase-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f59e0b;
+}
+
+.e5-showcase-card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.e5-showcase-card-desc {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.e5-showcase-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f87171;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   D. ROAD TO GLORY STORYTELLING
+   ========================================================================== */
+.e5-story-section {
+  background: linear-gradient(180deg, #070c18 0%, #0b1120 50%, #070c18 100%);
+  padding: 80px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.e5-story-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.e5-story-timeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .e5-story-timeline {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.e5-story-step {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: var(--delta-radius-md, 8px);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 8px;
+}
+
+.e5-story-step-num {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #f59e0b;
+}
+
+.e5-story-step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.e5-story-step-desc {
+  font-size: 0.825rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==========================================================================
+   E. COLLECTION & CARDS PREVIEW
+   ========================================================================== */
+.e5-cards-showcase-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 16px 4px;
+  scrollbar-width: none;
+}
+
+.e5-cards-showcase-row::-webkit-scrollbar {
+  display: none;
+}
+
+.e5-card-sample {
+  flex: 0 0 160px;
+  height: 230px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.e5-card-sample.inferno {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);
+  box-shadow: 0 10px 28px rgba(220, 38, 38, 0.35);
+}
+
+.e5-card-sample.legend {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+}
+
+.e5-card-sample.matchday {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+}
+
+/* ==========================================================================
+   H. PREMIUM FOOTER
+   ========================================================================== */
+.e5-landing-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #040812;
+  padding: 48px 20px 24px;
+  box-sizing: border-box;
+}
+
+.e5-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.e5-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+}
+
+.e5-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.e5-footer-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.e5-footer-link {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.e5-footer-link:hover {
+  color: #ffffff;
+}
+
+.e5-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.75rem;
+  color: #64748b;
+  flex-wrap: wrap;
+  gap: 12px;
+}

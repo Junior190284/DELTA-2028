@@ -1,3 +1,4 @@
+import DeltaElitePublicLanding from "@/components/public/DeltaElitePublicLanding";
 import PublicTeamSite from "@/components/PublicTeamSite";
 
 export const dynamic = "force-dynamic";
@@ -29,39 +30,48 @@ const demoMatches = [
   },
 ];
 
-export default function PublicExperiencePreviewPage() {
-  return (
-    <PublicTeamSite
-      demoMode
-      matches={demoMatches}
-      news={[{
-        id: "demo-news",
-        type: "demo",
-        title: "DEMO: Kronika drużyny bez danych zawodników",
-        body: null,
-        published_at: "2026-11-25T12:00:00Z",
-      }]}
-      clubUpdates={[{
-        id: "demo-update",
-        source_key: "demo",
-        source_name: "DELTA DEMO",
-        source_url: "",
-        title: "DEMO · Nowy tydzień, wspólny cel, jedna drużyna",
-        body: null,
-        priority: 1,
-        published_at: "2026-11-25T12:00:00Z",
-      }]}
-      teamEvents={[{
-        id: "demo-event",
-        title: "Trening drużynowy · DEMO",
-        event_type: "training",
-        event_date: "2026-11-28",
-        start_time: "17:30",
-        end_time: "19:00",
-        location: "Obiekt demonstracyjny",
-        details: null,
-        important: false,
-      }]}
-    />
-  );
+export default async function PublicExperiencePreviewPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ view?: string }>;
+}) {
+  const params = searchParams ? await searchParams : {};
+  if (params?.view === "legacy") {
+    return (
+      <PublicTeamSite
+        demoMode
+        matches={demoMatches}
+        news={[{
+          id: "demo-news",
+          type: "demo",
+          title: "DEMO: Kronika drużyny bez danych zawodników",
+          body: null,
+          published_at: "2026-11-25T12:00:00Z",
+        }]}
+        clubUpdates={[{
+          id: "demo-update",
+          source_key: "demo",
+          source_name: "DELTA DEMO",
+          source_url: "",
+          title: "DEMO · Nowy tydzień, wspólny cel, jedna drużyna",
+          body: null,
+          priority: 1,
+          published_at: "2026-11-25T12:00:00Z",
+        }]}
+        teamEvents={[{
+          id: "demo-event",
+          title: "Trening drużynowy · DEMO",
+          event_type: "training",
+          event_date: "2026-11-28",
+          start_time: "17:30",
+          end_time: "19:00",
+          location: "Obiekt demonstracyjny",
+          details: null,
+          important: false,
+        }]}
+      />
+    );
+  }
+
+  return <DeltaElitePublicLanding demoMode />;
 }
