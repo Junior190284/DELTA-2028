@@ -667,7 +667,7 @@ export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps)
               <button
                 key={tabKey}
                 onClick={() => setActiveFilter(tabKey)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg uppercase transition-colors ${
+                className={`min-h-[44px] px-3.5 py-2 text-xs font-bold rounded-lg uppercase transition-colors inline-flex items-center justify-center ${
                   activeFilter === tabKey
                     ? "bg-amber-500 text-black"
                     : "bg-white/5 text-slate-400 hover:text-white"

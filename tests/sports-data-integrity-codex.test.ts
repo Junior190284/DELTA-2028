@@ -228,4 +228,41 @@ describe("Sports Data Integrity & RSVP vs Verified Presence (DATA-01)", () => {
     assert.equal(careerMatchStats.playedMatchesCount, 1);
     assert.equal(teamHubMap[playerId].m, careerMatchStats.playedMatchesCount);
   });
+
+  // Scenariusz 11: Wymóg zakończenia wydarzenia dla treningu (is_finished: false = 0 XP)
+  it("Scenario 11: Unfinished training (is_finished = false or in progress) awards 0 XP even with 'present'", () => {
+    const trainingAttendance = [
+      { training_id: "t-ongoing", player_id: playerId, status: "present" }
+    ];
+    // Trening oznaczony jako is_finished: false
+    const trainingStats = calculateTrainingStats([
+      { training_id: "t-ongoing", training_date: "2026-11-27", status: "present", is_finished: false }
+    ]);
+    assert.equal(trainingStats.verifiedAttendanceCount, 0, "Unfinished training must NOT count as verified");
+
+    // Trening w przyszłości względem referenceDate
+    const xpFuture = calculateVerifiedSportsXp(playerId, {
+      trainingSessions: [{ id: "t-future", training_date: "2026-12-05", start_time: "17:00", end_time: "18:30" }],
+      trainingAttendance: [{ training_id: "t-future", player_id: playerId, status: "present" }],
+      referenceDate: refDate
+    });
+    assert.equal(xpFuture.sportsXp, 0, "Future/ongoing training must award 0 Sports XP");
+    assert.equal(xpFuture.presentTrainings, 0);
+  });
+
+  // Scenariusz 12: Wymóg zakończenia wydarzenia dla meczu (is_finished: false = 0 XP)
+  it("Scenario 12: Match with is_finished: false awards 0 XP and 0 caps even with 'present'", () => {
+    const xpResult = calculateVerifiedSportsXp(playerId, {
+      matches: [{ id: "m-ongoing", status: "played", match_date: "2026-11-27", is_finished: false }],
+      matchAttendance: [{ match_id: "m-ongoing", player_id: playerId, status: "present" }],
+      referenceDate: refDate
+    });
+    assert.equal(xpResult.sportsXp, 0, "Unfinished match must award 0 Sports XP");
+    assert.equal(xpResult.presentMatches, 0);
+
+    const matchStats = calculateOfficialMatchStats([
+      { match_id: "m-ongoing", status: "present", match_status: "played", is_finished: false }
+    ]);
+    assert.equal(matchStats.playedMatchesCount, 0, "Unfinished match must NOT count as played match");
+  });
 });

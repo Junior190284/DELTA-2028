@@ -35,3 +35,17 @@ Audyt bezpieczeństwa architektury wizualnej i integracyjnej DELTA ELITE 5.0.
   - Weryfikacja obecności fizycznej (`present` / `absent`) oraz przyznanie punktów Sports XP (+40 XP trening, +60 XP mecz) jest dozwolona wyłącznie dla użytkowników posiadających rolę `coach` lub `admin` przypisanych do rocznika 2018 Górny Mokotów.
 - **Zabezpieczenie przed podwójnym kliknięciem:**
   - Formularze RSVP oraz otwarcie paczki posiadają flagi `isSubmitting` / `isOpeningPack`, blokujące wielokrotne wysłanie żądania w trakcie trwania transakcji sieciowej.
+
+---
+
+## 4. Konsolidacja Bezpieczeństwa i Walidacja Niezależna (P10.3.1)
+
+| Wymóg bezpieczeństwa | Status audytu | Mechanizm ochronny w kodzie |
+|---|---|---|
+| **P0 Zależności (`next`, `sharp`)** | **PASSED (0 podatności)** | Zaimportowano zweryfikowaną poprawkę Codexa (`8964e26`). Wersje: `next@16.4.6`, `sharp@0.35.5`. `npm audit` oraz `npm audit --omit=dev` wykazują 0 podatności. |
+| **Fail-Closed API (SEC-02)** | **PASSED (100% HTTP 401)** | Żądania anonimowe do `/api/cards/collection`, `/api/career/[playerId]`, `/api/matches/attendance`, `/api/training/attendance`, `/api/player-photo/[playerId]` natychmiast zwracają `401 Unauthorized` bez wycieku danych. |
+| **Uprawnienia Trenera (SEC-03)** | **PASSED (Fail-Closed 403)** | Trener bez jawnego rekordu w `user_permissions` nie może zarządzać obecnością ani modyfikować zbiórek. |
+| **Integralność Danych Sportowych (DATA-01)** | **PASSED (12/12 testów)** | Deklaracja rodzica RSVP (`yes`/`no`/`maybe`) daje DOKŁADNIE 0 XP i 0 występów. Potwierdzona obecność na wydarzeniu niezakończonym (`is_finished: false`) daje DOKŁADNIE 0 XP i 0 caps. |
+| **Budżet Transferu i Zasobów (PERF-01)** | **PASSED (5 KB transferu)** | Brak ładowania plików MP3 w konstruktorze, brak autoodtwarzania wideo. Transfer początkowy na 390px cold cache: 5 KB (limit <1.5 MB). |
+| **Cele Dotykowe (P10/Touch)** | **PASSED (100% ≥ 44 px)** | Wszystkie interaktywne elementy spełniają wymóg minimum 44x44 px na wszystkich 7 testowanych viewportach (320–1440 px). Zero poziomego overflow. |
+

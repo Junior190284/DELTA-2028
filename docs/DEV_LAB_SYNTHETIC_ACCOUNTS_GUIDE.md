@@ -46,3 +46,26 @@ Wszystkie hasła dla kont syntetycznych: `delta2018qa!`
 4. **Test Integralności Sportowej (DATA-01):**
    - Rodzic A oznacza obecność "BĘDĘ" (RSVP `yes`): statystyki oficjalne gracza mają `0` rozegranych meczów i `0` Sports XP.
    - Trener A zatwierdza obecność fizyczną (`present`): przyznawane jest `+60 XP` (mecz) lub `+40 XP` (trening).
+   - Wydarzenie niezakończone (`is_finished: false`): DOKŁADNIE 0 XP i 0 występów w oficjalnym bilansie.
+
+---
+
+## 4. Testy mobilne w lokalnej sieci Wi-Fi (LAN) bez publicznego wystawiania
+
+1. **Pobranie adresu IP w sieci lokalnej:**
+   ```cmd
+   ipconfig
+   ```
+   (odczytaj IPv4 z adaptera Wi-Fi, np. `192.168.1.120`).
+
+2. **Dostęp z urządzenia mobilnego:**
+   - Upewnij się, że smartfon jest połączony z tą samą domową/biurową siecią Wi-Fi.
+   - Otwórz w mobilnej przeglądarce (Safari / Chrome):
+     - Selektor ról QA: `http://<LAN_IP>:3045/qa/accounts`
+     - Global Cockpit ELITE 5.0: `http://<LAN_IP>:3045/preview/elite5`
+     - Centrum Meczowe: `http://<LAN_IP>:3045/preview/match-experience`
+
+3. **Zasady bezpieczeństwa sieciowego:**
+   - **Zakaz publicznego tunelowania:** Bezwzględny zakaz używania ngrok, Cloudflare Tunnel, localtunnel ani port-forwarding routera na zewnątrz.
+   - Ruch pozostaje w 100% wewnątrz lokalnej podsieci prywatnej (RFC 1918).
+   - Zero wycieku danych testowych dzieci poza lokalny lab.

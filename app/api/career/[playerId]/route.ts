@@ -12,10 +12,14 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const requestedPlayerId = searchParams.get("playerId") || null;
 
-    const supabase = await createClient();
-    const {
-      data: { user }
-    } = await supabase.auth.getUser();
+    let user = null;
+    try {
+      const supabase = await createClient();
+      const { data } = await supabase.auth.getUser();
+      user = data?.user ?? null;
+    } catch {
+      user = null;
+    }
 
     if (!user) {
       return NextResponse.json(

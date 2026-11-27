@@ -7,7 +7,13 @@ import { CARD_TYPES_CONFIG, CardDefinition, PackDefinition } from "@/lib/cards/t
 export async function GET() {
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    let user = null;
+    try {
+      const { data } = await supabase.auth.getUser();
+      user = data?.user ?? null;
+    } catch {
+      user = null;
+    }
 
     // SEC-02: Fail-closed — dostęp do kolekcji kart i statystyk wymaga aktywnej sesji użytkownika
     if (!user) {

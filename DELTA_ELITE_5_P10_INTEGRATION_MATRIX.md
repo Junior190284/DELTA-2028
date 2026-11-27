@@ -1,9 +1,10 @@
-# DELTA ELITE 5.0 — KOMPLEKSOWA MACIERZ INTEGRACYJNA (P10.2)
+# DELTA ELITE 5.0 — KOMPLEKSOWA MACIERZ INTEGRACYJNA (P10.3.1)
 
 Data audytu: 2026-11-27  
 Worktree integracyjne: `D:\DELTA\DELTA_ELITE5_INTEGRATION`  
-Gałąź: `integration/delta-elite-5-release` (węzeł integracji: `0467bcf`)  
+Gałąź: `integration/delta-elite-5-release` (węzeł integracji: `0467bcf`, patch P0: `8964e26`)  
 Zintegrowany Career Engine: `7f9f81da`  
+Poprawki P0 (Codex): `149d728` (`next@16.4.6`, `sharp@0.35.5`)  
 Wspólna baza historyczna: `2c209e6`  
 
 Statusy gotowości integracyjnej:

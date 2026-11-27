@@ -310,6 +310,8 @@ export function calculateVerifiedSportsXp(
     });
 
     playedMatches.forEach(m => {
+      // Wymaganie zakończenia wydarzenia (is_finished: false wyklucza naliczenie XP)
+      if (m.is_finished === false) return;
       const attStatus = playerMatchAttendanceMap.get(m.id);
       // REGUŁA V7F.3B.2: Tylko jawny status 'present' przyznaje +60 XP
       // Sam wpis w match_events NIE wystarcza!

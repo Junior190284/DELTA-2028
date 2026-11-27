@@ -381,8 +381,13 @@ export default function PreviewPlayerExperiencePage() {
             type="button"
             onClick={() => setSelectedState("ready")}
             style={{
-              padding: "6px 12px",
-              borderRadius: "6px",
+              padding: "10px 14px",
+              minHeight: "44px",
+              minWidth: "44px",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "8px",
               fontSize: "0.8rem",
               fontWeight: 600,
               background: selectedState === "ready" ? "#f59e0b" : "#1e293b",
@@ -397,8 +402,13 @@ export default function PreviewPlayerExperiencePage() {
             type="button"
             onClick={() => setSelectedState("restricted")}
             style={{
-              padding: "6px 12px",
-              borderRadius: "6px",
+              padding: "10px 14px",
+              minHeight: "44px",
+              minWidth: "44px",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "8px",
               fontSize: "0.8rem",
               fontWeight: 600,
               background: selectedState === "restricted" ? "#ef4444" : "#1e293b",
@@ -413,8 +423,13 @@ export default function PreviewPlayerExperiencePage() {
             type="button"
             onClick={() => setSelectedState("empty")}
             style={{
-              padding: "6px 12px",
-              borderRadius: "6px",
+              padding: "10px 14px",
+              minHeight: "44px",
+              minWidth: "44px",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "8px",
               fontSize: "0.8rem",
               fontWeight: 600,
               background: selectedState === "empty" ? "#3b82f6" : "#1e293b",

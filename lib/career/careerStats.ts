@@ -35,6 +35,7 @@ export interface RawMatchAttendanceRecord {
   goals?: number;
   assists?: number;
   opponent?: string | null;
+  is_finished?: boolean;
 }
 
 /**
@@ -113,8 +114,8 @@ export function calculateOfficialMatchStats(
   const playedDates: string[] = [];
 
   records.forEach(m => {
-    // Oficjalny występ to status meczu "played" ORAZ obecność "present"
-    const isPlayedMatch = (m.match_status ?? "played") === "played";
+    // Oficjalny występ to status meczu "played" ORAZ obecność "present" ORAZ zakończone wydarzenie
+    const isPlayedMatch = (m.match_status ?? "played") === "played" && (m.is_finished ?? true);
     const isPresent = m.status === "present";
 
     if (isPlayedMatch && isPresent) {
