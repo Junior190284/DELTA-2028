@@ -27,6 +27,10 @@ Istniejące autoryzowane stadiony, herby, karty oraz filmy walkout pozostają pr
 | Training battle background | Training Battle arena | WebP 16:9 | 1920×1080, ≤250 KB | Intense small-sided training pitch under floodlights, mist over pitch grass, subtle stadium backdrop, electric atmosphere, no players, broadcast mood | `public/assets/elite/training-battle-bg.webp` |
 | Training completed background | Post-session summary | WebP 16:9 | 1920×1080, ≤230 KB | Calm training pitch after sunset, switched-off main floodlights, warm golden clubhouse pavilion glow in distance, tranquil sports development atmosphere | `public/assets/elite/training-completed-bg.webp` |
 | Academy development background | Performance & stats lab | WebP 16:9 | 1920×1080, ≤260 KB | High-tech sports performance lab overlooking pitch through floor-to-ceiling glass, neutral analytics monitors silhouette, clean architectural lines | `public/assets/elite/academy-development-bg.webp` |
+| Player locker room hero | Personal Locker Room desktop | WebP/AVIF 16:9 | 2560×1440, ≤290 KB | Atmospheric individual football academy locker stall, dark brushed steel and walnut wood, warm overhead spotlight on hanging jersey, no logos, personal sanctuary mood | `public/assets/elite/player-locker-room-hero.webp` |
+| Player mobile stage | Mobile Hero stage | WebP/AVIF 9:16 | 1080×1920, ≤190 KB | Vertical podium pedestal in elite academy tunnel, focused dramatic rim lighting, dark navy background with subtle gold particles, no text, no people | `public/assets/elite/player-mobile-stage.webp` |
+| Achievement vault background | Achievement Gallery | WebP 16:9 | 1920×1080, ≤260 KB | Modern architectural display wall with illuminated glass vitrines, dark navy slate texture, soft amber edge glow, premium physical badge gallery | `public/assets/elite/achievement-vault-bg.webp` |
+| Milestone celebration flare | Career Milestone burst | transparent WebP 2:1 | 1200×600, ≤75 KB | Cinematic anamorphic sports burst flare, ruby crimson and champagne gold rays, clean transparent background, high-end achievement celebration VFX | `public/assets/elite/milestone-flare-fx.webp` |
 
 ## Budżet i ładowanie
 

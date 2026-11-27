@@ -35,6 +35,7 @@ Do sprawdzenia w DELTA DEV LAB dla Parent A/B, Coach A/B, Admin QA i Player QA.
 - [x] P3: DeltaEliteMatchExperience z mobilną tablicą taktyczną (`touch-action: pan-y`), pionowym stosem RSVP na <480 px, zero overflow (`tests/matchday-elite5.test.ts`).
 - [x] P3 Hotfix: Usunięcie fikcyjnego czasu zbiórki (-45 min), integralność XP (+60 XP wyłącznie za zweryfikowaną obecność `present`, RSVP = 0 XP).
 - [x] P4: DeltaEliteTrainingExperience z elastyczną bitwą treningową (brak blokady na sztywne 5v5), RSVP vs zweryfikowana obecność trenera (+40 XP), tactile pitch board i responsywnością 320–1440 px (`tests/training-elite5.test.ts`).
+- [x] P5: DeltaElitePlayerExperience z Cinematic Player Hero, Personal Locker Room, Sport Passport, Road to Glory, Career Timeline, Sport XP Progression, Achievement Vault i Personal Records na 320–1440 px (`tests/player-elite5.test.ts`).
+- [x] Pełna zautomatyzowana macierz wizualna Edge Playwright (320, 360, 390, 430, 768, 1024, 1440 px) dla tras `/preview/match-experience`, `/preview/training-experience` i `/preview/player-experience`.
 - [ ] Pełna sesja z rolami DEV LAB i zapis zrzutów przed/po.
-- [ ] Automatyczna macierz wizualna Playwright dla wszystkich szerokości.
 
