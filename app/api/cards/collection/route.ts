@@ -9,6 +9,11 @@ export async function GET() {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
 
+    // SEC-02: Fail-closed — dostęp do kolekcji kart i statystyk wymaga aktywnej sesji użytkownika
+    if (!user) {
+      return NextResponse.json({ error: "Wymagane logowanie." }, { status: 401 });
+    }
+
     // 1. Pobieramy wszystkich zawodników oraz ich statystyki meczowe i treningowe
     const [
       { data: players },
@@ -40,7 +45,7 @@ export async function GET() {
       const pAssists = (matchEvents || []).filter(e => e.assist_player_id === p.id || (e.player_id === p.id && e.event_type === "assist")).length;
       const pMvp = (matchEvents || []).filter(e => e.player_id === p.id && e.event_type === "mvp").length;
       const totalSessions = (trainingAttendance || []).filter(a => a.player_id === p.id).length;
-      const presentSessions = (trainingAttendance || []).filter(a => a.player_id === p.id && ["present", "yes"].includes(String(a.status))).length;
+      const presentSessions = (trainingAttendance || []).filter(a => a.player_id === p.id && String(a.status) === "present").length;
       const attPercent = totalSessions > 0 ? Math.round((presentSessions / totalSessions) * 100) : 100;
 
       playerStatsMap[p.id] = {
@@ -267,13 +272,22 @@ export async function GET() {
       console.warn("card_layouts fetch error in collection:", e);
     }
 
+    // Data minimization: tylko publiczne, niezbędne pola profilu zawodnika
+    const sanitizedPlayers = activePlayers.map(p => ({
+      id: p.id,
+      display_name: p.display_name,
+      shirt_number: p.shirt_number,
+      position: p.position,
+      photo_path: p.photo_path
+    }));
+
     return NextResponse.json({
       allCards,
       userCards,
       unopenedPacks,
       deltaPoints,
       packDefinitions: packDefs,
-      players: activePlayers,
+      players: sanitizedPlayers,
       playerStats: playerStatsMap,
       cardLayouts
     });

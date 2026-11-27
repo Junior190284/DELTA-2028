@@ -92,8 +92,8 @@ export async function POST(req: NextRequest) {
       if (perm) {
         isStaff = Boolean(perm.can_manage_matches);
       } else {
-        // Domyślny trener w sztabie DELTA
-        isStaff = true;
+        // SEC-03: Fail-closed — brak rekordu w user_permissions oznacza brak uprawnień zarządczych
+        isStaff = false;
       }
     }
 

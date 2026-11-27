@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { notFound } from "next/navigation";
 import {
   Trophy,
   Calendar,
@@ -24,6 +25,15 @@ import { createEmptyCareerViewModel } from "@/lib/career/careerViewModel";
  * Służy wyłącznie do testowania i weryfikacji danych dostarczanych przez silnik kariery.
  */
 export default function CareerEngineQaPage() {
+  // Bezwzględna ochrona fail-closed: blokada na środowisku Vercel oraz w trybie produkcyjnym poza autoryzowanym DEV LAB
+  const isVercel = !!process.env.VERCEL;
+  const isProd = process.env.NODE_ENV === "production";
+  const isDevLab = process.env.DELTA_ENVIRONMENT === "dev_lab" || process.env.NEXT_PUBLIC_DELTA_ENVIRONMENT === "dev_lab";
+
+  if (isVercel || (isProd && !isDevLab)) {
+    notFound();
+  }
+
   const [data, setData] = useState<CareerViewModel>(createEmptyCareerViewModel("loading"));
   const [activeTab, setActiveTab] = useState<"overview" | "timeline" | "achievements" | "records" | "seasons" | "raw">("overview");
 

@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { buildCareerViewModel, createEmptyCareerViewModel } from "@/lib/career/index";
+import {
+  buildCareerViewModel,
+  createEmptyCareerViewModel,
+  authorizeCareerAccess
+} from "@/lib/career/index";
 
 export async function GET(req: Request) {
   try {
@@ -31,43 +35,46 @@ export async function GET(req: Request) {
     ]);
 
     const isStaff = profile?.role === "admin" || profile?.role === "coach";
-    const linkedPlayerIds = (parentLinks || []).map((x: any) => String(x.player_id));
+    const activeStaffPlayers: string[] = [];
+    if (isStaff && !requestedPlayerId) {
+      const { data: firstPlayer } = await admin
+        .from("players")
+        .select("id")
+        .eq("active", true)
+        .order("display_name")
+        .limit(1)
+        .maybeSingle();
+      if (firstPlayer?.id) activeStaffPlayers.push(firstPlayer.id);
+    }
 
-    let effectivePlayerId = requestedPlayerId;
-    if (effectivePlayerId) {
-      if (!isStaff && !linkedPlayerIds.includes(effectivePlayerId)) {
+    const authCheck = authorizeCareerAccess(
+      {
+        userId: user.id,
+        role: profile?.role,
+        linkedPlayerIds: (parentLinks || []).map((x: any) => String(x.player_id))
+      },
+      requestedPlayerId,
+      activeStaffPlayers
+    );
+
+    if (!authCheck.authorized) {
+      if (authCheck.httpStatus === 403) {
         return NextResponse.json(
           createEmptyCareerViewModel("restricted", {
-            playerId: effectivePlayerId,
-            restrictedReason: "Brak uprawnień do przeglądania kariery obcego zawodnika (ochrona PII / RLS)."
+            playerId: authCheck.effectivePlayerId || undefined,
+            restrictedReason: authCheck.restrictedReason
           }),
           { status: 403 }
         );
       }
-    } else if (linkedPlayerIds.length > 0) {
-      effectivePlayerId = linkedPlayerIds[0];
-    }
-
-    if (!effectivePlayerId) {
-      if (isStaff) {
-        const { data: firstPlayer } = await admin
-          .from("players")
-          .select("id")
-          .eq("active", true)
-          .order("display_name")
-          .limit(1)
-          .maybeSingle();
-        effectivePlayerId = firstPlayer?.id || null;
-      }
-    }
-
-    if (!effectivePlayerId) {
       return NextResponse.json(
         createEmptyCareerViewModel("empty", {
-          errorMessage: "Brak powiązanego profilu zawodnika dla tego konta."
+          errorMessage: authCheck.errorMessage
         })
       );
     }
+
+    const effectivePlayerId = authCheck.effectivePlayerId!;
 
     // 2. Pobierz dane zawodnika
     const { data: playerObj, error: playerError } = await admin
