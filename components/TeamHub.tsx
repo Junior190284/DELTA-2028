@@ -103,7 +103,7 @@ type LeagueBye={round:number;date:string;team:string};
 const CLUB="K.S. Delta Warszawa GM";
 const isRyszardPlayer=(p:{display_name:string})=>{const n=(p.display_name||"").toLocaleLowerCase("pl-PL");return n.includes("ryszard")&&n.includes("rybacki");};
 const teamLogos:Record<string,string>={
-  "K.S. Delta Warszawa GM":"/teamlogos/gm.png",
+  "K.S. Delta Warszawa GM":"/teamlogos/gm.webp",
   "Alfa Przymierze Rodzin":"/teamlogos/alfa.png",
   "FC Vizja Warszawa":"/teamlogos/vizja.png",
   "RKS Ursus Warszawa":"/teamlogos/ursus.png",

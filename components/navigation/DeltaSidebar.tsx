@@ -75,8 +75,10 @@ export const DeltaSidebar: React.FC<DeltaSidebarProps> = ({
             style={{ width: "36px", height: "36px", minWidth: "36px", minHeight: "36px" }}
           >
             <img
-              src="/teamlogos/gm.png"
+              src="/teamlogos/gm.webp"
               alt="K.S. Delta Warszawa"
+              width={28}
+              height={28}
               style={{ width: "28px", height: "28px", objectFit: "contain" }}
             />
           </div>

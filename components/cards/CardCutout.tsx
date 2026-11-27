@@ -116,7 +116,7 @@ export default function CardCutout({
                 shirtNumber={shirtNumber}
                 accentColor={themeConfig.fontAccentColor}
                 glowColor={themeConfig.accentGlow}
-                crestSrc="/teamlogos/gm.png"
+                crestSrc="/teamlogos/gm.webp"
                 compact={false}
               />
             </div>
@@ -153,7 +153,7 @@ export default function CardCutout({
             shirtNumber={shirtNumber}
             accentColor={themeConfig.fontAccentColor}
             glowColor={themeConfig.accentGlow}
-            crestSrc="/teamlogos/gm.png"
+            crestSrc="/teamlogos/gm.webp"
             compact={false}
           />
         </div>

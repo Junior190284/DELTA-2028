@@ -83,7 +83,7 @@ export default function DeltaMoreMenuSheet({
         {/* Header */}
         <div className="delta-more-header">
           <div className="delta-more-title-wrap">
-            <img src="/teamlogos/gm.png" alt="DELTA" className="delta-more-logo" />
+            <img src="/teamlogos/gm.webp" alt="DELTA" className="delta-more-logo" width={36} height={36} />
             <div>
               <span className="delta-more-kicker">CENTRUM FUNKCJI & MODUŁÓW</span>
               <h3 className="delta-more-heading">WIĘCEJ W DELTA GM</h3>

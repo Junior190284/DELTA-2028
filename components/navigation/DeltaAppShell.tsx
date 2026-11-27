@@ -123,8 +123,10 @@ export const DeltaAppShell: React.FC<DeltaAppShellProps> = ({
               style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px" }}
             >
               <img
-                src="/teamlogos/gm.png"
+                src="/teamlogos/gm.webp"
                 alt="DELTA 2018 GM"
+                width={26}
+                height={26}
                 style={{ width: "26px", height: "26px", objectFit: "contain" }}
               />
             </div>

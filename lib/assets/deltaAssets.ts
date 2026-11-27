@@ -262,5 +262,5 @@ export function getEliteCardAssets(tier: string | null | undefined): EliteCardVi
 
 // 4. Team Identity
 export function getEliteTeamCrest(isDelta: boolean = true): string {
-  return isDelta ? "/teamlogos/gm-crest.webp" : "/teamlogos/gm-crest.webp";
+  return isDelta ? "/teamlogos/gm.webp" : "/teamlogos/gm.webp";
 }

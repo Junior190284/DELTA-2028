@@ -20,7 +20,7 @@ export default function NeutralPlayerSilhouette({
   shirtNumber,
   accentColor = "#fbbf24",
   glowColor = "rgba(251, 191, 36, 0.45)",
-  crestSrc = "/teamlogos/gm.png",
+  crestSrc = "/teamlogos/gm.webp",
   compact = false,
   className = ""
 }: NeutralPlayerSilhouetteProps) {

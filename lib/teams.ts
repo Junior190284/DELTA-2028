@@ -1,10 +1,10 @@
 const teamLogos: Record<string, string> = {
-  "K.S. Delta Warszawa GM": "/teamlogos/gm.png",
-  "Delta Górny Mokotów": "/teamlogos/gm.png",
-  "Delta Wilanów": "/teamlogos/gm.png",
-  "Delta Wawer": "/teamlogos/gm.png",
-  "K.S. Delta Warszawa WI": "/teamlogos/gm.png",
-  "K.S. Delta Warszawa WA": "/teamlogos/gm.png",
+  "K.S. Delta Warszawa GM": "/teamlogos/gm.webp",
+  "Delta Górny Mokotów": "/teamlogos/gm.webp",
+  "Delta Wilanów": "/teamlogos/gm.webp",
+  "Delta Wawer": "/teamlogos/gm.webp",
+  "K.S. Delta Warszawa WI": "/teamlogos/gm.webp",
+  "K.S. Delta Warszawa WA": "/teamlogos/gm.webp",
   "Alfa Przymierze Rodzin": "/teamlogos/alfa.png",
   "FC Vizja Warszawa": "/teamlogos/vizja.png",
   "RKS Ursus Warszawa": "/teamlogos/ursus.png",
@@ -72,16 +72,16 @@ export function formatTeamName(team: string | null | undefined): string {
  * All Delta teams (Górny Mokotów, Wilanów, Wawer) automatically receive the Delta crest.
  */
 export function getTeamLogo(team: string | null | undefined): string {
-  if (!team) return "/teamlogos/gm.png";
+  if (!team) return "/teamlogos/gm.webp";
   const t = team.trim();
   if (teamLogos[t]) return teamLogos[t];
 
   const lower = t.toLowerCase();
-  if (lower.includes("delta")) return "/teamlogos/gm.png";
+  if (lower.includes("delta")) return "/teamlogos/gm.webp";
   if (lower.includes("alfa") || lower.includes("przymierz")) return "/teamlogos/alfa.png";
   if (lower.includes("vizja") || lower.includes("wizja")) return "/teamlogos/vizja.png";
   if (lower.includes("ursus")) return "/teamlogos/ursus.png";
   if (lower.includes("julian")) return "/teamlogos/julianow.png";
 
-  return "/teamlogos/gm.png";
+  return "/teamlogos/gm.webp";
 }

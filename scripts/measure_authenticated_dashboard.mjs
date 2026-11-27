@@ -3,7 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const APP_URL = process.env.DELTA_APP_URL || "http://127.0.0.1:3045";
-const OUTPUT_DIR = path.join(process.cwd(), "screenshots", "p10_3_2_qa");
+const VIEWPORT_WIDTH = Number(process.env.DELTA_VIEWPORT_WIDTH || 390);
+const VIEWPORT_HEIGHT = Number(process.env.DELTA_VIEWPORT_HEIGHT || 844);
+const OUTPUT_DIR = path.join(process.cwd(), "screenshots", process.env.DELTA_OUTPUT_DIR || "p10_3_3_qa");
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
 async function getAuthenticatedCookies() {
@@ -37,8 +39,8 @@ async function measureRun(runIndex, authCookies) {
 
   // Fresh cold-cache context with auth cookies pre-populated
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
-    recordHar: runIndex === 1 ? { path: path.join(OUTPUT_DIR, "dashboard_authenticated.har") } : undefined
+    viewport: { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT },
+    recordHar: runIndex === 1 ? { path: path.join(OUTPUT_DIR, `dashboard_authenticated_${VIEWPORT_WIDTH}.har`) } : undefined
   });
   await context.addCookies(authCookies);
 
@@ -131,6 +133,10 @@ async function measureRun(runIndex, authCookies) {
     buttonsCount: document.querySelectorAll("button").length,
     imagesCount: document.querySelectorAll("img").length
   }));
+
+  if (runIndex === 1) {
+    await page.screenshot({ path: path.join(OUTPUT_DIR, `dashboard_after_${VIEWPORT_WIDTH}.png`), fullPage: true });
+  }
 
   await context.close();
   await browser.close();

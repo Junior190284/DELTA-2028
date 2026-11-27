@@ -337,7 +337,7 @@ export default function PublicTeamSite(props: {
 
       <section id="druzyna" className={styles.spirit} data-reveal="section" aria-labelledby="spirit-title">
         <div className={styles.spiritMark}>
-          <Image src="/assets/devils-crest.png" alt="Herb DELTA 2018 GM" width={420} height={420} sizes="(max-width: 700px) 230px, 380px" />
+          <Image src="/assets/devils-crest.webp" alt="Herb DELTA 2018 GM" width={420} height={420} sizes="(max-width: 700px) 230px, 380px" />
         </div>
         <div>
           <p className={styles.sectionIndex}>POZNAJ DIABEŁKI</p>

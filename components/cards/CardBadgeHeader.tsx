@@ -51,7 +51,7 @@ export default function CardBadgeHeader({
         }}
       >
         <img
-          src="/teamlogos/gm.png"
+          src="/teamlogos/gm.webp"
           alt="DELTA"
           style={{
             width: "7cqw",
