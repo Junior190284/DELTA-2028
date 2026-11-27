@@ -26,8 +26,9 @@ Zakres: rzeczywiste trasy, `TeamHub`, panel administracyjny, komponenty treningu
 - Publiczny landing: nowa implementacja public experience istnieje; dalsza praca to ujednolicenie tokenów.
 - Logowanie: objęte etapem P1; spokojny parent/coach visual mode i 48 px controls.
 - Dashboard i shell: objęte etapem P1-P2; kontekstowe experience themes, fundament mobile oraz DeltaEliteDashboard.
-- Match Hub: objęte etapem P3; zaimplementowano `DeltaEliteMatchExperience` z cinematic faceoff hero, centrum przygotowania meczowego, panelem RSVP rodzica, elastyczną tablicą taktyczną, osią czasu i historią.
-- Training Center, Calendar, Player/Road to Glory, Collection/Pack, Fantasy/League, Inferno, Parent/Coach/Admin: zinwentaryzowane; nie zmieniono ich logiki.
+- Match Hub: objęte etapem P3; zaimplementowano `DeltaEliteMatchExperience` z cinematic faceoff hero, centrum przygotowania meczowego, panelem RSVP rodzica, elastyczną tablicą taktyczną, osią czasu i historią. Wprowadzono hotfix integralności XP i usunięto domyślny czas zbiórki.
+- Training Center: objęte etapem P4; zaimplementowano `DeltaEliteTrainingExperience` z Cinematic Training Hero, Training Check-In (RSVP vs zweryfikowana obecność trenera +40 XP), Training Battle ze wsparciem dla dowolnych składów (brak blokady na 5v5), blokiem Performance & Attendance oraz Training History.
+- Calendar, Player/Road to Glory, Collection/Pack, Fantasy/League, Inferno, Parent/Coach/Admin: zinwentaryzowane; nie zmieniono ich logiki.
 - Powiadomienia, ustawienia i menu Więcej: korzystają ze wspólnego shellu, ale wymagają dalszego ujednolicenia modal surfaces.
 
 ## Zasady implementacji

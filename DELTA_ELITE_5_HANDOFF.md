@@ -17,7 +17,9 @@
 - P1: premium shell foundation, kontekstowe aktywne stany, maksymalna szerokość, skip-link i mobile safe-area.
 - P1: ekran logowania w spokojnym trybie Parent/Coach z polami 48 px.
 - P2: zrealizowano i zatwierdzono `DeltaEliteDashboard.tsx` z responsywnym panelem 320–1440 px, Player Passport, Road to Glory, Collection i Quick Actions (`commit 23047b4`).
-- P3: zrealizowano `DeltaEliteMatchExperience.tsx` z cinematic faceoff hero, centrum przygotowania meczowego, RSVP ze statusem zapisu i ochroną przed double-click, mobilną tablicą taktyczną, osią czasu spotkania i historią terminarza.
+- P3: zrealizowano `DeltaEliteMatchExperience.tsx` z cinematic faceoff hero, centrum przygotowania meczowego, RSVP ze statusem zapisu i ochroną przed double-click, mobilną tablicą taktyczną, osią czasu spotkania i historią terminarza (`commit ac9ccd8`).
+- P3 Hotfix: usunięto sztuczny czas zbiórki (-45 min), zapewniono autorytatywność danych zbiórki, zabezpieczono +60 XP wyłącznie pod zweryfikowaną obecność fizyczną `present` trenera (RSVP deklaracja = 0 XP), bez wycieku PII w mock preview (`commit 177a5e0`).
+- P4: zrealizowano `DeltaEliteTrainingExperience.tsx` oraz `delta-elite-training.css` z Cinematic Training Hero, RSVP Check-In z zachowaniem 0 XP za deklarację i +40 XP wyłącznie po zatwierdzeniu obecności przez trenera, Training Battle z dynamicznym doborem składów (3v3, 4v4, 5v5, 7v7, brak twardego limitu 5v5), Performance Lab oraz Training History.
 - Dokumenty: design system, visual audit, asset manifest, mobile QA oraz plan integracji z Career Engine.
 
 Zmiany fundamentu są widoczne na wszystkich ekranach korzystających z `DeltaAppShell`; nie oznacza to zakończonego indywidualnego redesignu każdego modułu.
