@@ -26,3 +26,7 @@ Kompleksowy plan testów integracyjnych i funkcjonalnych dla modułów P1–P9.
 - **Pełny przebieg `tests/*.test.ts` (119 plików):** `947` testów w `27` zestawach → **`927 PASS` / `20 legacy FAIL`** (`0 skipped`).
 - **Collection 16/16 (`tests/p10_4_collection_devlab.test.ts`):** `12/12 PASS` (w tym `buy-pack` idempotency, równoległe `open-pack`, RLS, brak wpływu na Sports XP).
 - **Mobile Functional QA (`320–1440 px`, `scripts/qa_p10_5_full_mobile_and_perf.mjs`):** PASS, screenshoty w `screenshots/p10_5_qa/`.
+
+## Aktualizacja P10.6 (2026-11-27)
+- **Pełny przegląd 120 plików `tests/*.test.ts`:** 934 PASS / 21 FAIL przy współbieżności (20 znanych legacy w `DELTA_ELITE_5_LEGACY_REGRESSION_TRIAGE.md` + 1 wyścig równoległych workerów `p10_4`/`p10_6`); sekwencyjnie `p10_4` + `p10_6` = **20/20 PASS**.
+- **Zależności:** `next@16.4.6`, `sharp@0.35.5`, `npm audit` = 0 podatności, `tsc` = 0 błędów, `next build` = PASS.

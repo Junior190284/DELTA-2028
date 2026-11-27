@@ -60,3 +60,9 @@ Audyt bezpieczeństwa architektury wizualnej i integracyjnej DELTA ELITE 5.0.
 - **Public Landing `/` (390 px cold cache, CDP `encodedDataLength`):** `473.82 KB`, zero przedwczesnych MP3/MP4/GLB, zero zapytań `players`/`match_attendance`.
 - **Dashboard `/dashboard` z realnymi kartami (390 px cold cache):** `1,501.08 KB` (`< 1.5 MB` PASS).
 - **Idempotencja zakupu paczki (`buy-pack`):** Podwójny request z tym samym `Idempotency-Key` obciąża saldo dokładnie raz (`60 DP`) — PASS.
+
+## Bramki P10.6 (2026-11-27)
+- **Pełna macierz ról & Bearer/Cookie (`p10_6_complete_security_and_roles.test.ts`):** 8/8 PASS.
+- **Idempotencja cross-user i payload-swap (`open-pack`):** Izolacja `${userId}::${key}` oraz niezmienność payloadu — PASS.
+- **Izolacja `/qa/accounts` & `/qa/career-engine`:** Wymuszone `notFound()` na produkcji / Vercel.
+- **Performance Safety Margin (`390 px` z realnymi kartami):** `1,367.85 KB` (`1,400,678 B` < `1,500,000 B` PASS).

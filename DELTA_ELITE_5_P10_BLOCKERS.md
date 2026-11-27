@@ -59,3 +59,10 @@ Audyt blokad i ryzyk po zrealizowaniu etapu P10.2 (Career Engine & Core Experien
   1. Niezależny audyt Codexa dla commitów `55ee32f`, `060e7b3`, `2fc2665` i P10.5.
   2. Wyprodukowanie 9 brakujących grafik z `DELTA_ELITE_5_FINAL_ASSET_GAP_LIST.md` (obecnie bezpieczne fallbacki WebP).
   3. Decyzja ws. aktualizacji/usunięcia 20 starszych testów legacy sprzed przebudowy P10.3/P10.4.
+
+## Aktualizacja P10.6 (2026-11-27)
+- **Rozwiązane w P10.6:** Pełny triage 20 testów legacy (`0` regresji bezpieczeństwa/logiki), kompletna macierz ról, margines wydajnościowy `1,367.85 KB` (`< 1,500,000 B`) oraz pakiet dokumentacji Release Candidate dla Codexa.
+- **Pozostałe blokery przed GO:**
+  1. Końcowy niezależny re-audyt Codexa (`DELTA_ELITE_5_CODEX_FINAL_REAUDIT_HANDOFF.md`).
+  2. Wyprodukowanie 9 brakujących grafik z `DELTA_ELITE_5_FINAL_ASSET_GAP_LIST.md`.
+  3. Kontrolowany build w środowisku Linux (obecnie `NOT_VERIFIED` — zweryfikowano na Windows + Docker/WSL2 Supabase).

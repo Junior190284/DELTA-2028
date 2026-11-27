@@ -94,3 +94,11 @@ Rozpocząć Etap P4: Training Center (Unified Training Live Stats, ćwiczenia, f
 - **Unified Navigation & Performance:** Powiększono cele dotykowe nawigacji `DeltaAppShell` do `44×44 px`, zoptymalizowano warstwy bazowe kart do WebP (`base-*.webp`). Transfer `/dashboard` (390 px z realnymi kartami): **`1,501.08 KB`** (`< 1.5 MB` PASS).
 - **Pełna regresja (`tests/*.test.ts`):** `927 PASS / 20 legacy FAIL` (947 testów w 27 zestawach), `tsc` 0 błędów, `npm audit` 0 podatności, `next build` PASS (`37/37` tras statycznych).
 - **Raporty:** `DELTA_ELITE_5_P10_5_LANDING_NAVIGATION_ASSETS_REPORT.md` i `DELTA_ELITE_5_FINAL_ASSET_GAP_LIST.md`. Decyzja: **NO-GO** do czasu audytu Codexa.
+
+---
+
+## Aktualizacja P10.6 — Release Candidate dla Audytu Codexa (2026-11-27)
+- **Triage 20 niezaliczonych testów legacy:** Zapisano w `DELTA_ELITE_5_LEGACY_REGRESSION_TRIAGE.md` (0 regresji bezpieczeństwa, 0 regresji logiki biznesowej).
+- **Macierz ról i bezpieczeństwo (`tests/p10_6_complete_security_and_roles.test.ts`):** 8/8 PASS (anonim, nieważny Bearer, Parent A/B, Unassigned, Coach, Admin, zero PII na `/`, cross-user & payload-swap idempotency, izolacja `/qa/*`).
+- **Performance Safety Margin (`390 px`, realne karty):** `1,367.85 KB` (`1,400,678 B`, `< 1,500,000 B` PASS).
+- **Handoff dla Codexa:** `DELTA_ELITE_5_CODEX_FINAL_REAUDIT_HANDOFF.md`, `DELTA_ELITE_5_P10_6_FINAL_VALIDATION_REPORT.md`, `DELTA_ELITE_5_FINAL_ROLE_MATRIX.md`. Decyzja wydaniowa: **NO-GO** do czasu re-audytu Codexa.
