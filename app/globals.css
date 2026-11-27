@@ -14,6 +14,39 @@
     linear-gradient(180deg,#07090d,#0a0e14);
 }
 
+/* DELTA ELITE 5.0 — calm, professional access experience */
+.login-page.delta-experience-parent{
+  background:
+    radial-gradient(700px 480px at 75% -5%,rgba(84,181,245,.14),transparent 64%),
+    radial-gradient(620px 420px at 8% 100%,rgba(216,183,108,.1),transparent 68%),
+    linear-gradient(155deg,#080f20,#0b1428 52%,#080f20);
+}
+.login-page.delta-experience-parent .login-shell{
+  border-color:rgba(216,183,108,.24);
+  background:linear-gradient(145deg,rgba(20,35,61,.94),rgba(8,15,32,.97));
+  box-shadow:0 28px 90px rgba(0,5,16,.5),0 0 44px rgba(216,183,108,.08);
+}
+.login-page.delta-experience-parent .login-logo{
+  color:#d8b76c;
+  border-color:rgba(216,183,108,.38);
+  background:linear-gradient(145deg,#1a2c4b,#080f20);
+}
+.login-page.delta-experience-parent input{
+  min-height:48px;
+  border-color:rgba(178,190,208,.17);
+  background:rgba(8,15,32,.74);
+}
+.login-page.delta-experience-parent input:focus{
+  border-color:#54b5f5;
+  box-shadow:0 0 0 3px rgba(84,181,245,.18);
+}
+.login-page.delta-experience-parent .login-primary{
+  min-height:48px;
+  background:linear-gradient(135deg,#e7cd91,#d8b76c 55%,#b89245);
+  color:#080f20;
+  box-shadow:0 12px 28px rgba(216,183,108,.18);
+}
+
 /* =========================================================
    V10.3 — CALENDAR MONTH/LIST + TEAM CHEMISTRY MAP
    ========================================================= */

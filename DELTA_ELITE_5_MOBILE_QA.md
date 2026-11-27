@@ -1,0 +1,36 @@
+# DELTA ELITE 5.0 — Mobile QA
+
+## Macierz ręczna
+
+Do sprawdzenia w DELTA DEV LAB dla Parent A/B, Coach A/B, Admin QA i Player QA.
+
+| Szerokość | Portret | Landscape | Krytyczne sprawdzenia |
+|---|---|---|---|
+| 320 | ☐ | ☐ | brak overflow, header i dolna nav, formularz logowania |
+| 360 | ☐ | ☐ | Player Passport, segmenty, modale |
+| 390 | ☐ | ☐ | dashboard hero, Training check-in, calendar list |
+| 430 | ☐ | ☐ | Match Hub, kolekcja, menu Więcej |
+| 768 | ☐ | ☐ | przejście mobile/desktop, tabele i kalendarz |
+| 1024 | ☐ | n/d | sidebar, szerokie modale |
+| 1440 | ☐ | n/d | maksymalna szerokość i hierarchia |
+| 1920 | ☐ | n/d | brak nadmiernego rozciągania treści |
+
+## Kryteria
+
+- Każdy target dotykowy ma co najmniej 44 px.
+- Dolna nawigacja uwzględnia `safe-area-inset-bottom`.
+- Brak poziomego scrolla na `html`, `body`, shellu i modalach.
+- Focus klawiatury jest widoczny; skip-link trafia do `#delta-main-content`.
+- Tekst metadanych nie schodzi poniżej 11 px.
+- Empty/loading/error/restricted są czytelne bez koloru jako jedynego sygnału.
+- Reduced motion nie uruchamia dekoracyjnych animacji ani hover lift.
+- Brak zdjęcia, brak wydarzeń i funkcja wymagająca migracji mają bezpieczny fallback.
+
+## Status etapu P1
+
+- [x] Semantyczne tokeny i experience themes.
+- [x] Globalny focus, skip-link, 44 px fundament, safe-area zachowane.
+- [x] Spokojniejszy ekran logowania z 48 px polami.
+- [ ] Pełna sesja z rolami DEV LAB i zapis zrzutów przed/po.
+- [ ] Automatyczna macierz wizualna Playwright dla wszystkich szerokości.
+

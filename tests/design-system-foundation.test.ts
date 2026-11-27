@@ -15,12 +15,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-test("V2 Design Tokens — Paleta barw i wymiary ergonomiczne", () => {
+test("ELITE 5 Design Tokens — Paleta barw i wymiary ergonomiczne", () => {
   // Weryfikacja kolorów bazowych
-  assert.equal(DELTA_COLORS.canvas, "#07080b", "Główne tło stadionu powinno wynosić #07080b");
+  assert.equal(DELTA_COLORS.canvas, "#080F20", "Główne tło stadionu powinno wynosić #080F20");
   assert.equal(DELTA_COLORS.crimson.primary, "#dc2626", "Klubowa czerwień powinna wynosić #dc2626");
-  assert.equal(DELTA_COLORS.gold.primary, "#f59e0b", "Złoto ekonomii i DP powinno wynosić #f59e0b");
-  assert.equal(DELTA_COLORS.text.primary, "#f8fafc", "Wysoki kontrast tekstu głównego #f8fafc");
+  assert.equal(DELTA_COLORS.gold.primary, "#D8B76C", "Champions Gold powinno wynosić #D8B76C");
+  assert.equal(DELTA_COLORS.text.primary, "#F2F5FA", "Wysoki kontrast tekstu głównego #F2F5FA");
+  assert.equal(DELTA_COLORS.pitch, "#35C98F", "Training Experience używa Pitch Green");
+  assert.equal(DELTA_COLORS.electric, "#54B5F5", "Match Experience używa Electric Blue");
 
   // Wymiary touch-target WCAG 2.1
   assert.ok(DELTA_LAYOUT.touchMinPx >= 44, "Touch target minimum musi wynosić co najmniej 44px");
@@ -36,8 +38,29 @@ test("V2 CSS Tokens — Plik delta-tokens.css zawiera komplet zmiennych", () => 
   assert.ok(css.includes("--delta-crimson-primary: #dc2626;"), "delta-tokens.css zawiera czerwień klubową");
   assert.ok(css.includes("--delta-gold-primary: #f59e0b;"), "delta-tokens.css zawiera złoto nagród");
   assert.ok(css.includes("--delta-touch-min: 44px;"), "delta-tokens.css definiuje --delta-touch-min 44px");
+  assert.ok(css.includes("--delta-stadium-navy: #080f20;"), "zawiera Stadium Navy ELITE 5.0");
+  assert.ok(css.includes("--delta-champions-gold: #d8b76c;"), "zawiera Champions Gold ELITE 5.0");
+  assert.ok(css.includes("--delta-electric-blue: #54b5f5;"), "zawiera Electric Blue ELITE 5.0");
+  assert.ok(css.includes("--delta-z-modal: 100;"), "zawiera centralną skalę z-index");
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"), "delta-tokens.css wspiera prefers-reduced-motion");
   assert.ok(css.includes(".delta-touch-target"), "delta-tokens.css definiuje klasę pomocniczą .delta-touch-target");
+});
+
+test("ELITE 5 Shared Primitives — status, progress i segmenty są dostępne", () => {
+  const elitePath = path.join(rootDir, "components/ui/DeltaElite.tsx");
+  const code = fs.readFileSync(elitePath, "utf-8");
+
+  assert.ok(code.includes("DeltaExperienceSurface"), "udostępnia kontekstową powierzchnię");
+  assert.ok(code.includes('role="progressbar"'), "progress ring ma semantykę progressbar");
+  assert.ok(code.includes('role="tablist"'), "segmenty mają semantykę tablist");
+  assert.ok(code.includes('role={status === "error" ? "alert" : "status"}'), "stany błędów są ogłaszane");
+});
+
+test("ELITE 5 App Shell — experience theme, skip-link i main landmark", () => {
+  const shell = fs.readFileSync(path.join(rootDir, "components/navigation/DeltaAppShell.tsx"), "utf-8");
+  assert.ok(shell.includes("data-experience={experience}"), "shell publikuje kontekst doświadczenia");
+  assert.ok(shell.includes('href="#delta-main-content"'), "shell ma skip-link");
+  assert.ok(shell.includes('id="delta-main-content"'), "główna treść ma cel skip-linku");
 });
 
 test("V2 Root Layout — Importuje delta-tokens.css", () => {

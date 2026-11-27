@@ -81,9 +81,18 @@ export const DeltaAppShell: React.FC<DeltaAppShellProps> = ({
   // Subtabs for the active section (e.g. Drużyna, Kolekcja)
   const currentSubtabs = getSectionSubtabs(activeSection, navContext);
   const showSubnavPills = currentSubtabs.length > 1 && activeSection !== "home";
+  const experience =
+    activeTab === "matchday" || activeTab === "matches"
+      ? "match"
+      : activeTab === "training"
+        ? "training"
+        : activeTab === "collection" || activeTab === "hall" || activeTab === "achievements"
+          ? "collection"
+          : "club";
 
   return (
-    <div className="delta-app-shell min-h-screen flex bg-[#07080b] text-slate-100 overflow-x-hidden relative font-sans">
+    <div className={`delta-app-shell delta-experience-${experience} min-h-screen flex text-slate-100 overflow-x-hidden relative font-sans`} data-experience={experience}>
+      <a className="delta-skip-link" href="#delta-main-content">Przejdź do treści</a>
       {/* 1. DESKTOP RESPONSIVE SIDEBAR */}
       <DeltaSidebar
         activeTab={activeTab}
@@ -340,7 +349,7 @@ export const DeltaAppShell: React.FC<DeltaAppShellProps> = ({
         )}
 
         {/* 4. MAIN CONTENT CONTAINER */}
-        <main className="delta-main-content">
+        <main id="delta-main-content" className="delta-main-content" tabIndex={-1}>
           {children}
         </main>
       </div>

@@ -23,9 +23,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090d"
+  themeColor: "#080F20",
+  colorScheme: "dark"
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="pl"><body>{children}</body></html>;
+  return <html lang="pl"><body className="delta-elite-root">{children}</body></html>;
 }

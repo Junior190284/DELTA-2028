@@ -80,7 +80,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="login-page">
+    <main className="login-page delta-experience-parent">
       <div className="login-shell">
         <div className="login-brand">
           <div className="login-logo">Δ</div>

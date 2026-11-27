@@ -1,15 +1,15 @@
 /**
- * DELTA INFERNO 2.0 — DESIGN TOKENS (TYPESCRIPT)
- * Central type-safe token references for UI components
+ * DELTA ELITE 5.0 — DESIGN TOKENS (TYPESCRIPT)
+ * Central type-safe token references shared by every experience.
  */
 
 export const DELTA_COLORS = {
-  canvas: "#07080b",
-  canvasSubtle: "#0b0d13",
-  surface1: "#0f1117",
-  surface2: "#161922",
-  surface3: "#1f2330",
-  surfaceHover: "#262c3d",
+  canvas: "#080F20",
+  canvasSubtle: "#0B1428",
+  surface1: "#101B31",
+  surface2: "#14233D",
+  surface3: "#1A2C4B",
+  surfaceHover: "#20375C",
   crimson: {
     primary: "#dc2626",
     hover: "#ef4444",
@@ -18,23 +18,27 @@ export const DELTA_COLORS = {
     border: "rgba(220, 38, 38, 0.35)",
   },
   gold: {
-    primary: "#f59e0b",
-    hover: "#fbbf24",
-    active: "#d97706",
-    subtle: "rgba(245, 158, 11, 0.12)",
-    border: "rgba(245, 158, 11, 0.35)",
+    primary: "#D8B76C",
+    hover: "#E7CD91",
+    active: "#B89245",
+    subtle: "rgba(216, 183, 108, 0.12)",
+    border: "rgba(216, 183, 108, 0.35)",
   },
+  electric: "#54B5F5",
+  pitch: "#35C98F",
+  inferno: "#E54E50",
+  legend: "#905BF4",
   text: {
-    primary: "#f8fafc",
-    secondary: "#94a3b8",
-    muted: "#64748b",
-    inverse: "#07080b",
+    primary: "#F2F5FA",
+    secondary: "#B2BED0",
+    muted: "#7E8DA5",
+    inverse: "#080F20",
   },
   status: {
-    success: "#10b981",
-    info: "#3b82f6",
-    warning: "#f59e0b",
-    danger: "#ef4444",
+    success: "#35C98F",
+    info: "#54B5F5",
+    warning: "#D8B76C",
+    danger: "#E54E50",
   }
 } as const;
 
@@ -46,6 +50,24 @@ export const DELTA_LAYOUT = {
     md: "10px",
     lg: "14px",
     xl: "18px",
+    xxl: "24px",
     full: "9999px",
   }
+} as const;
+
+export const DELTA_MOTION = {
+  instant: 100,
+  fast: 160,
+  normal: 240,
+  deliberate: 420,
+  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+} as const;
+
+export const DELTA_BREAKPOINTS = {
+  compact: 360,
+  mobile: 430,
+  tablet: 768,
+  desktop: 1024,
+  wide: 1440,
+  ultraWide: 1920,
 } as const;

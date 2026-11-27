@@ -9,3 +9,4 @@ export * from "./DeltaBadge.tsx";
 export * from "./DeltaSkeleton.tsx";
 export * from "./DeltaEmptyState.tsx";
 export * from "./DeltaSectionHeader.tsx";
+export * from "./DeltaElite.tsx";
