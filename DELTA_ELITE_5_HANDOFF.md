@@ -1,0 +1,51 @@
+# DELTA ELITE 5.0 — Handoff
+
+## Stan gałęzi
+
+- Gałąź implementacyjna: `feature/delta-elite-5-visual-overhaul`
+- Baza: `2c209e6` z `origin/feature/delta-046-premium-public-experience`
+- Commit P1: `1516a8b`
+- Commit `df494848` podany w briefie nie występuje w pobranej historii repozytorium.
+- Nie wykonano merge do `main`, push, deploymentu ani migracji Supabase.
+
+## Rzeczywiście ukończone
+
+- P1: audyt architektury wizualnej i macierz priorytetów.
+- P1: centralna semantyczna paleta, powierzchnie, obramowania, typografia, gradienty, motion, z-index i focus.
+- P1: konteksty Club, Match, Training, Collection, Inferno oraz Parent/Coach.
+- P1: współdzielone `DeltaExperienceSurface`, `DeltaStatTile`, `DeltaProgressRing`, `DeltaSegmentedTabs`, `DeltaStatusPanel`.
+- P1: premium shell foundation, kontekstowe aktywne stany, maksymalna szerokość, skip-link i mobile safe-area.
+- P1: ekran logowania w spokojnym trybie Parent/Coach z polami 48 px.
+- Dokumenty: design system, visual audit, asset manifest i mobile QA.
+
+Zmiany fundamentu są widoczne na wszystkich ekranach korzystających z `DeltaAppShell`; nie oznacza to zakończonego indywidualnego redesignu każdego modułu.
+
+## Walidacja
+
+| Kontrola | Wynik |
+|---|---|
+| `npm run test:design-system` | 14/14 pass |
+| `npm run test:navigation` | 8/8 pass |
+| `npm run lint` (`tsc --noEmit`) | pass |
+| `npm run build` bez env | kompilacja i TS pass; prerender login przerwany przez oczekiwany brak Supabase env |
+| `npm run build` z jednorazowymi atrapami env | pass; 35/35 stron statycznych wygenerowanych |
+| Kompilacja produkcyjna | 2.6 s w powtórnym buildzie; TypeScript 4.6 s |
+
+Nie wykonano wiarygodnych pomiarów LCP/INP/CLS, ponieważ wymagają uruchomionego DEV LAB z autoryzowaną syntetyczną konfiguracją. Nie należy traktować czasu builda jako Web Vitals.
+
+## Pozostałe etapy
+
+- P2: migracja powtarzalnych kart, statusów i segmentów do nowych prymitywów.
+- P3: indywidualna hierarchia Dashboard Elite 5.0 i pełne dopracowanie shellu.
+- P4: Match Day, Training Center i Smart Calendar.
+- P5: Player Passport i Road to Glory.
+- P6: Collection, Pack Opening, Fantasy i Inferno.
+- P7: Parent, Coach i Admin.
+- P8: zdarzeniowy motion system.
+- P9: pełna macierz mobile i pomiary wydajności.
+- P10: zrzuty przed/po, role DEV LAB i regresja wizualna.
+
+## Kolejny bezpieczny krok
+
+Rozpocząć P2 od `DeltaTrainingCenter20`, `SmartCalendarPro` i `DeltaMatchHub20`, ponieważ mają największą liczbę lokalnych stylów i będą najlepszym testem nowych prymitywów bez zmiany logiki danych.
+
