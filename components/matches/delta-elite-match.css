@@ -1,0 +1,350 @@
+.e5-match-experience {
+  --e5-match-surface: rgba(15, 23, 42, 0.85);
+  --e5-match-border: rgba(255, 255, 255, 0.08);
+  --e5-match-border-accent: rgba(245, 158, 11, 0.35);
+  --e5-match-glow: rgba(226, 46, 48, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  color: var(--delta-text-primary, #ffffff);
+}
+
+/* 1. CINEMATIC MATCH HERO */
+.e5-match-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--delta-radius-xl, 1.5rem);
+  background: linear-gradient(180deg, #161c29 0%, #0e131d 50%, #080b11 100%);
+  border: 1px solid var(--e5-match-border-accent);
+  box-shadow: var(--delta-shadow-card, 0 16px 36px rgba(0, 0, 0, 0.45));
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .e5-match-hero {
+    padding: 2.25rem;
+  }
+}
+
+.e5-match-hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, var(--delta-crimson-base, #e22e30) 0%, transparent 60%);
+  opacity: 0.18;
+}
+
+.e5-match-hero-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--e5-match-border);
+}
+
+.e5-match-grid-faceoff {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+@media (min-width: 640px) {
+  .e5-match-grid-faceoff {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.e5-team-slot {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .e5-team-slot {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+  }
+  .e5-team-slot.away {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.e5-team-slot.away {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.e5-match-center-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--delta-radius-lg, 1rem);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--e5-match-border);
+}
+
+.e5-match-score-digits {
+  font-family: var(--delta-font-mono, monospace);
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--delta-gold-light, #ffd566);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+/* 2. MATCH PREPARATION CENTER */
+.e5-prep-card {
+  background: var(--e5-match-surface);
+  border: 1px solid var(--e5-match-border);
+  border-radius: var(--delta-radius-xl, 1.25rem);
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.e5-prep-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .e5-prep-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.e5-prep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.875rem 1rem;
+  border-radius: var(--delta-radius-md, 0.75rem);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.e5-prep-item svg {
+  color: var(--delta-gold-base, #f6c952);
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+/* 3. ATTENDANCE EXPERIENCE */
+.e5-attendance-panel {
+  background: var(--e5-match-surface);
+  border: 1px solid var(--e5-match-border);
+  border-radius: var(--delta-radius-xl, 1.25rem);
+  padding: 1.25rem;
+}
+
+.e5-attendance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.e5-attendance-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--delta-radius-md, 0.75rem);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.e5-attendance-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.e5-attendance-btn.yes {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.e5-attendance-btn.yes.active {
+  background: #10b981;
+  color: #064e3b;
+  border-color: #34d399;
+}
+
+.e5-attendance-btn.no {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.e5-attendance-btn.no.active {
+  background: #ef4444;
+  color: #450a0a;
+  border-color: #f87171;
+}
+
+.e5-attendance-btn.maybe {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fcd34d;
+}
+
+.e5-attendance-btn.maybe.active {
+  background: #f59e0b;
+  color: #451a03;
+  border-color: #fbbf24;
+}
+
+/* 4. TACTICAL PITCH & SQUAD */
+.e5-tactical-pitch {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 480px;
+  background: linear-gradient(180deg, #114227 0%, #0d331e 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--delta-radius-xl, 1.25rem);
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+  touch-action: pan-y;
+}
+
+.e5-pitch-center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.e5-pitch-half-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+
+.e5-squad-token {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.e5-squad-token:hover {
+  transform: scale(1.05);
+}
+
+.e5-squad-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 2px solid var(--delta-gold-base, #f6c952);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.875rem;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.e5-squad-token-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 5. MATCH TIMELINE */
+.e5-match-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.e5-match-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.e5-timeline-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.75rem 1rem;
+  border-radius: var(--delta-radius-md, 0.75rem);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.e5-timeline-minute {
+  font-family: var(--delta-font-mono, monospace);
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--delta-gold-light, #ffd566);
+  min-width: 2.25rem;
+}
+
+/* 6. RESPONSIVE CONTROLS & SAFE AREA */
+@media (max-width: 480px) {
+  .e5-match-experience {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+  .e5-match-score-digits {
+    font-size: 1.75rem;
+  }
+  .e5-attendance-actions {
+    flex-direction: column;
+  }
+  .e5-attendance-btn {
+    width: 100%;
+  }
+}

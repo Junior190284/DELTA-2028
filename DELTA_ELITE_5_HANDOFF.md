@@ -16,7 +16,9 @@
 - P1: współdzielone `DeltaExperienceSurface`, `DeltaStatTile`, `DeltaProgressRing`, `DeltaSegmentedTabs`, `DeltaStatusPanel`.
 - P1: premium shell foundation, kontekstowe aktywne stany, maksymalna szerokość, skip-link i mobile safe-area.
 - P1: ekran logowania w spokojnym trybie Parent/Coach z polami 48 px.
-- Dokumenty: design system, visual audit, asset manifest i mobile QA.
+- P2: zrealizowano i zatwierdzono `DeltaEliteDashboard.tsx` z responsywnym panelem 320–1440 px, Player Passport, Road to Glory, Collection i Quick Actions (`commit 23047b4`).
+- P3: zrealizowano `DeltaEliteMatchExperience.tsx` z cinematic faceoff hero, centrum przygotowania meczowego, RSVP ze statusem zapisu i ochroną przed double-click, mobilną tablicą taktyczną, osią czasu spotkania i historią terminarza.
+- Dokumenty: design system, visual audit, asset manifest, mobile QA oraz plan integracji z Career Engine.
 
 Zmiany fundamentu są widoczne na wszystkich ekranach korzystających z `DeltaAppShell`; nie oznacza to zakończonego indywidualnego redesignu każdego modułu.
 
@@ -55,5 +57,5 @@ Nie wykonano wiarygodnych pomiarów LCP/INP/CLS, ponieważ wymagają uruchomione
 
 ## Kolejny bezpieczny krok
 
-Rozpocząć P2 od `DeltaTrainingCenter20`, `SmartCalendarPro` i `DeltaMatchHub20`, ponieważ mają największą liczbę lokalnych stylów i będą najlepszym testem nowych prymitywów bez zmiany logiki danych.
+Rozpocząć Etap P4: Training Center (Unified Training Live Stats, ćwiczenia, frekwencja z zachowaniem 0 XP dla RSVP) oraz Smart Calendar Pro.
 

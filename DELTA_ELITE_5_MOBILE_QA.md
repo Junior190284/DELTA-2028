@@ -26,11 +26,13 @@ Do sprawdzenia w DELTA DEV LAB dla Parent A/B, Coach A/B, Admin QA i Player QA.
 - Reduced motion nie uruchamia dekoracyjnych animacji ani hover lift.
 - Brak zdjęcia, brak wydarzeń i funkcja wymagająca migracji mają bezpieczny fallback.
 
-## Status etapu P1
+## Status etapu P1-P3
 
 - [x] Semantyczne tokeny i experience themes.
 - [x] Globalny focus, skip-link, 44 px fundament, safe-area zachowane.
 - [x] Spokojniejszy ekran logowania z 48 px polami.
+- [x] P2: DeltaEliteDashboard z pełną obsługą 320–1440 px, zero overflow, min 44 px przyciski (`tests/dashboard-elite5.test.ts`).
+- [x] P3: DeltaEliteMatchExperience z mobilną tablicą taktyczną (`touch-action: pan-y`), pionowym stosem RSVP na <480 px, zero overflow (`tests/matchday-elite5.test.ts`).
 - [ ] Pełna sesja z rolami DEV LAB i zapis zrzutów przed/po.
 - [ ] Automatyczna macierz wizualna Playwright dla wszystkich szerokości.
 
