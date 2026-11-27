@@ -14,7 +14,7 @@ describe("DELTA-051T8A — REAL LOCAL DEV LAB RLS & AUTH SUITE", () => {
   let coachBToken = "";
   let adminToken = "";
 
-  async function login(email, password) {
+  async function login(email: string, password: string) {
     const res = await fetch(`${DEV_LAB_SUPABASE_URL}/auth/v1/token?grant_type=password`, {
       method: "POST",
       headers: {
@@ -122,7 +122,7 @@ describe("DELTA-051T8A — REAL LOCAL DEV LAB RLS & AUTH SUITE", () => {
       headers: { "apikey": ANON_KEY, "Authorization": `Bearer ${parentBToken}` }
     });
     const notesB = await readB.json();
-    const leaked = notesB.find(n => n.user_id === "11111111-1111-4111-a111-000000000001");
+    const leaked = notesB.find((n: any) => n.user_id === "11111111-1111-4111-a111-000000000001");
     assert.equal(leaked, undefined, "Parent B NIE MOŻE widzieć prywatnej notatki Parent A");
 
     // Próba podszycia się: Parent B próbuje wstawić notatkę z cudzym user_id (Parent A)

@@ -14,7 +14,7 @@ describe("DELTA-051T8B — FINAL DATABASE & RLS & CONCURRENCY CHECKS", () => {
   let coachBToken = "";
   let adminToken = "";
 
-  async function login(email, password) {
+  async function login(email: string, password: string) {
     const res = await fetch(`${DEV_LAB_SUPABASE_URL}/auth/v1/token?grant_type=password`, {
       method: "POST",
       headers: {
