@@ -176,7 +176,7 @@
 .e5-pack-count b { color: var(--delta-experience-accent); }
 
 .e5-quick-section { display: grid; gap: 16px; }
-.e5-quick-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.e5-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .e5-quick-action { min-height: 112px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--delta-border) !important; border-radius: 14px; color: var(--delta-ice-white) !important; background: rgba(8,15,32,.58) !important; text-align: left; transition: transform var(--delta-motion-fast) var(--delta-ease-out), border-color var(--delta-motion-fast), background var(--delta-motion-fast); }
 .e5-quick-action:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--action-color, var(--delta-champions-gold)) 48%, transparent) !important; background: color-mix(in srgb, var(--action-color, var(--delta-champions-gold)) 9%, rgba(8,15,32,.82)) !important; }
 .e5-quick-action > span { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--action-color) 35%, transparent); border-radius: 11px; color: var(--action-color); background: color-mix(in srgb, var(--action-color) 10%, transparent); }

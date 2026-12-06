@@ -373,7 +373,7 @@ test("DELTA-041G Scenario G: No repeated POST during reconciliation -> safe read
     "Must clear attemptIdempotencyKeyRef on 409"
   );
   assert.ok(
-    cinematicSource.includes('dispatchCollectionUpdated("already_opened_reconciliation", userUnopenedPackId);'),
+    cinematicSource.includes('dispatchCollectionUpdated("already_opened_reconciliation");'),
     "Must trigger collection reconciliation rather than re-posting"
   );
 

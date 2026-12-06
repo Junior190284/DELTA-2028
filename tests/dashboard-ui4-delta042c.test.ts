@@ -10,7 +10,7 @@ import { toDeltaCardModel } from "../components/dashboard/ui4/collection-dashboa
 import { resolveSafePlayerImageUrl } from "../lib/cards/playerVisuals.ts";
 import type { CollectionCard } from "../components/dashboard/ui4/types.ts";
 
-const WORKTREE_ROOT = path.resolve(__dirname, "..");
+const WORKTREE_ROOT = process.cwd();
 const COLLECTION_DASHBOARD_PATH = path.join(WORKTREE_ROOT, "components/dashboard/ui4/collection-dashboard.tsx");
 const HOME_DASHBOARD_PATH = path.join(WORKTREE_ROOT, "components/dashboard/ui4/home-dashboard.tsx");
 const NEUTRAL_SILHOUETTE_PATH = path.join(WORKTREE_ROOT, "components/cards/NeutralPlayerSilhouette.tsx");

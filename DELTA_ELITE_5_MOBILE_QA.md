@@ -52,3 +52,17 @@ Automatyczny Edge Playwright sprawdził portretowo 320, 360, 390, 430, 768, 1024
 - [x] Pełna zautomatyzowana macierz wizualna Edge Playwright (320, 360, 390, 430, 768, 1024, 1440 px) dla 7 tras: `/preview/match-experience`, `/preview/training-experience`, `/preview/player-experience`, `/preview/collection-experience`, `/preview/fantasy-experience`, `/preview/public-experience`, `/preview/elite5` — 49/49 CLEAN (0 overflow).
 - [ ] Pełna sesja z rolami DEV LAB i zapis zrzutów przed/po.
 
+## Final RC mobile audit — 2026-12-06
+
+| Szerokość | Wynik |
+|---|---|
+| 320, 360, 390, 430 px | PASS: brak poziomego overflow i kolizji; dolna nawigacja widoczna |
+| 768, 1024 px | PASS: poprawne przejście mobile/desktop |
+| 1440 px | PASS po korekcie siatki Quick Actions do 3 kolumn |
+
+- Poprawiono cztery wykryte klasy zbyt małych targetów: Intro, dwa CTA ligi i „WSZYSTKIE”; minimum 44 px.
+- `prefers-reduced-motion` oraz mobile-first reguły dashboardu są pokryte testami.
+- Testy po zmianie: dashboard + Match + Training + Navigation, 27/27 PASS.
+- Zrzuty: `audit-screenshots/rc-dashboard-parent-390.png`, `audit-screenshots/rc-dashboard-parent-1440.png` (wykonane przed ostatnią drobną korektą targetów i siatki).
+- Pełna ponowna sesja wszystkich ról na czystym seedzie pozostaje otwarta; reset lokalnego DEV LAB nie został wykonany.
+

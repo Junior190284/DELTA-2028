@@ -205,7 +205,7 @@ export const DeltaAppShell: React.FC<DeltaAppShellProps> = ({
             {/* Mobile / Tablet Intro Trigger */}
             <button
               type="button"
-              className="delta-mobile-only items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-red-950/40 border border-red-500/30 text-red-300 font-bold text-xs uppercase hover:border-red-400 transition-all cursor-pointer"
+              className="delta-mobile-only min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-red-950/40 border border-red-500/30 text-red-300 font-bold text-xs uppercase hover:border-red-400 transition-all cursor-pointer"
               onClick={onTriggerIntro}
               title="Odtwórz filmowe intro stadionowe"
             >

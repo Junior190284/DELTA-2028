@@ -6,7 +6,8 @@ import assert from "node:assert/strict";
  * Tests real HTTP request execution against the local Next.js server.
  */
 test("DELTA-016 — Real HTTP Route Security Integration Tests", async (t) => {
-  const BASE_URL = "http://localhost:3005/preview/dashboard-ui4";
+  const port = process.env.DELTA_TEST_APP_PORT || "3005";
+  const BASE_URL = `http://127.0.0.1:${port}/preview/dashboard-ui4`;
 
   // Check if local dev server is responding
   let serverAvailable = false;
@@ -19,7 +20,7 @@ test("DELTA-016 — Real HTTP Route Security Integration Tests", async (t) => {
 
   assert.ok(
     serverAvailable,
-    "Local Next.js dev server on port 3005 must be running and responding to execute real HTTP tests. Never skip silently."
+    `Local Next.js dev server on port ${port} must be running and responding to execute real HTTP tests. Never skip silently.`
   );
 
   await t.test("1. Local development HTTP access: allowed with HTTP 200", async () => {

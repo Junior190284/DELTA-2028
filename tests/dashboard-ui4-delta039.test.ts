@@ -240,7 +240,7 @@ test("DELTA-039 — Sports XP & HOME Data Integrity Suite", async (t) => {
   await t.test("4. Desktop Sidebar collection badge behavior", () => {
     // Read source code of delta-desktop-sidebar.tsx to verify collectionPercent handling
     const sidebarSrc = fs.readFileSync(
-      path.resolve(__dirname, "../components/dashboard/ui4/delta-desktop-sidebar.tsx"),
+      path.resolve(process.cwd(), "components/dashboard/ui4/delta-desktop-sidebar.tsx"),
       "utf8"
     );
 
@@ -250,9 +250,9 @@ test("DELTA-039 — Sports XP & HOME Data Integrity Suite", async (t) => {
     assert.ok(sidebarSrc.includes('collectionBadge = "75%"'), "Preserves demo fallback when undefined");
 
     // Also verify home-dashboard, collection-dashboard, delta-elite-41 pass collectionPercent
-    const homeSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/home-dashboard.tsx"), "utf8");
-    const colSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/collection-dashboard.tsx"), "utf8");
-    const eliteSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/delta-elite-41.tsx"), "utf8");
+    const homeSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/home-dashboard.tsx"), "utf8");
+    const colSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/collection-dashboard.tsx"), "utf8");
+    const eliteSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/delta-elite-41.tsx"), "utf8");
 
     assert.ok(homeSrc.includes("collectionPercent={albumProgress.status === \"available\" ? (albumData?.percent ?? null) : null}"));
     assert.ok(colSrc.includes("collectionPercent={albumProgress.status === \"available\" ? (albumData?.percent ?? null) : null}"));
@@ -260,8 +260,8 @@ test("DELTA-039 — Sports XP & HOME Data Integrity Suite", async (t) => {
   });
 
   await t.test("5. Club communications date formatting in Europe/Warsaw", () => {
-    const homeSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/home-dashboard.tsx"), "utf8");
-    const eliteSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/delta-elite-41.tsx"), "utf8");
+    const homeSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/home-dashboard.tsx"), "utf8");
+    const eliteSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/delta-elite-41.tsx"), "utf8");
 
     // Must define formatCommunicationDate
     assert.ok(homeSrc.includes("function formatCommunicationDate(publishedAt?: string | null): string"));
@@ -277,8 +277,8 @@ test("DELTA-039 — Sports XP & HOME Data Integrity Suite", async (t) => {
   });
 
   await t.test("6. Club communications expand/collapse state & responsive clamp", () => {
-    const homeSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/home-dashboard.tsx"), "utf8");
-    const eliteSrc = fs.readFileSync(path.resolve(__dirname, "../components/dashboard/ui4/delta-elite-41.tsx"), "utf8");
+    const homeSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/home-dashboard.tsx"), "utf8");
+    const eliteSrc = fs.readFileSync(path.resolve(process.cwd(), "components/dashboard/ui4/delta-elite-41.tsx"), "utf8");
 
     // Both files must have expandedCommIds state
     assert.ok(homeSrc.includes("const [expandedCommIds, setExpandedCommIds] = useState<Record<string, boolean>>({});"));

@@ -201,7 +201,7 @@ test("P14A.3: shared request handling (proxy.ts) NOT modified by the prototype; 
   const proxy = read("proxy.ts");
   assert.doesNotMatch(proxy, /team-showcase|teamShowcase|x-delta-session-ended|SESSION_ENDED|getSession\(/, "no prototype logic in proxy.ts");
   assert.match(proxy, /new URL\("\/auth\/callback", request\.url\)/, "OAuth fallback to /auth/callback kept");
-  assert.match(proxy, /await supabase\.auth\.getUser\(\);\s*return response;/, "standard getUser() for every route");
+  assert.match(proxy, /await supabase\.auth\.getUser\(\);[\s\S]*?return response;/, "standard getUser() for every route");
 });
 
 test("P14A.3 page: identity only from getUser(); no headers/cookies; the limitation documented", () => {

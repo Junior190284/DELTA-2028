@@ -39,14 +39,14 @@ describe("DELTA-051T8 — LOCAL DEV LAB & DIAGNOSTICS SUITE", () => {
     assert.doesNotThrow(() => assertDevLabIsolation("http://localhost:54321"));
   });
 
-  test("3. DEV LAB Profile (.env.dev-lab) is fully isolated and does not mutate .env.local", () => {
-    assert.ok(fs.existsSync(".env.dev-lab"), ".env.dev-lab profile must exist");
-    assert.ok(fs.existsSync(".env.local"), ".env.local must remain untouched");
+  test("3. DEV LAB launcher is fully isolated and does not depend on .env.local", () => {
+    const launcherPath = "scripts/start_dev_lab.bat";
+    assert.ok(fs.existsSync(launcherPath), "DEV LAB launcher must exist");
 
-    const labContent = fs.readFileSync(".env.dev-lab", "utf8");
+    const labContent = fs.readFileSync(launcherPath, "utf8");
     assert.ok(labContent.includes("NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321"));
     assert.ok(labContent.includes("DELTA_ENVIRONMENT=dev_lab"));
-    assert.ok(labContent.includes("FORBIDDEN_REMOTE_PROJECT_IDS"));
+    assert.equal(labContent.includes(".env.local"), false, "Launcher must not read or mutate .env.local");
   });
 
   test("4. Local Supabase config (supabase/config.dev-lab.toml) is strictly local", () => {

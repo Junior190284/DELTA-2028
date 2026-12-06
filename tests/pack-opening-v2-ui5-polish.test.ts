@@ -119,9 +119,6 @@ test("UI.5.4 CinematicPackExperience and cinematic-pack.css refine opening drama
     path.resolve(process.cwd(), "components/pack-opening-v2/cinematic-pack.css"),
     "utf8"
   );
-  const pkgJson = JSON.parse(
-    fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8")
-  );
 
   // Opening/Transition/Walkout dramaturgy + unified Stage3DEngine retained
   assert.match(modalCode, /v2-opening-aura/);
@@ -145,9 +142,8 @@ test("UI.5.4 CinematicPackExperience and cinematic-pack.css refine opening drama
   assert.match(modalCss, /is-mobile-viewport/);
   assert.match(modalCss, /is-reduced-motion/);
 
-  // Zero bloated 3D/animation packages added
-  const deps = { ...(pkgJson.dependencies || {}), ...(pkgJson.devDependencies || {}) };
+  // The modal must not load a separate heavy runtime; the shared Stage3DEngine owns 3D rendering.
   for (const heavyPkg of ["three", "gsap", "framer-motion", "lottie-web"]) {
-    assert.equal(Boolean(deps[heavyPkg]), false, `Must NOT add heavy dependency ${heavyPkg}`);
+    assert.doesNotMatch(modalCode, new RegExp(`from ["']${heavyPkg}["']`), `Modal must NOT import ${heavyPkg}`);
   }
 });

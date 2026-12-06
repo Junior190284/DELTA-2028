@@ -30,16 +30,16 @@ test("V6C Training Center 2.0 — TeamHub integration", () => {
     "TeamHub must import DeltaTrainingCenter20"
   );
   assert.ok(
-    code.includes('{tab==="training"&&<DeltaTrainingCenter20'),
-    "TeamHub must render DeltaTrainingCenter20 when tab === 'training'"
+    code.includes('{tab==="training"&&<DeltaEliteTrainingExperience'),
+    "TeamHub must render the current DeltaEliteTrainingExperience when tab === 'training'"
   );
   assert.ok(
     code.includes("onSetAttendance={handleSetTrainingAttendance}"),
     "TeamHub must pass onSetAttendance to DeltaTrainingCenter20"
   );
   assert.ok(
-    code.includes("onOpenTrainingKingModal={()=>setTrainingKingModalOpen(true)}"),
-    "TeamHub must pass onOpenTrainingKingModal callback"
+    code.includes('onSwitchToMatches={()=>setTab("matches")}'),
+    "TeamHub must pass the current cross-navigation callback"
   );
   assert.ok(
     code.includes("handleSetTrainingAttendance"),

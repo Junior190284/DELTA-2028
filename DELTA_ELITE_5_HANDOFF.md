@@ -69,6 +69,14 @@ Nie wykonano wiarygodnych pomiarów LCP/INP/CLS, ponieważ wymagają uruchomione
 
 Rozpocząć Etap P4: Training Center (Unified Training Live Stats, ćwiczenia, frekwencja z zachowaniem 0 XP dla RSVP) oraz Smart Calendar Pro.
 
+## Final RC audit — 2026-12-06
+
+- Gałąź `release/delta-elite5-rc1`, baza `b4e5cdd7ef6e54e2586eb77882f27a7b7b40f2d5`.
+- Odzyskano harness ESM/Next.js; czysty pełny przebieg: 1091/1091 PASS. Po końcowym mobile polish testy obszaru zmiany: 27/27 PASS, TypeScript PASS, build Webpack 37/37 PASS.
+- Produkcyjny hotfix `007f5c942c7877893ac23a3ffa5e0d52af513a98` pozostaje odseparowany i nie został zmodyfikowany.
+- Release pozostaje NO-GO: staging nie ma pełnego schematu P10, alias staging wskazuje `b3009c4`, a ponowny reset syntetycznego seeda został zablokowany.
+- Szczegóły: `DELTA_ELITE_5_FINAL_RC_AUDIT_REPORT.md`.
+
 ## P2 — domknięcie walidacji dashboardu (2026-11-27)
 
 - Zakres P2 został nadpisany najnowszym briefem: zamiast pierwotnie planowanej migracji kart wykonano premium dashboard, z zachowaniem prymitywów i kontraktów P1.

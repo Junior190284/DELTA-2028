@@ -1069,7 +1069,7 @@ button.v85-summary-card{color:inherit;cursor:pointer}
 }
 .v86-recent-matches .v8-panel-title button{
   margin-left:auto;border:1px solid rgba(246,201,82,.16);background:transparent;
-  color:#a88d40;font-size:7px;font-weight:1000;padding:5px 8px;cursor:pointer
+  color:#a88d40;font-size:7px;font-weight:1000;padding:5px 8px;min-width:44px;min-height:44px;cursor:pointer
 }
 .v86-form-strip{
   display:grid;
@@ -6038,7 +6038,7 @@ body > main,
 .league-mini-table{border:1px solid #36302a;border-radius:10px;overflow:hidden}
 .league-mini-row{display:grid;grid-template-columns:27px minmax(0,1fr) 64px;gap:8px;align-items:center;padding:10px 12px;background:#121516;border-top:1px solid #302e2a;font-size:13px}
 .league-mini-row:first-child{border-top:0}.league-mini-row.ours{background:linear-gradient(90deg,rgba(161,27,31,.5),rgba(64,30,19,.25));outline:1px solid rgba(255,186,80,.66);outline-offset:-1px}.league-mini-row.ours span{font-weight:900;color:#ffdb93}.league-mini-row>strong{text-align:right;white-space:nowrap}.league-mini-row small{color:#b9aa92;font-size:9px}
-.league-cta{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;margin-top:13px;border:1px solid #eb604d;background:linear-gradient(#c12732,#780e17);color:white;border-radius:9px;min-height:43px;padding:10px;font-weight:900;font-size:11px;letter-spacing:.5px;cursor:pointer}.league-cta.secondary{background:#171919;border-color:#b88742;color:#ffd489}
+.league-cta{width:100%;display:flex;justify-content:center;align-items:center;gap:9px;margin-top:13px;border:1px solid #eb604d;background:linear-gradient(#c12732,#780e17);color:white;border-radius:9px;min-height:44px;padding:10px;font-weight:900;font-size:11px;letter-spacing:.5px;cursor:pointer}.league-cta.secondary{background:#171919;border-color:#b88742;color:#ffd489}
 .league-home-subhead{margin:12px 0 6px;color:#ffd17f;font-weight:900;font-size:10px;letter-spacing:1.1px}
 .league-fixture{display:grid;grid-template-columns:43px minmax(0,1fr) 65px minmax(0,1fr);align-items:center;gap:8px;padding:11px 9px;border-bottom:1px solid #35312b;font-size:12px;min-width:0;position:relative}
 .league-fixture.ours{border-left:3px solid #f1be63;background:linear-gradient(90deg,rgba(163,24,30,.37),transparent);padding-left:6px}

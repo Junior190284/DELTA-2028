@@ -28,8 +28,8 @@ test("V6B Match Hub 2.0 — TeamHub integration", () => {
     "TeamHub must import DeltaMatchHub20"
   );
   assert.ok(
-    code.includes('{tab==="matches"&&<DeltaMatchHub20'),
-    "TeamHub must render DeltaMatchHub20 when tab === 'matches'"
+    code.includes('{tab==="matches"&&<DeltaEliteMatchExperience'),
+    "TeamHub must render the current DeltaEliteMatchExperience when tab === 'matches'"
   );
   assert.ok(
     code.includes("onSetAttendance={setParentAttendance}"),

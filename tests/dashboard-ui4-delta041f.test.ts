@@ -125,14 +125,14 @@ test("DELTA-041F Test 6: HTTP 409 ALREADY_OPENED event bus and pack reconciliati
     "utf8"
   );
 
-  // CinematicPackExperience dispatches consumed_pack_id on 409
+  // A 409 triggers an authoritative collection refresh without locally deleting a pack.
   assert.ok(
     cinematicSource.includes('err.code === "ALREADY_OPENED"'),
     "CinematicPackExperience must handle ALREADY_OPENED error"
   );
   assert.ok(
-    cinematicSource.includes("consumed_pack_id: userUnopenedPackId"),
-    "CinematicPackExperience must pass consumed_pack_id on 409 reconciliation"
+    cinematicSource.includes('dispatchCollectionUpdated("already_opened_reconciliation");'),
+    "CinematicPackExperience must request authoritative reconciliation on 409"
   );
 
   // CollectionDashboard listens to both onPackOpened and onCollectionUpdated
