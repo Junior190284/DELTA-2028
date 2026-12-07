@@ -39,8 +39,8 @@
   border-radius: var(--delta-radius-xl, 16px);
   border: 1px solid rgba(239, 68, 68, 0.3);
   background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.95) 100%),
-    url('/assets/elite/inferno-chamber.avif'),
+    linear-gradient(180deg, rgba(7, 12, 24, 0.45) 0%, rgba(7, 12, 24, 0.95) 100%),
+    url('/assets/elite/inferno-chamber-hero.webp'),
     radial-gradient(circle at 50% 20%, #450a0a 0%, #070c18 80%);
   background-size: cover;
   background-position: center;
@@ -54,6 +54,12 @@
   .e5-inferno-hero {
     padding: var(--delta-space-4, 16px);
     min-height: 240px;
+    background: 
+      linear-gradient(180deg, rgba(7, 12, 24, 0.45) 0%, rgba(7, 12, 24, 0.95) 100%),
+      url('/assets/elite/inferno-chamber-mobile.webp'),
+      radial-gradient(circle at 50% 20%, #450a0a 0%, #070c18 80%);
+    background-size: cover;
+    background-position: center;
   }
 }
 
