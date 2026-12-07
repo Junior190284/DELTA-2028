@@ -64,4 +64,14 @@ describe("DELTA ELITE 5.0 — Stage P3 Match Day Experience Suite", () => {
     assert.ok(css.includes("touch-action: pan-y"), "Tactical pitch must prevent touch scrolling conflicts");
   });
 
+  it("8. Team Crest rendering & missing logo fallback (BUG-A44-01)", () => {
+    const content = fs.readFileSync(componentPath, "utf-8");
+    assert.ok(content.includes("function MatchTeamCrest"), "Must define MatchTeamCrest component");
+    assert.ok(content.includes("<MatchTeamCrest team={nextMatch.home_team}"), "Must render home team crest via MatchTeamCrest");
+    assert.ok(content.includes("<MatchTeamCrest team={nextMatch.away_team}"), "Must render away team crest via MatchTeamCrest");
+    assert.ok(content.includes("onError={() => setFailedSrc(rawLogo)}"), "Must provide safe fallback when crest image fails to load");
+    assert.ok(!content.includes("{getTeamLogo(nextMatch.home_team)"), "Must NOT render raw getTeamLogo path string as text");
+    assert.ok(!content.includes("{getTeamLogo(nextMatch.away_team)"), "Must NOT render raw getTeamLogo path string as text");
+  });
+
 });

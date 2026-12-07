@@ -204,6 +204,58 @@ function getMatchTimingStatus(dateStr: string, timeStr: string | null): {
   };
 }
 
+function isLogoImageSource(value: string | null | undefined): value is string {
+  if (!value) return false;
+  const trimmed = value.trim();
+  return (
+    trimmed.startsWith("/") ||
+    /^https?:\/\//i.test(trimmed) ||
+    trimmed.startsWith("data:image/") ||
+    /\.(webp|png|jpe?g|svg|avif)(\?.*)?$/i.test(trimmed)
+  );
+}
+
+function getTeamFallbackLabel(team: string | null | undefined): string {
+  const formatted = formatTeamName(team).trim();
+  if (!formatted) return "⚽";
+  const initials = formatted
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+  return initials || "⚽";
+}
+
+function MatchTeamCrest({ team }: { team: string }) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const rawLogo = getTeamLogo(team);
+  const displayName = formatTeamName(team) || team || "Drużyna";
+  const showImage = isLogoImageSource(rawLogo) && failedSrc !== rawLogo;
+
+  return (
+    <div className="w-14 h-14 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center font-black text-amber-400 text-sm shadow-lg overflow-hidden shrink-0">
+      {showImage ? (
+        <img
+          src={rawLogo}
+          alt={`Herb ${displayName}`}
+          width={40}
+          height={40}
+          className="w-10 h-10 object-contain select-none"
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailedSrc(rawLogo)}
+        />
+      ) : rawLogo && !isLogoImageSource(rawLogo) ? (
+        <span aria-label={`Herb ${displayName}`}>{rawLogo}</span>
+      ) : (
+        <span aria-label={`Herb ${displayName}`}>{getTeamFallbackLabel(team)}</span>
+      )}
+    </div>
+  );
+}
+
 export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps) {
   const {
     matches,
@@ -348,9 +400,7 @@ export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps)
           <div className="e5-match-grid-faceoff">
             {/* Gospodarz */}
             <div className="e5-team-slot home">
-              <div className="w-14 h-14 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center font-black text-amber-400 text-sm shadow-lg">
-                {getTeamLogo(nextMatch.home_team) || "⚽"}
-              </div>
+              <MatchTeamCrest team={nextMatch.home_team} />
               <div>
                 <h2 className="text-lg font-black tracking-tight text-white m-0">
                   {formatTeamName(nextMatch.home_team)}
@@ -386,9 +436,7 @@ export function DeltaEliteMatchExperience(props: DeltaEliteMatchExperienceProps)
 
             {/* Gość */}
             <div className="e5-team-slot away">
-              <div className="w-14 h-14 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center font-black text-amber-400 text-sm shadow-lg">
-                {getTeamLogo(nextMatch.away_team) || "⚽"}
-              </div>
+              <MatchTeamCrest team={nextMatch.away_team} />
               <div>
                 <h2 className="text-lg font-black tracking-tight text-white m-0">
                   {formatTeamName(nextMatch.away_team)}
