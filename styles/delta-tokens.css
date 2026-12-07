@@ -378,6 +378,11 @@ body {
 .delta-sidebar-collapse-btn {
   position: relative;
   z-index: 10;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
   padding: 6px !important;
   border-radius: 8px !important;
   color: #94a3b8 !important;
