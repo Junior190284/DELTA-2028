@@ -36,12 +36,12 @@
   flex-direction: column;
   border-radius: var(--delta-radius-xl, 16px);
   border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.08));
-  background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.95) 100%),
-    url('/assets/elite/player-locker-room-hero.webp'),
-    radial-gradient(circle at 50% 20%, #1e1333 0%, #070c18 80%);
-  background-size: cover;
-  background-position: center top;
+  background-image:
+    var(--vis-player-locker-desktop-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.95) 100%)),
+    var(--vis-player-locker-desktop-img, url('/assets/elite/player-locker-room-hero.webp'));
+  background-color: #070c18;
+  background-size: cover, var(--vis-player-locker-desktop-size, cover);
+  background-position: center, var(--vis-player-locker-desktop-pos, center top);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   padding: var(--delta-space-6, 24px);
@@ -50,12 +50,12 @@
 
 @media (max-width: 768px) {
   .e5-player-hero {
-    background: 
-      linear-gradient(180deg, rgba(7, 12, 24, 0.3) 0%, rgba(7, 12, 24, 0.96) 90%),
-      url('/assets/elite/player-mobile-stage.webp'),
-      radial-gradient(circle at 50% 15%, #1e1333 0%, #070c18 85%);
-    background-size: cover;
-    background-position: center top;
+    background-image:
+      var(--vis-player-stage-mobile-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.3) 0%, rgba(7, 12, 24, 0.96) 90%)),
+      var(--vis-player-stage-mobile-img, url('/assets/elite/player-mobile-stage.webp'));
+    background-color: #070c18;
+    background-size: cover, var(--vis-player-stage-mobile-size, cover);
+    background-position: center, var(--vis-player-stage-mobile-pos, center top);
     padding: var(--delta-space-4, 16px);
   }
 }
@@ -352,12 +352,12 @@
   padding: var(--delta-space-5, 20px);
   border-radius: var(--delta-radius-lg, 12px);
   border: 1px solid rgba(245, 158, 11, 0.25);
-  background: 
-    linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 12, 24, 0.94) 100%),
-    url('/media/walkouts/delta-gold-stadium.webp'),
-    #0f172a;
-  background-size: cover;
-  background-position: center;
+  background-image:
+    var(--vis-rtg-gold-stadium-grad, linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 12, 24, 0.94) 100%)),
+    var(--vis-rtg-gold-stadium-img, url('/media/walkouts/delta-gold-stadium.webp'));
+  background-color: #0f172a;
+  background-size: cover, var(--vis-rtg-gold-stadium-size, cover);
+  background-position: center, var(--vis-rtg-gold-stadium-pos, center);
 }
 
 .e5-road-header {
@@ -571,12 +571,12 @@
   padding: var(--delta-space-5, 20px);
   border-radius: var(--delta-radius-lg, 12px);
   border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.1));
-  background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.65) 0%, rgba(7, 12, 24, 0.98) 100%),
-    url('/assets/broadcast-hof-banner.jpg'),
-    #070c18;
-  background-size: cover;
-  background-position: center;
+  background-image:
+    var(--vis-ach-vault-bg-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.65) 0%, rgba(7, 12, 24, 0.98) 100%)),
+    var(--vis-ach-vault-bg-img, url('/assets/broadcast-hof-banner.jpg'));
+  background-color: #070c18;
+  background-size: cover, var(--vis-ach-vault-bg-size, cover);
+  background-position: center, var(--vis-ach-vault-bg-pos, center);
 }
 
 .e5-achievements-grid {

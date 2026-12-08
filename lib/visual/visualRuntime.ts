@@ -79,6 +79,12 @@ export function buildVisualRuntimeCss(): string {
     "train-hero-mobile",
     "landing-hero-desktop",
     "landing-hero-mobile",
+    "player-locker-desktop",
+    "player-stage-mobile",
+    "rtg-gold-stadium",
+    "ach-vault-bg",
+    "coll-chamber-desktop",
+    "coll-chamber-mobile",
   ];
 
   const vars: string[] = [

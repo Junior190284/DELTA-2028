@@ -38,12 +38,12 @@
   flex-direction: column;
   border-radius: var(--delta-radius-xl, 16px);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.45) 0%, rgba(7, 12, 24, 0.95) 100%),
-    url('/assets/elite/inferno-chamber-hero.webp'),
-    radial-gradient(circle at 50% 20%, #450a0a 0%, #070c18 80%);
-  background-size: cover;
-  background-position: center;
+  background-image:
+    var(--vis-coll-chamber-desktop-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.45) 0%, rgba(7, 12, 24, 0.95) 100%)),
+    var(--vis-coll-chamber-desktop-img, url('/assets/elite/inferno-chamber-hero.webp'));
+  background-color: #070c18;
+  background-size: cover, var(--vis-coll-chamber-desktop-size, cover);
+  background-position: center, var(--vis-coll-chamber-desktop-pos, center);
   box-shadow: 0 16px 40px rgba(220, 38, 38, 0.25);
   overflow: hidden;
   padding: var(--delta-space-6, 24px);
@@ -54,12 +54,12 @@
   .e5-inferno-hero {
     padding: var(--delta-space-4, 16px);
     min-height: 240px;
-    background: 
-      linear-gradient(180deg, rgba(7, 12, 24, 0.45) 0%, rgba(7, 12, 24, 0.95) 100%),
-      url('/assets/elite/inferno-chamber-mobile.webp'),
-      radial-gradient(circle at 50% 20%, #450a0a 0%, #070c18 80%);
-    background-size: cover;
-    background-position: center;
+    background-image:
+      var(--vis-coll-chamber-mobile-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.45) 0%, rgba(7, 12, 24, 0.95) 100%)),
+      var(--vis-coll-chamber-mobile-img, url('/assets/elite/inferno-chamber-mobile.webp'));
+    background-color: #070c18;
+    background-size: cover, var(--vis-coll-chamber-mobile-size, cover);
+    background-position: center, var(--vis-coll-chamber-mobile-pos, center);
   }
 }
 
