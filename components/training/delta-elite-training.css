@@ -19,7 +19,10 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--delta-radius-xl, 1.5rem);
-  background: linear-gradient(180deg, #0f2419 0%, #0c1a13 50%, #070e0a 100%);
+  background:
+    linear-gradient(180deg, rgba(12, 30, 22, 0.74) 0%, rgba(9, 22, 16, 0.88) 55%, rgba(7, 14, 10, 0.96) 100%),
+    url('/assets/elite/training-ground-mobile.webp') center/cover no-repeat,
+    #070e0a;
   border: 1px solid var(--e5-training-border-accent);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
   padding: 1.5rem;
@@ -28,6 +31,10 @@
 @media (min-width: 768px) {
   .e5-training-hero {
     padding: 2.25rem;
+    background:
+      linear-gradient(180deg, rgba(12, 30, 22, 0.70) 0%, rgba(9, 22, 16, 0.86) 55%, rgba(7, 14, 10, 0.96) 100%),
+      url('/assets/elite/training-ground-hero.webp') center/cover no-repeat,
+      #070e0a;
   }
 }
 

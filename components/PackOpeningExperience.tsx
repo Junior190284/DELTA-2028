@@ -532,7 +532,7 @@ export default function DeltaPackOpeningExperience({
           {(enableVideoPackOpening || videoOpeningUrl) && !videoTearError ? (
             <div className="absolute inset-0 z-20 bg-black flex items-center justify-center overflow-hidden">
               <video
-                src={videoOpeningUrl || (pack.theme === "inferno" ? "/media/walkouts/inferno-pack-opening.mp4" : undefined)}
+                src={videoOpeningUrl || (pack.theme === "inferno" ? "/media/walkouts/delta-inferno-stadium-v2.mp4" : undefined)}
                 autoPlay
                 playsInline
                 muted={false}

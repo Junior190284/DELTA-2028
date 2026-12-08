@@ -20,7 +20,10 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--delta-radius-xl, 1.5rem);
-  background: linear-gradient(180deg, #161c29 0%, #0e131d 50%, #080b11 100%);
+  background:
+    linear-gradient(180deg, rgba(16, 22, 36, 0.72) 0%, rgba(11, 16, 28, 0.88) 55%, rgba(7, 11, 20, 0.96) 100%),
+    url('/assets/elite/matchday-stadium-mobile.webp') center/cover no-repeat,
+    #080b11;
   border: 1px solid var(--e5-match-border-accent);
   box-shadow: var(--delta-shadow-card, 0 16px 36px rgba(0, 0, 0, 0.45));
   padding: 1.5rem;
@@ -29,6 +32,10 @@
 @media (min-width: 768px) {
   .e5-match-hero {
     padding: 2.25rem;
+    background:
+      linear-gradient(180deg, rgba(16, 22, 36, 0.68) 0%, rgba(11, 16, 28, 0.86) 55%, rgba(7, 11, 20, 0.96) 100%),
+      url('/assets/elite/matchday-stadium-hero.webp') center/cover no-repeat,
+      #080b11;
   }
 }
 

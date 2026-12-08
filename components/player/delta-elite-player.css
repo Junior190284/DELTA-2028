@@ -572,8 +572,8 @@
   border-radius: var(--delta-radius-lg, 12px);
   border: 1px solid var(--delta-border-subtle, rgba(255, 255, 255, 0.1));
   background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.6) 0%, rgba(7, 12, 24, 0.98) 100%),
-    url('/assets/elite/achievement-vault-bg.webp'),
+    linear-gradient(180deg, rgba(7, 12, 24, 0.65) 0%, rgba(7, 12, 24, 0.98) 100%),
+    url('/assets/broadcast-hof-banner.jpg'),
     #070c18;
   background-size: cover;
   background-position: center;
