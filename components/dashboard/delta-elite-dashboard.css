@@ -71,9 +71,15 @@
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, rgba(8,15,32,.97) 0%, rgba(8,15,32,.73) 52%, rgba(8,15,32,.9) 100%),
-    linear-gradient(0deg, rgba(8,15,32,.98), transparent 55%),
-    url("/assets/hero-stadium-clean-desktop-v2.webp") center / cover no-repeat;
+    linear-gradient(90deg, rgba(8,15,32,.62) 0%, rgba(8,15,32,.28) 52%, rgba(8,15,32,.58) 100%),
+    linear-gradient(0deg, rgba(8,15,32,.88) 0%, transparent 48%),
+    url("/assets/elite/matchday-stadium-hero.webp") center / cover no-repeat;
+}
+.e5-event-training .e5-event-backdrop {
+  background:
+    linear-gradient(90deg, rgba(7,20,14,.62) 0%, rgba(7,20,14,.28) 52%, rgba(7,20,14,.58) 100%),
+    linear-gradient(0deg, rgba(8,15,32,.88) 0%, transparent 48%),
+    url("/assets/elite/training-ground-hero.webp") center / cover no-repeat;
 }
 .e5-event-backdrop::after {
   content: "";
@@ -147,7 +153,7 @@
 .e5-quick-section { padding: clamp(16px, 2.4vw, 26px); }
 .e5-section-heading h2 { margin-top: 3px; font-size: clamp(20px, 2.3vw, 28px); letter-spacing: -.03em; }
 .e5-section-heading > svg { color: var(--delta-experience-accent, var(--delta-champions-gold)); }
-.e5-road-panel { --delta-experience-accent: var(--delta-champions-gold); display: grid; gap: 18px; background: linear-gradient(145deg, rgba(216,183,108,.11), rgba(20,35,61,.94) 42%, rgba(8,15,32,.98)); }
+.e5-road-panel { --delta-experience-accent: var(--delta-champions-gold); display: grid; gap: 18px; background: linear-gradient(145deg, rgba(216,183,108,.16), rgba(14,24,44,.72) 45%, rgba(8,15,32,.9) 100%), url("/assets/broadcast-hof-banner.jpg") center / cover no-repeat; }
 .e5-road-level small,
 .e5-collection-summary small { display: block; color: var(--delta-text-muted-elite); font-size: 10px; font-weight: 900; letter-spacing: .1em; }
 .e5-road-level strong { display: block; margin-top: 4px; }
@@ -161,7 +167,7 @@
 .e5-road-milestones span { color: var(--delta-text-secondary-elite); font-size: 11px; font-weight: 800; }
 .e5-road-milestones b { max-width: 28ch; font-size: 12px; text-align: right; overflow-wrap: anywhere; }
 
-.e5-collection-panel { --delta-experience-accent: var(--delta-legend-purple); display: grid; gap: 18px; background: radial-gradient(circle at 80% 15%, rgba(144,91,244,.17), transparent 34%), linear-gradient(145deg, rgba(20,35,61,.96), rgba(8,15,32,.98)); }
+.e5-collection-panel { --delta-experience-accent: var(--delta-legend-purple); display: grid; gap: 18px; background: radial-gradient(circle at 80% 15%, rgba(144,91,244,.22), transparent 40%), linear-gradient(145deg, rgba(16,24,46,.62), rgba(8,15,32,.86) 100%), url("/assets/elite/inferno-chamber-mobile.webp") center / cover no-repeat; }
 .e5-collection-panel.rarity-legendary,
 .e5-collection-panel.rarity-legend { box-shadow: var(--delta-shadow-surface), 0 0 40px rgba(144,91,244,.16); }
 .e5-collection-panel.rarity-inferno { --delta-experience-accent: var(--delta-inferno-red); box-shadow: var(--delta-shadow-surface), 0 0 40px rgba(229,78,80,.17); }
@@ -214,8 +220,13 @@
   .e5-event-hero { min-height: 0; }
   .e5-event-backdrop {
     background:
-      linear-gradient(0deg, rgba(8,15,32,.98) 0%, rgba(8,15,32,.72) 70%, rgba(8,15,32,.88) 100%),
-      url("/assets/hero-stadium-clean-mobile-v2.webp") center / cover no-repeat;
+      linear-gradient(0deg, rgba(8,15,32,.86) 0%, rgba(8,15,32,.34) 55%, rgba(8,15,32,.56) 100%),
+      url("/assets/elite/matchday-stadium-mobile.webp") center / cover no-repeat;
+  }
+  .e5-event-training .e5-event-backdrop {
+    background:
+      linear-gradient(0deg, rgba(7,20,14,.86) 0%, rgba(7,20,14,.34) 55%, rgba(7,20,14,.56) 100%),
+      url("/assets/elite/training-ground-mobile.webp") center / cover no-repeat;
   }
   .e5-event-content { padding: 16px 14px; gap: 16px; }
   .e5-scoreboard { gap: 8px; }

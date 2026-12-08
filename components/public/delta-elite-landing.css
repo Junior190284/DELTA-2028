@@ -128,7 +128,7 @@
   min-height: 85vh;
   padding: 64px 20px;
   background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.8) 50%, #070c18 100%),
+    linear-gradient(180deg, rgba(7, 12, 24, 0.22) 0%, rgba(7, 12, 24, 0.52) 55%, #070c18 100%),
     url('/assets/elite/public-hero-stadium.webp'),
     #070c18;
   background-size: cover;
@@ -142,7 +142,7 @@
     min-height: 75vh;
     padding: 48px 16px;
     background: 
-      linear-gradient(180deg, rgba(7, 12, 24, 0.4) 0%, rgba(7, 12, 24, 0.9) 70%, #070c18 100%),
+      linear-gradient(180deg, rgba(7, 12, 24, 0.22) 0%, rgba(7, 12, 24, 0.55) 65%, #070c18 100%),
       url('/assets/elite/stadium-mobile.avif'),
       #070c18;
     background-size: cover;
