@@ -85,6 +85,12 @@ export function buildVisualRuntimeCss(): string {
     "ach-vault-bg",
     "coll-chamber-desktop",
     "coll-chamber-mobile",
+    "coll-card-frame",
+    "coll-card-fx",
+    "match-club-crest",
+    "landing-crest",
+    "train-banner",
+    "rtg-banner",
   ];
 
   const vars: string[] = [
