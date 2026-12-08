@@ -127,12 +127,12 @@
   text-align: center;
   min-height: 85vh;
   padding: 64px 20px;
-  background: 
-    linear-gradient(180deg, rgba(7, 12, 24, 0.22) 0%, rgba(7, 12, 24, 0.52) 55%, #070c18 100%),
-    url('/assets/elite/public-hero-stadium.webp'),
-    #070c18;
-  background-size: cover;
-  background-position: center;
+  background-image:
+    var(--vis-landing-hero-desktop-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.22) 0%, rgba(7, 12, 24, 0.52) 55%, #070c18 100%)),
+    var(--vis-landing-hero-desktop-img, url('/assets/elite/public-hero-stadium.webp'));
+  background-color: #070c18;
+  background-size: cover, var(--vis-landing-hero-desktop-size, cover);
+  background-position: center, var(--vis-landing-hero-desktop-pos, center);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -141,12 +141,12 @@
   .e5-cinematic-hero {
     min-height: 75vh;
     padding: 48px 16px;
-    background: 
-      linear-gradient(180deg, rgba(7, 12, 24, 0.22) 0%, rgba(7, 12, 24, 0.55) 65%, #070c18 100%),
-      url('/assets/elite/stadium-mobile.avif'),
-      #070c18;
-    background-size: cover;
-    background-position: center;
+    background-image:
+      var(--vis-landing-hero-mobile-grad, linear-gradient(180deg, rgba(7, 12, 24, 0.22) 0%, rgba(7, 12, 24, 0.55) 65%, #070c18 100%)),
+      var(--vis-landing-hero-mobile-img, url('/assets/elite/stadium-mobile.avif'));
+    background-color: #070c18;
+    background-size: cover, var(--vis-landing-hero-mobile-size, cover);
+    background-position: center, var(--vis-landing-hero-mobile-pos, center);
   }
 }
 

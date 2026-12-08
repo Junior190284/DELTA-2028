@@ -70,16 +70,24 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background:
-    linear-gradient(90deg, rgba(8,15,32,.62) 0%, rgba(8,15,32,.28) 52%, rgba(8,15,32,.58) 100%),
-    linear-gradient(0deg, rgba(8,15,32,.88) 0%, transparent 48%),
-    url("/assets/elite/matchday-stadium-hero.webp") center / cover no-repeat;
+  background-image:
+    var(--vis-dash-hero-match-desktop-grad, linear-gradient(90deg, rgba(8,15,32,.62) 0%, rgba(8,15,32,.28) 52%, rgba(8,15,32,.58) 100%)),
+    var(--vis-dash-hero-match-desktop-img, url("/assets/elite/matchday-stadium-hero.webp"));
+  background-position: center, var(--vis-dash-hero-match-desktop-pos, 50% 50%);
+  background-size: cover, var(--vis-dash-hero-match-desktop-size, cover);
+  background-repeat: no-repeat;
+  filter: var(--vis-dash-hero-match-desktop-filter, none);
+  opacity: var(--vis-dash-hero-match-desktop-opacity, 1);
 }
 .e5-event-training .e5-event-backdrop {
-  background:
-    linear-gradient(90deg, rgba(7,20,14,.62) 0%, rgba(7,20,14,.28) 52%, rgba(7,20,14,.58) 100%),
-    linear-gradient(0deg, rgba(8,15,32,.88) 0%, transparent 48%),
-    url("/assets/elite/training-ground-hero.webp") center / cover no-repeat;
+  background-image:
+    var(--vis-dash-hero-train-desktop-grad, linear-gradient(90deg, rgba(7,20,14,.62) 0%, rgba(7,20,14,.28) 52%, rgba(7,20,14,.58) 100%)),
+    var(--vis-dash-hero-train-desktop-img, url("/assets/elite/training-ground-hero.webp"));
+  background-position: center, var(--vis-dash-hero-train-desktop-pos, 50% 50%);
+  background-size: cover, var(--vis-dash-hero-train-desktop-size, cover);
+  background-repeat: no-repeat;
+  filter: var(--vis-dash-hero-train-desktop-filter, none);
+  opacity: var(--vis-dash-hero-train-desktop-opacity, 1);
 }
 .e5-event-backdrop::after {
   content: "";
@@ -219,14 +227,24 @@
   .e5-dashboard-intro > .delta-badge { display: none; }
   .e5-event-hero { min-height: 0; }
   .e5-event-backdrop {
-    background:
-      linear-gradient(0deg, rgba(8,15,32,.86) 0%, rgba(8,15,32,.34) 55%, rgba(8,15,32,.56) 100%),
-      url("/assets/elite/matchday-stadium-mobile.webp") center / cover no-repeat;
+    background-image:
+      var(--vis-dash-hero-match-mobile-grad, linear-gradient(0deg, rgba(8,15,32,.86) 0%, rgba(8,15,32,.34) 55%, rgba(8,15,32,.56) 100%)),
+      var(--vis-dash-hero-match-mobile-img, url("/assets/elite/matchday-stadium-mobile.webp"));
+    background-position: center, var(--vis-dash-hero-match-mobile-pos, 50% 50%);
+    background-size: cover, var(--vis-dash-hero-match-mobile-size, cover);
+    background-repeat: no-repeat;
+    filter: var(--vis-dash-hero-match-mobile-filter, none);
+    opacity: var(--vis-dash-hero-match-mobile-opacity, 1);
   }
   .e5-event-training .e5-event-backdrop {
-    background:
-      linear-gradient(0deg, rgba(7,20,14,.86) 0%, rgba(7,20,14,.34) 55%, rgba(7,20,14,.56) 100%),
-      url("/assets/elite/training-ground-mobile.webp") center / cover no-repeat;
+    background-image:
+      var(--vis-dash-hero-train-mobile-grad, linear-gradient(0deg, rgba(7,20,14,.86) 0%, rgba(7,20,14,.34) 55%, rgba(7,20,14,.56) 100%)),
+      var(--vis-dash-hero-train-mobile-img, url("/assets/elite/training-ground-mobile.webp"));
+    background-position: center, var(--vis-dash-hero-train-mobile-pos, 50% 50%);
+    background-size: cover, var(--vis-dash-hero-train-mobile-size, cover);
+    background-repeat: no-repeat;
+    filter: var(--vis-dash-hero-train-mobile-filter, none);
+    opacity: var(--vis-dash-hero-train-mobile-opacity, 1);
   }
   .e5-event-content { padding: 16px 14px; gap: 16px; }
   .e5-scoreboard { gap: 8px; }

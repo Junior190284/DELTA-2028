@@ -20,10 +20,13 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--delta-radius-xl, 1.5rem);
-  background:
-    linear-gradient(180deg, rgba(16, 22, 36, 0.34) 0%, rgba(11, 16, 28, 0.56) 55%, rgba(7, 11, 20, 0.88) 100%),
-    url('/assets/elite/matchday-stadium-mobile.webp') center/cover no-repeat,
-    #080b11;
+  background-image:
+    var(--vis-match-hero-mobile-grad, linear-gradient(180deg, rgba(16, 22, 36, 0.34) 0%, rgba(11, 16, 28, 0.56) 55%, rgba(7, 11, 20, 0.88) 100%)),
+    var(--vis-match-hero-mobile-img, url('/assets/elite/matchday-stadium-mobile.webp'));
+  background-position: center, var(--vis-match-hero-mobile-pos, center);
+  background-size: cover, var(--vis-match-hero-mobile-size, cover);
+  background-repeat: no-repeat;
+  background-color: #080b11;
   border: 1px solid var(--e5-match-border-accent);
   box-shadow: var(--delta-shadow-card, 0 16px 36px rgba(0, 0, 0, 0.45));
   padding: 1.5rem;
@@ -32,10 +35,13 @@
 @media (min-width: 768px) {
   .e5-match-hero {
     padding: 2.25rem;
-    background:
-      linear-gradient(180deg, rgba(16, 22, 36, 0.30) 0%, rgba(11, 16, 28, 0.52) 55%, rgba(7, 11, 20, 0.86) 100%),
-      url('/assets/elite/matchday-stadium-hero.webp') center/cover no-repeat,
-      #080b11;
+    background-image:
+      var(--vis-match-hero-desktop-grad, linear-gradient(180deg, rgba(16, 22, 36, 0.30) 0%, rgba(11, 16, 28, 0.52) 55%, rgba(7, 11, 20, 0.86) 100%)),
+      var(--vis-match-hero-desktop-img, url('/assets/elite/matchday-stadium-hero.webp'));
+    background-position: center, var(--vis-match-hero-desktop-pos, center);
+    background-size: cover, var(--vis-match-hero-desktop-size, cover);
+    background-repeat: no-repeat;
+    background-color: #080b11;
   }
 }
 

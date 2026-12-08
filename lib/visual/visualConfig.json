@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "2.0",
+  "versionId": "default-elite-5",
+  "note": "Default DELTA ELITE 5.0 visual configuration",
+  "placements": [
+    {
+      "id": "dash-hero-match-desktop",
+      "module": "Dashboard",
+      "slot": "Hero Match Backdrop",
+      "type": "background",
+      "variant": "desktop",
+      "target": "components/dashboard/delta-elite-dashboard.css",
+      "asset": "/assets/elite/matchday-stadium-hero.webp"
+    },
+    {
+      "id": "dash-hero-match-mobile",
+      "module": "Dashboard",
+      "slot": "Hero Match Backdrop",
+      "type": "background",
+      "variant": "mobile",
+      "target": "components/dashboard/delta-elite-dashboard.css",
+      "asset": "/assets/elite/matchday-stadium-mobile.webp"
+    },
+    {
+      "id": "dash-hero-train-desktop",
+      "module": "Dashboard",
+      "slot": "Hero Training Backdrop",
+      "type": "background",
+      "variant": "desktop",
+      "target": "components/dashboard/delta-elite-dashboard.css",
+      "asset": "/assets/elite/training-ground-hero.webp"
+    },
+    {
+      "id": "dash-hero-train-mobile",
+      "module": "Dashboard",
+      "slot": "Hero Training Backdrop",
+      "type": "background",
+      "variant": "mobile",
+      "target": "components/dashboard/delta-elite-dashboard.css",
+      "asset": "/assets/elite/training-ground-mobile.webp"
+    },
+    {
+      "id": "dash-road-panel",
+      "module": "Dashboard",
+      "slot": "Road to Glory Panel BG",
+      "type": "banner",
+      "variant": "responsive",
+      "target": "components/dashboard/delta-elite-dashboard.css",
+      "asset": "/assets/broadcast-hof-banner.jpg"
+    },
+    {
+      "id": "dash-collection-panel",
+      "module": "Dashboard",
+      "slot": "Collection / Inferno Panel BG",
+      "type": "banner",
+      "variant": "responsive",
+      "target": "components/dashboard/delta-elite-dashboard.css",
+      "asset": "/assets/elite/inferno-chamber-mobile.webp"
+    },
+    {
+      "id": "match-hero-desktop",
+      "module": "Match Hub",
+      "slot": "Match Day Hero",
+      "type": "background",
+      "variant": "desktop",
+      "target": "components/matches/delta-elite-match.css",
+      "asset": "/assets/elite/matchday-stadium-hero.webp"
+    },
+    {
+      "id": "match-hero-mobile",
+      "module": "Match Hub",
+      "slot": "Match Day Hero",
+      "type": "background",
+      "variant": "mobile",
+      "target": "components/matches/delta-elite-match.css",
+      "asset": "/assets/elite/matchday-stadium-mobile.webp"
+    },
+    {
+      "id": "train-hero-desktop",
+      "module": "Training Hub",
+      "slot": "Training Center Hero",
+      "type": "background",
+      "variant": "desktop",
+      "target": "components/training/delta-elite-training.css",
+      "asset": "/assets/elite/training-ground-hero.webp"
+    },
+    {
+      "id": "train-hero-mobile",
+      "module": "Training Hub",
+      "slot": "Training Center Hero",
+      "type": "background",
+      "variant": "mobile",
+      "target": "components/training/delta-elite-training.css",
+      "asset": "/assets/elite/training-ground-mobile.webp"
+    },
+    {
+      "id": "landing-hero-desktop",
+      "module": "Public Landing",
+      "slot": "Cinematic Stadium Hero",
+      "type": "background",
+      "variant": "desktop",
+      "target": "components/public/delta-elite-landing.css",
+      "asset": "/assets/elite/public-hero-stadium.webp"
+    },
+    {
+      "id": "landing-hero-mobile",
+      "module": "Public Landing",
+      "slot": "Cinematic Stadium Hero (Mobile)",
+      "type": "background",
+      "variant": "mobile",
+      "target": "components/public/delta-elite-landing.css",
+      "asset": "/assets/elite/stadium-mobile.avif"
+    }
+  ],
+  "styles": {},
+  "videos": {}
+}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../styles/delta-tokens.css";
 import "../styles/delta-motion.css";
 import "./globals.css";
+import { VisualRuntimeStyleTag } from "@/components/visual/VisualRuntimeStyleTag";
 
 export const metadata: Metadata = {
   title: "DELTA 2018 GM",
@@ -29,5 +30,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}) {
-  return <html lang="pl"><body className="delta-elite-root">{children}</body></html>;
+  return <html lang="pl"><body className="delta-elite-root"><VisualRuntimeStyleTag />{children}</body></html>;
 }

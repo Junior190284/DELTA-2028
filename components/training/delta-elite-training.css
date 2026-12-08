@@ -19,10 +19,13 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--delta-radius-xl, 1.5rem);
-  background:
-    linear-gradient(180deg, rgba(12, 30, 22, 0.34) 0%, rgba(9, 22, 16, 0.56) 55%, rgba(7, 14, 10, 0.88) 100%),
-    url('/assets/elite/training-ground-mobile.webp') center/cover no-repeat,
-    #070e0a;
+  background-image:
+    var(--vis-train-hero-mobile-grad, linear-gradient(180deg, rgba(12, 30, 22, 0.34) 0%, rgba(9, 22, 16, 0.56) 55%, rgba(7, 14, 10, 0.88) 100%)),
+    var(--vis-train-hero-mobile-img, url('/assets/elite/training-ground-mobile.webp'));
+  background-position: center, var(--vis-train-hero-mobile-pos, center);
+  background-size: cover, var(--vis-train-hero-mobile-size, cover);
+  background-repeat: no-repeat;
+  background-color: #070e0a;
   border: 1px solid var(--e5-training-border-accent);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
   padding: 1.5rem;
@@ -31,10 +34,13 @@
 @media (min-width: 768px) {
   .e5-training-hero {
     padding: 2.25rem;
-    background:
-      linear-gradient(180deg, rgba(12, 30, 22, 0.30) 0%, rgba(9, 22, 16, 0.52) 55%, rgba(7, 14, 10, 0.86) 100%),
-      url('/assets/elite/training-ground-hero.webp') center/cover no-repeat,
-      #070e0a;
+    background-image:
+      var(--vis-train-hero-desktop-grad, linear-gradient(180deg, rgba(12, 30, 22, 0.30) 0%, rgba(9, 22, 16, 0.52) 55%, rgba(7, 14, 10, 0.86) 100%)),
+      var(--vis-train-hero-desktop-img, url('/assets/elite/training-ground-hero.webp'));
+    background-position: center, var(--vis-train-hero-desktop-pos, center);
+    background-size: cover, var(--vis-train-hero-desktop-size, cover);
+    background-repeat: no-repeat;
+    background-color: #070e0a;
   }
 }
 
