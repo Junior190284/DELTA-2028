@@ -24,8 +24,8 @@ test("P10.3.3 Asset Optimization — optimized WebP assets exist within byte bud
 
 test("P10.3.3 Responsive Delivery — dashboard CSS separates mobile/desktop WebP without display:none double-fetch", () => {
   const dashCss = fs.readFileSync(path.join(root, "components/dashboard/delta-elite-dashboard.css"), "utf8");
-  assert.ok(dashCss.includes("/assets/hero-stadium-clean-desktop-v2.webp"), "Desktop CSS uses WebP");
-  assert.ok(dashCss.includes("/assets/hero-stadium-clean-mobile-v2.webp"), "Mobile CSS uses WebP");
+  assert.ok(dashCss.includes("/assets/elite/matchday-stadium-hero.webp"), "Desktop CSS uses WebP");
+  assert.ok(dashCss.includes("/assets/elite/matchday-stadium-mobile.webp"), "Mobile CSS uses WebP");
   assert.doesNotMatch(dashCss, /hero-stadium-clean-(desktop|mobile)-v2\.png/, "Dashboard CSS must not reference heavy PNGs");
 });
 
