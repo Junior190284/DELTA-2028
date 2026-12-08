@@ -56,7 +56,7 @@ test("P2 Dashboard — mobile CSS protects 320–1440 layouts and reduced motion
   assert.ok(css.includes("@media (max-width: 600px)"));
   assert.ok(css.includes("@media (max-width: 360px)"));
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"));
-  assert.ok(css.includes("hero-stadium-clean-mobile-v2.webp"));
+  assert.ok(css.includes("matchday-stadium-mobile.webp"));
 });
 
 test("P2 Dashboard — TeamHub passes real statistics and mutation handler", () => {
